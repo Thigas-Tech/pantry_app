@@ -149,9 +149,14 @@ void logDebug(String message, {String tag = defaultLogTag}) =>
 void logInfo(String message, {String tag = defaultLogTag}) =>
     _emit(LogLevel.info, tag, message);
 
-/// Logs a warning message.
-void logWarning(String message, {String tag = defaultLogTag}) =>
-    _emit(LogLevel.warning, tag, message);
+/// Logs a warning message, optionally with an [error] and [stackTrace].
+void logWarning(
+  String message, {
+  String tag = defaultLogTag,
+  Object? error,
+  StackTrace? stackTrace,
+}) =>
+    _emit(LogLevel.warning, tag, message, error: error, stackTrace: stackTrace);
 
 /// Logs an error message together with an optional [error] and [stackTrace].
 ///

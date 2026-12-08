@@ -109,5 +109,31 @@
   "enterStore": "Enter store name",
   "enterPrice": "Enter price",
   "whatsNewTitle": "What's new",
-  "whatsNewDismiss": "Got it"
+  "whatsNewDismiss": "Got it",
+  "sendFeedback": "Send feedback",
+  "feedbackType": "Type",
+  "feedbackTypeBug": "Bug",
+  "feedbackTypeFeature": "Feature request",
+  "feedbackTypeOther": "Other",
+  "feedbackTitleLabel": "Title",
+  "feedbackDescriptionLabel": "Description",
+  "feedbackTitleTooShort": "Title needs at least 5 characters",
+  "feedbackDescriptionTooShort": "Description needs at least 10 characters",
+  "feedbackIncludeDiagnostics": "Include diagnostics",
+  "feedbackIncludeDiagnosticsSubtitle": "App version, Android version, device model and recent logs. You can review and remove them before submitting.",
+  "feedbackPrivacyNote": "Reports are sent as public GitHub issues. Review the pre-filled content and remove anything personal before submitting.",
+  "feedbackSend": "Send",
+  "feedbackSending": "Sending...",
+  "feedbackDelivered": "Opening GitHub so you can review and submit...",
+  "feedbackQueuedOffline": "No internet: saved and will be sent automatically",
+  "feedbackQueuedFailed": "Could not open now: saved and will retry automatically",
+  "feedbackError": "Something went wrong while sending the feedback",
+  "pendingFeedback": "{count, plural, =1{1 pending report} other{{count} pending reports}}",
+  "@pendingFeedback": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "retryNow": "Try again now",
+  "privacyPolicy": "Privacy policy"
 }

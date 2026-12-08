@@ -1,0 +1,23 @@
+name: General feedback
+description: General feedback about the Pantry App that is not a bug or a feature request.
+labels: ["from-app"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for reaching out! Feedback sent from the app arrives
+        pre-filled. You can edit or remove anything before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: Your feedback
+      description: Tell us what is on your mind.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional, attached from the app)
+      description: App version, Android version, device model and recent logs. Review and remove anything personal before submitting.
+    validations:
+      required: false

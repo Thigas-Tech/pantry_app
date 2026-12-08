@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pantry_app/config.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
+import 'package:pantry_app/providers/feedback_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
+import 'package:pantry_app/screens/feedback_screen.dart';
 import 'package:pantry_app/screens/manage_inventories_screen.dart';
+import 'package:pantry_app/utils/snackbar_helper.dart';
 import 'package:pantry_app/widgets/whats_new_sheet.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Settings screen: theme, language, notifications and pantry management.
 class SettingsScreen extends ConsumerWidget {
@@ -107,6 +112,46 @@ class SettingsScreen extends ConsumerWidget {
                 await WhatsNewSheet.show(context, entries: entries);
               }
             },
+          ),
+          ListTile(
+            leading: const Icon(Icons.bug_report_outlined),
+            title: Text(l10n.sendFeedback),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const FeedbackScreen()),
+            ),
+          ),
+          ref
+              .watch(pendingFeedbackCountProvider)
+              .when(
+                data: (count) => count > 0
+                    ? ListTile(
+                        leading: const Icon(Icons.cloud_off_outlined),
+                        title: Text(l10n.pendingFeedback(count)),
+                        trailing: TextButton(
+                          onPressed: () async {
+                            final delivered = await ref.read(
+                              flushFeedbackQueueProvider,
+                            )();
+                            if (context.mounted) {
+                              SnackbarHelper.show(
+                                context,
+                                l10n.pendingFeedback(count - delivered),
+                              );
+                            }
+                          },
+                          child: Text(l10n.retryNow),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
+              ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(l10n.privacyPolicy),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
           ),
         ],
       ),

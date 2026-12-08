@@ -31,6 +31,7 @@ dependencies:
   fl_chart: ^0.70.0
   package_info_plus: ^8.0.0
   device_info_plus: ^11.0.0
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:

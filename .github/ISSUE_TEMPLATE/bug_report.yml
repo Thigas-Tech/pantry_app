@@ -1,0 +1,25 @@
+name: Bug report
+description: Something in the Pantry App is not working as expected.
+labels: ["bug", "from-app"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for reporting! Reports sent from the app arrive pre-filled.
+        You can edit or remove anything — including the diagnostics block —
+        before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected behavior and actual behavior.
+      placeholder: "1. Open ... 2. Tap ... 3. See error ..."
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional, attached from the app)
+      description: App version, Android version, device model and recent logs. Review and remove anything personal before submitting.
+    validations:
+      required: false

@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pantry_app/app.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/models/pantry.dart';
+import 'package:pantry_app/providers/connectivity_provider.dart';
 import 'package:pantry_app/providers/database_provider.dart';
 import 'package:pantry_app/providers/inventory_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
@@ -33,6 +34,8 @@ void main() {
       ProviderScope(
         overrides: [
           databaseHelperProvider.overrideWithValue(helper),
+          // Avoid the real InternetConnectionChecker timer in tests.
+          connectivityProvider.overrideWith((ref) => Stream.value(true)),
           notificationServiceProvider.overrideWithValue(
             _MockNotificationService(),
           ),
