@@ -185,5 +185,11 @@
       "count": { "type": "int" }
     }
   },
-  "adsPreferences": "Preferências de anúncios"
+  "adsPreferences": "Preferências de anúncios",
+  "exportBackup": "Exportar backup",
+  "importBackup": "Importar backup",
+  "backupExported": "Backup exportado",
+  "backupImported": "Backup importado — reinicie o app para ver os dados restaurados",
+  "backupFailed": "Falha ao importar o backup",
+  "proFeatureBackup": "Backup local (exportar/importar)"
 }

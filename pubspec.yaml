@@ -37,6 +37,9 @@ dependencies:
   # 9.2.0 requires compileSdk 36 / minSdk 24 (matches Flutter 3.41.9
   # defaults) and bundles play-services-ads 25.5.0.
   google_mobile_ads: ^9.2.0
+  archive: ^4.7.1
+  file_picker: ^8.1.4
+  share_plus: ^11.0.0
   # UMP/CMP consent SDK for LGPD/GDPR consent before any ad load.
 
 # in_app_purchase 3.3.1 depends on in_app_purchase_android ^0.5.0; on this

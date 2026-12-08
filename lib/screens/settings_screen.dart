@@ -4,6 +4,7 @@ import 'package:pantry_app/config.dart';
 import 'package:pantry_app/database/receipt_dao.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/ads_provider.dart';
+import 'package:pantry_app/providers/backup_provider.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/database_provider.dart';
 import 'package:pantry_app/providers/entitlement_provider.dart';
@@ -190,6 +191,32 @@ class SettingsScreen extends ConsumerWidget {
                 ..invalidate(adsBootProvider);
             },
           ),
+          if (ref.watch(backupAvailableProvider)) ...[
+            ListTile(
+              leading: const Icon(Icons.backup_outlined),
+              title: Text(l10n.exportBackup),
+              onTap: () async {
+                final result = await ref.read(exportBackupProvider.future);
+                if (context.mounted && result is BackupExported) {
+                  SnackbarHelper.show(context, l10n.backupExported);
+                }
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.restore_page_outlined),
+              title: Text(l10n.importBackup),
+              onTap: () async {
+                final result = await ref.read(importBackupProvider.future);
+                if (!context.mounted) return;
+                SnackbarHelper.show(
+                  context,
+                  result is BackupImported
+                      ? l10n.backupImported
+                      : l10n.backupFailed,
+                );
+              },
+            ),
+          ],
           ListTile(
             leading: const Icon(Icons.delete_forever_outlined),
             title: Text(l10n.clearFiscalData),

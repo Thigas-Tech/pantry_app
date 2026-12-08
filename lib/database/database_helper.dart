@@ -28,6 +28,15 @@ class DatabaseHelper {
   final String? _databasePath;
   Database? _database;
 
+  /// The on-disk path of the database file (resolving the default
+  /// databases directory when no override was given).
+  Future<String> resolveDatabasePath() async {
+    if (_inMemory) return inMemoryDatabasePath;
+    final factory = _databaseFactory ?? databaseFactory;
+    return _databasePath ??
+        join(await factory.getDatabasesPath(), _databaseName);
+  }
+
   /// The open database, creating it on first access.
   Future<Database> get database async {
     final db = _database;

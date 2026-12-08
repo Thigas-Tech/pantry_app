@@ -30,6 +30,7 @@ class ProScreen extends ConsumerWidget {
             for (final feature in [
               l10n.proFeatureUnlimitedPantries,
               l10n.proFeatureMetrics,
+              l10n.proFeatureBackup,
               l10n.proFeatureSupport,
             ])
               ListTile(

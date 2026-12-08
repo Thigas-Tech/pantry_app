@@ -1093,6 +1093,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad preferences'**
   String get adsPreferences;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get exportBackup;
+
+  /// No description provided for @importBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importBackup;
+
+  /// No description provided for @backupExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported'**
+  String get backupExported;
+
+  /// No description provided for @backupImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup imported — restart the app to see the restored data'**
+  String get backupImported;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup import failed'**
+  String get backupFailed;
+
+  /// No description provided for @proFeatureBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Local backup export/import'**
+  String get proFeatureBackup;
 }
 
 class _AppLocalizationsDelegate
