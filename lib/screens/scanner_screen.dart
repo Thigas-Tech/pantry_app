@@ -37,7 +37,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final history = ref.watch(scanHistoryProvider).value ?? [];
     return Scaffold(
       appBar: AppBar(
@@ -149,7 +149,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
   }
 
   Future<void> _lookup(String barcode) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final online = await ref.read(isOnlineProvider.future);
     if (!online) {
       if (mounted) SnackbarHelper.show(context, l10n.offline);

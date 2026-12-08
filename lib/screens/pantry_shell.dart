@@ -22,7 +22,7 @@ class _PantryShellState extends ConsumerState<PantryShell> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final badge = ref.watch(shoppingBadgeProvider).value ?? 0;
     return Scaffold(
       body: IndexedStack(
