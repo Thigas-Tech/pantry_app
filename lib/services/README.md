@@ -13,6 +13,11 @@ Services that talk to the outside world or to the OS: HTTP, local database acces
 - `log_file_writer.dart` — rotating on-disk log file (JSON lines, 512 KB x 3).
 - `diagnostics_service.dart` — builds the redacted, allowlist-only diagnostics bundle for feedback reports.
 - `feedback_service.dart` — delivers feedback as pre-filled GitHub issue URLs (mailto fallback, offline queue with backoff).
+- `nfce_qr_parser.dart` — parses NFC-e QR Code URLs (v1 `chNFe=`, v2/v3 `p=chave|...`, NT 2025.001) and validates the 44-digit access key (model 65 + UF + mod-11). The full QR URL is never logged or stored (it may embed the consumer CPF).
+- `nfce_uf_registry.dart` — maps IBGE UF codes to UF and builds the per-state SEFAZ consulta URL (SVRS + state overrides, ENCAT table).
+- `nfce_client.dart` — fetches the NFC-e by the full QR URL (chave-only consulta often requires CAPTCHA); gzip, timeouts, captcha detection; injectable `http.Client`.
+- `nfce_parser.dart` — parses the NFC-e XML (`package:xml`, never reads `dest/CPF`) and, best-effort, the DANFE HTML consulta page.
+- `receipt_import_service.dart` — idempotent fetch/store of receipts, ask-once alias resolution (cEAN cache → per-store alias), import into a pantry with last price/store, offline `pending_fetch` outbox and undo.
 
 ## What does NOT belong here
 

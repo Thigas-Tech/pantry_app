@@ -6,6 +6,7 @@ import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/connectivity_provider.dart';
 import 'package:pantry_app/providers/feedback_provider.dart';
+import 'package:pantry_app/providers/receipt_provider.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/home_screen.dart';
 import 'package:pantry_app/screens/metrics_screen.dart';
@@ -35,13 +36,21 @@ class _PantryShellState extends ConsumerState<PantryShell> {
     // and flush the offline feedback queue on startup.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _maybeShowChangelog();
-      unawaited(_flushFeedbackQueue());
+      unawaited(_flushQueues());
     });
   }
 
   Future<void> _flushFeedbackQueue() async {
     if (!mounted) return;
     await ref.read(flushFeedbackQueueProvider)();
+  }
+
+  /// Flushes the offline feedback queue and pending NFC-e receipt fetches.
+  Future<void> _flushQueues() async {
+    if (!mounted) return;
+    await _flushFeedbackQueue();
+    if (!mounted) return;
+    await ref.read(flushPendingReceiptsProvider)();
   }
 
   Future<void> _maybeShowChangelog() async {
@@ -55,9 +64,10 @@ class _PantryShellState extends ConsumerState<PantryShell> {
 
   @override
   Widget build(BuildContext context) {
-    // Flush the offline feedback queue whenever connectivity comes back.
+    // Flush the offline queues (feedback + NFC-e receipts) whenever
+    // connectivity comes back.
     ref.listen(connectivityProvider, (previous, next) {
-      if (next.value ?? false) unawaited(_flushFeedbackQueue());
+      if (next.value ?? false) unawaited(_flushQueues());
     });
     final l10n = AppLocalizations.of(context);
     final badge = ref.watch(shoppingBadgeProvider).value ?? 0;

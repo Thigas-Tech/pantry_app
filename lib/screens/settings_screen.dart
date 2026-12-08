@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/config.dart';
+import 'package:pantry_app/database/receipt_dao.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
+import 'package:pantry_app/providers/database_provider.dart';
 import 'package:pantry_app/providers/feedback_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
@@ -152,6 +154,35 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.privacyPolicy),
             trailing: const Icon(Icons.open_in_new),
             onTap: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
+          ),
+          ListTile(
+            leading: const Icon(Icons.delete_forever_outlined),
+            title: Text(l10n.clearFiscalData),
+            onTap: () async {
+              final confirm = await showDialog<bool>(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: Text(l10n.clearFiscalData),
+                  content: Text(l10n.clearFiscalDataConfirm),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
+                      child: Text(l10n.cancel),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(true),
+                      child: Text(l10n.delete),
+                    ),
+                  ],
+                ),
+              );
+              if (confirm != true || !context.mounted) return;
+              final db = await ref.read(databaseProvider.future);
+              await const ReceiptDao().clearAllFiscalData(db);
+              if (context.mounted) {
+                SnackbarHelper.show(context, l10n.fiscalDataCleared);
+              }
+            },
           ),
         ],
       ),

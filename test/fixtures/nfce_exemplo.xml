@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe35260612345678000195650000000001231123456780" versao="4.00">
+    <ide>
+      <cUF>35</cUF>
+      <mod>65</mod>
+      <serie>0</serie>
+      <nNF>12312</nNF>
+      <dhEmi>2026-12-08T14:30:00-03:00</dhEmi>
+    </ide>
+    <emit>
+      <CNPJ>12345678000195</CNPJ>
+      <xNome>SUPERMERCADO EXEMPLO LTDA</xNome>
+      <xFant>Super Exemplo</xFant>
+    </emit>
+    <dest>
+      <CPF>12345678909</CPF>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>1001</cProd>
+        <cEAN>7891234567890</cEAN>
+        <xProd>ARROZ TIPO 1 5KG</xProd>
+        <qCom>1.0000</qCom>
+        <uCom>UN</uCom>
+        <vUnCom>25.90</vUnCom>
+        <vProd>25.90</vProd>
+      </prod>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>2002</cProd>
+        <cEAN>SEM GTIN</cEAN>
+        <xProd>BANANA PRATA KG</xProd>
+        <qCom>1.2300</qCom>
+        <uCom>KG</uCom>
+        <vUnCom>7.99</vUnCom>
+        <vProd>9.83</vProd>
+      </prod>
+    </det>
+    <total>
+      <ICMSTot>
+        <vNF>35.73</vNF>
+      </ICMSTot>
+    </total>
+  </infNFe>
+  <protNFe versao="4.00">
+    <infProt>
+      <cStat>100</cStat>
+    </infProt>
+  </protNFe>
+</NFe>

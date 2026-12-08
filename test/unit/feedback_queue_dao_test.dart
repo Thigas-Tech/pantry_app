@@ -26,9 +26,9 @@ void main() {
     createdAt: 1,
   );
 
-  test('fresh database has the v4 feedback_queue table', () async {
+  test('fresh database has schema v5 with the feedback_queue table', () async {
     final db = await helper.database;
-    expect(await db.getVersion(), 4);
+    expect(await db.getVersion(), 5);
     final rows = await db.rawQuery(
       "SELECT name FROM sqlite_master WHERE type='table' "
       "AND name='feedback_queue'",

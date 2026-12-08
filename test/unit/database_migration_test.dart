@@ -48,6 +48,20 @@ void main() {
                 last_synced INTEGER
               )
             ''');
+            // v1 also had pantries + items; the v5 step ALTERs inventory.
+            await db.execute(
+              'CREATE TABLE inventories ('
+              ' id INTEGER PRIMARY KEY AUTOINCREMENT,'
+              ' name TEXT NOT NULL, created_at INTEGER NOT NULL)',
+            );
+            await db.execute('''
+              CREATE TABLE inventory (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                barcode TEXT NOT NULL,
+                inventory_id INTEGER NOT NULL,
+                quantity REAL DEFAULT 1
+              )
+            ''');
             await db.insert('products', {
               'barcode': '111',
               'name': 'Legacy product',
@@ -120,6 +134,15 @@ void main() {
                 ' id INTEGER PRIMARY KEY AUTOINCREMENT,'
                 ' name TEXT NOT NULL, created_at INTEGER NOT NULL)',
               );
+              // The v5 step ALTERs inventory (last_unit_price/purchase_store).
+              await db.execute('''
+                CREATE TABLE inventory (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  barcode TEXT NOT NULL,
+                  inventory_id INTEGER NOT NULL,
+                  quantity REAL DEFAULT 1
+                )
+              ''');
             },
           ),
         );
@@ -149,6 +172,74 @@ void main() {
         final history = await const PriceEntryDao().listForBarcode(db, '123');
         expect(history, hasLength(1));
         expect(history.first.price, 4.99);
+      },
+    );
+  });
+
+  group('v4 -> v5 migration (NFC-e receipts)', () {
+    test(
+      'adds receipts, receipt_items, product_aliases and inventory price cols',
+      () async {
+        final factory = databaseFactoryFfi;
+        final path = await factory.getDatabasesPath().then(
+          (dir) => '$dir/migration_v5_test.db',
+        );
+        await factory.deleteDatabase(path);
+        addTearDown(() => factory.deleteDatabase(path));
+        var db = await factory.openDatabase(
+          path,
+          options: OpenDatabaseOptions(
+            version: 4,
+            onCreate: (db, version) async {
+              await db.execute(
+                'CREATE TABLE products (barcode TEXT PRIMARY KEY, name TEXT)',
+              );
+              await db.execute(
+                'CREATE TABLE inventories ('
+                ' id INTEGER PRIMARY KEY AUTOINCREMENT,'
+                ' name TEXT NOT NULL, created_at INTEGER NOT NULL)',
+              );
+              await db.execute('''
+                CREATE TABLE inventory (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  barcode TEXT NOT NULL,
+                  inventory_id INTEGER NOT NULL,
+                  quantity REAL DEFAULT 1
+                )
+              ''');
+              await db.execute(
+                'CREATE TABLE feedback_queue ('
+                ' id INTEGER PRIMARY KEY AUTOINCREMENT,'
+                ' type TEXT NOT NULL, title TEXT NOT NULL,'
+                ' description TEXT NOT NULL, diagnostics TEXT,'
+                " status TEXT NOT NULL DEFAULT 'pending',"
+                ' attempts INTEGER NOT NULL DEFAULT 0,'
+                ' last_attempt_at INTEGER, created_at INTEGER NOT NULL)',
+              );
+            },
+          ),
+        );
+        await db.close();
+
+        final helper = DatabaseHelper(
+          databaseFactory: factory,
+          databasePath: path,
+        );
+        addTearDown(helper.close);
+        db = await helper.database;
+        expect(await db.getVersion(), 5);
+
+        final tables = await db.rawQuery(
+          "SELECT name FROM sqlite_master WHERE type='table'",
+        );
+        final names = tables.map((t) => t['name']! as String).toList();
+        expect(
+          names,
+          containsAll(['receipts', 'receipt_items', 'product_aliases']),
+        );
+        final invCols = await db.rawQuery('PRAGMA table_info(inventory)');
+        final invNames = invCols.map((c) => c['name']! as String).toList();
+        expect(invNames, containsAll(['last_unit_price', 'purchase_store']));
       },
     );
   });

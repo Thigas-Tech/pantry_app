@@ -883,6 +883,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get privacyPolicy;
+
+  /// No description provided for @scanModeBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get scanModeBarcode;
+
+  /// No description provided for @scanModeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get scanModeReceipt;
+
+  /// No description provided for @scanReceiptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the QR code on the fiscal receipt'**
+  String get scanReceiptHint;
+
+  /// No description provided for @notAReceiptQr.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code is not a fiscal receipt'**
+  String get notAReceiptQr;
+
+  /// No description provided for @fetchingReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the invoice...'**
+  String get fetchingReceipt;
+
+  /// No description provided for @receiptQueuedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet: the receipt was saved and will be processed later'**
+  String get receiptQueuedOffline;
+
+  /// No description provided for @receiptFetchPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt has not been downloaded yet'**
+  String get receiptFetchPending;
+
+  /// No description provided for @receiptReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review receipt'**
+  String get receiptReviewTitle;
+
+  /// No description provided for @identifyProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify product'**
+  String get identifyProduct;
+
+  /// No description provided for @unknownProductQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which product is this?'**
+  String get unknownProductQuestion;
+
+  /// No description provided for @aliasSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Product identified — future receipts from this store will not ask again'**
+  String get aliasSaved;
+
+  /// No description provided for @addItemsToPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} items to the pantry'**
+  String addItemsToPantry(int count);
+
+  /// No description provided for @itemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items added to the pantry'**
+  String itemsAdded(int count);
+
+  /// No description provided for @receiptError.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt could not be processed'**
+  String get receiptError;
+
+  /// No description provided for @clearFiscalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear fiscal data'**
+  String get clearFiscalData;
+
+  /// No description provided for @clearFiscalDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all receipts, items and product aliases stored on this device?'**
+  String get clearFiscalDataConfirm;
+
+  /// No description provided for @fiscalDataCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal data deleted'**
+  String get fiscalDataCleared;
 }
 
 class _AppLocalizationsDelegate
