@@ -18,7 +18,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final entriesAsync = ref.watch(inventoryListProvider);
     final pantriesAsync = ref.watch(pantriesProvider);
     final activeId = ref.watch(activeInventoryProvider);
@@ -84,7 +84,7 @@ class HomeScreen extends ConsumerWidget {
     WidgetRef ref,
     InventoryEntry entry,
   ) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final deleted = await deleteInventoryItem(ref, entry.item.id);
     if (!context.mounted || deleted == null) return;
     SnackbarHelper.showWithAction(

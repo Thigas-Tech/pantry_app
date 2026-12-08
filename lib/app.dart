@@ -33,6 +33,14 @@ class PantryApp extends ConsumerWidget {
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      // Fall back to English when the device locale is not supported yet.
+      localeResolutionCallback: (deviceLocale, supported) {
+        if (deviceLocale == null) return const Locale('en');
+        for (final locale in supported) {
+          if (locale.languageCode == deviceLocale.languageCode) return locale;
+        }
+        return const Locale('en');
+      },
       home: const PantryShell(),
     );
   }

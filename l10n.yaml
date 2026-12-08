@@ -1,0 +1,13 @@
+# Explicit gen-l10n configuration for the Pantry App.
+# Docs: https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# Keep the current non-nullable getters (switching to String? would break
+# existing call sites; revisit deliberately if we want runtime fallback).
+nullable-getter: false
+# Emit a report of untranslated messages so CI can fail on missing keys.
+untranslated-messages-file: lib/l10n/untranslated.json
+# Pretty-print the generated code.
+format: true

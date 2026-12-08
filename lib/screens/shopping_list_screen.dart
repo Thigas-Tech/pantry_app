@@ -30,7 +30,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final itemsAsync = ref.watch(shoppingListProvider);
     return Scaffold(
       appBar: AppBar(
@@ -127,7 +127,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
   }
 
   Future<void> _movePurchasedToPantry(List<ShoppingItem> items) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final purchased = items.where((i) => i.purchased).toList();
     if (purchased.isEmpty) return;
     final inventoryId = ref.read(activeInventoryProvider);

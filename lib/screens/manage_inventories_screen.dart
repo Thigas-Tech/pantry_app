@@ -12,7 +12,7 @@ class ManageInventoriesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final pantriesAsync = ref.watch(pantriesProvider);
     final activeId = ref.watch(activeInventoryProvider);
     return Scaffold(
@@ -71,7 +71,7 @@ class ManageInventoriesScreen extends ConsumerWidget {
   }
 
   Future<void> _create(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final name = await _promptName(context, l10n.createPantry, l10n.pantryName);
     if (name == null || name.trim().isEmpty) return;
     final db = await ref.read(databaseProvider.future);
@@ -86,7 +86,7 @@ class ManageInventoriesScreen extends ConsumerWidget {
     int id,
     String current,
   ) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final name = await _promptName(
       context,
       l10n.renamePantry,
@@ -100,7 +100,7 @@ class ManageInventoriesScreen extends ConsumerWidget {
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref, int id) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -152,11 +152,11 @@ class ManageInventoriesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text),
-            child: Text(AppLocalizations.of(context)!.confirm),
+            child: Text(AppLocalizations.of(context).confirm),
           ),
         ],
       ),
