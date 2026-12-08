@@ -88,6 +88,9 @@
             xz
             which
             pkg-config
+            # protoc compiler used by tool/gen_protos.sh to regenerate the
+            # protobuf Dart classes from protos/*.proto.
+            protobuf
           ];
 
           env = {

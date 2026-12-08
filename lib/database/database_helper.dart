@@ -10,16 +10,22 @@ import 'package:sqflite/sqflite.dart';
 /// always enabled so cascade rules apply.
 class DatabaseHelper {
   /// Creates the helper. Pass [databaseFactory] to inject a factory in tests
-  /// (for example sqflite_common_ffi) and [inMemory] for a throwaway database.
-  DatabaseHelper({DatabaseFactory? databaseFactory, bool inMemory = false})
-    : _databaseFactory = databaseFactory,
-      _inMemory = inMemory;
+  /// (for example sqflite_common_ffi), [inMemory] for a throwaway database,
+  /// and [databasePath] to override the database file location.
+  DatabaseHelper({
+    DatabaseFactory? databaseFactory,
+    bool inMemory = false,
+    String? databasePath,
+  }) : _databaseFactory = databaseFactory,
+       _inMemory = inMemory,
+       _databasePath = databasePath;
 
   static const String _databaseName = 'pantry_app.db';
-  static const int _databaseVersion = 1;
+  static const int _databaseVersion = 2;
 
   final DatabaseFactory? _databaseFactory;
   final bool _inMemory;
+  final String? _databasePath;
   Database? _database;
 
   /// The open database, creating it on first access.
@@ -34,7 +40,8 @@ class DatabaseHelper {
     final factory = _databaseFactory ?? databaseFactory;
     final path = _inMemory
         ? inMemoryDatabasePath
-        : join(await factory.getDatabasesPath(), _databaseName);
+        : _databasePath ??
+              join(await factory.getDatabasesPath(), _databaseName);
     logInfo('Opening database at $path');
     return factory.openDatabase(
       path,
@@ -42,11 +49,12 @@ class DatabaseHelper {
         version: _databaseVersion,
         onCreate: (db, version) async {
           await _createBaseline(db);
+          await _applyMigrations(db, 1, version);
           await const InventoriesDao().seedDefault(db);
         },
         onUpgrade: (db, oldVersion, newVersion) async {
           logWarning('Upgrading database from $oldVersion to $newVersion');
-          // The baseline is the only schema so far; future migrations go here.
+          await _applyMigrations(db, oldVersion, newVersion);
         },
         onConfigure: (db) async {
           await db.execute('PRAGMA foreign_keys = ON');
@@ -129,7 +137,22 @@ class DatabaseHelper {
       'CREATE INDEX idx_shopping_pantry ON shopping_list( '
       'inventory_id, purchased, sort_order)',
     );
-    logInfo('Baseline schema created (version $_databaseVersion)');
+    logInfo('Baseline schema created (version 1)');
+  }
+
+  /// Applies schema migrations step by step from [oldVersion] to
+  /// [newVersion]. Never edit an already-shipped step; add a new one.
+  Future<void> _applyMigrations(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      // v2: protobuf payload + HTTP ETag for the product cache.
+      await db.execute('ALTER TABLE products ADD COLUMN etag TEXT');
+      await db.execute('ALTER TABLE products ADD COLUMN payload BLOB');
+      logInfo('Migrated schema to version 2 (products.etag, products.payload)');
+    }
   }
 
   /// Closes the database. Mainly used by tests.

@@ -1,0 +1,120 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pantry_app/database/database_helper.dart';
+import 'package:pantry_app/database/product_dao.dart';
+import 'package:pantry_app/models/product.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+void main() {
+  setUpAll(sqfliteFfiInit);
+
+  group('v1 -> v2 migration', () {
+    test('adds etag and payload columns to an existing v1 database', () async {
+      // Simulate a v1 install on a real file: create the products table
+      // without the v2 columns at version 1, close, then reopen through
+      // DatabaseHelper (v2) which must run onUpgrade.
+      final factory = databaseFactoryFfi;
+      final path = await factory.getDatabasesPath().then(
+        (dir) => '$dir/migration_test.db',
+      );
+      await factory.deleteDatabase(path);
+      addTearDown(() => factory.deleteDatabase(path));
+      var db = await factory.openDatabase(
+        path,
+        options: OpenDatabaseOptions(
+          version: 1,
+          onCreate: (db, version) async {
+            // The real v1 baseline products table (without v2 columns).
+            await db.execute('''
+              CREATE TABLE products (
+                barcode TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                brand TEXT,
+                image_url TEXT,
+                category TEXT,
+                quantity TEXT,
+                ingredients TEXT,
+                serving_size TEXT,
+                energy_kcal REAL,
+                protein_g REAL,
+                carbs_g REAL,
+                fat_g REAL,
+                fiber_g REAL,
+                salt_g REAL,
+                nutriscore_grade TEXT,
+                source TEXT NOT NULL DEFAULT 'api',
+                last_synced INTEGER
+              )
+            ''');
+            await db.insert('products', {
+              'barcode': '111',
+              'name': 'Legacy product',
+              'source': 'api',
+              'last_synced': 123,
+            });
+          },
+        ),
+      );
+      await db.close();
+
+      // Reopen the same file through DatabaseHelper, which must run onUpgrade.
+      final helper = DatabaseHelper(
+        databaseFactory: factory,
+        databasePath: path,
+      );
+      addTearDown(helper.close);
+      db = await helper.database;
+
+      // v2 columns exist and the legacy row is still readable via fallback.
+      final product = await const ProductDao().getByBarcode(db, '111');
+      expect(product, isNotNull);
+      expect(product!.name, 'Legacy product');
+      expect(product.lastSynced, 123);
+
+      // New writes go through the protobuf payload.
+      await const ProductDao().upsert(
+        db,
+        const Product(
+          barcode: '222',
+          name: 'New product',
+          source: 'manual',
+          etag: '"w/xyz"',
+        ),
+      );
+      final row = await db.query(
+        'products',
+        where: 'barcode = ?',
+        whereArgs: ['222'],
+      );
+      expect(row.first['payload'], isA<List<int>>());
+      expect(row.first['etag'], '"w/xyz"');
+      final decoded = await const ProductDao().getByBarcode(db, '222');
+      expect(decoded!.etag, '"w/xyz"');
+      expect(decoded.source, 'manual');
+    });
+  });
+
+  group('ProductDao protobuf payload', () {
+    test('upsert stores payload and getByBarcode decodes it', () async {
+      final helper = DatabaseHelper(
+        databaseFactory: databaseFactoryFfi,
+        inMemory: true,
+      );
+      addTearDown(helper.close);
+      final db = await helper.database;
+      await const ProductDao().upsert(
+        db,
+        const Product(
+          barcode: '333',
+          name: 'Proto product',
+          source: 'api',
+          energyKcal: 99,
+          etag: '"e1"',
+        ),
+      );
+      final product = await const ProductDao().getByBarcode(db, '333');
+      expect(product!.name, 'Proto product');
+      expect(product.energyKcal, 99);
+      expect(product.etag, '"e1"');
+    });
+  });
+}

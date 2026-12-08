@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package pantry;
+
+// CachedProduct is the protobuf payload stored in the `payload` BLOB column
+// of the `products` SQLite table. It mirrors the columnar fields so the cache
+// can be served even when the row was written before the protobuf migration,
+// and it carries the HTTP `etag` so the future gRPC backend / OFF proxy can
+// revalidate without refetching unchanged data.
+//
+// Regenerate the Dart classes after editing this file with:
+//   nix develop .#ci --command ./tool/gen_protos.sh
+message CachedProduct {
+  string barcode = 1;
+  string name = 2;
+  optional string brand = 3;
+  optional string image_url = 4;
+  optional string category = 5;
+  optional string quantity = 6;
+  optional string ingredients = 7;
+  optional string serving_size = 8;
+  optional double energy_kcal = 9;
+  optional double protein_g = 10;
+  optional double carbs_g = 11;
+  optional double fat_g = 12;
+  optional double fiber_g = 13;
+  optional double salt_g = 14;
+  optional string nutriscore_grade = 15;
+  // 'api' for OFF-fetched products, 'manual' for user-created ones.
+  optional string source = 16;
+  // Unix epoch millis of the last successful sync with the remote source.
+  optional int64 last_synced = 17;
+  // HTTP ETag of the last OFF response for this product (may be empty).
+  optional string etag = 18;
+}

@@ -61,7 +61,10 @@ jobs:
             if [ "$(cat lib/l10n/untranslated.json)" != "{}" ]; then
               echo "Untranslated messages found:"; cat lib/l10n/untranslated.json; exit 1
             fi
-            DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart" ! -name "untranslated.json"); dart format --output=none --set-exit-if-changed $DART_FILES
+            # Regenerate protobuf classes and fail CI if they drift from protos/.
+            ./tool/gen_protos.sh
+            git diff --exit-code -- lib/generated protos || { echo "Generated protobuf files are stale; run ./tool/gen_protos.sh"; exit 1; }
+            DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart" ! -name "untranslated.json" ! -path "lib/generated/*"); dart format --output=none --set-exit-if-changed $DART_FILES
             dart analyze --fatal-infos --fatal-warnings lib/ test/ integration_test/
             dart run custom_lint
           '

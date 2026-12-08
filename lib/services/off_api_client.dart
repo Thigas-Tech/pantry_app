@@ -1,13 +1,39 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:pantry_app/models/product.dart';
 import 'package:pantry_app/utils/logger.dart';
 
+/// Outcome of a product lookup against the Open Food Facts API.
+class OffFetchResult {
+  /// Creates a fetch result.
+  const OffFetchResult({
+    this.product,
+    this.etag,
+    this.notModified = false,
+    this.rateLimited = false,
+  });
+
+  /// The fetched product, or null when unknown / not modified / rate limited.
+  final Product? product;
+
+  /// The ETag returned by the server (echoed on 304 responses), if any.
+  final String? etag;
+
+  /// True when the server answered 304 Not Modified for the sent ETag.
+  final bool notModified;
+
+  /// True when the server answered 429 Too Many Requests.
+  final bool rateLimited;
+}
+
 /// Thin HTTP client for the Open Food Facts v3 API.
 ///
 /// Reads do not require authentication, but a descriptive User-Agent header
-/// is mandatory per the OFF terms of use.
+/// is mandatory per the OFF terms of use. Requests are conditional
+/// (If-None-Match) when an [OffFetchResult.etag] is available, ask for gzip
+/// compression, and respect 429 Retry-After instead of hammering the API.
 class OffApiClient {
   /// Creates the client with an optional injected [http.Client] for tests.
   OffApiClient({http.Client? client}) : _client = client ?? http.Client();
@@ -18,14 +44,32 @@ class OffApiClient {
 
   final http.Client _client;
 
-  Map<String, String> get _headers => {'User-Agent': _userAgent};
+  Map<String, String> _headers({String? etag}) => {
+    'User-Agent': _userAgent,
+    // Ask for gzip and decode it manually when the server complies.
+    'Accept-Encoding': 'gzip',
+    if (etag != null && etag.isNotEmpty) 'If-None-Match': etag,
+  };
+
+  /// Decodes a response body, inflating gzip when the server sent it.
+  String _decodeBody(http.Response response) {
+    final encoding = response.headers['content-encoding'];
+    if (encoding == 'gzip') {
+      return utf8.decode(gzip.decode(response.bodyBytes));
+    }
+    return response.body;
+  }
 
   /// Fetches the product for [barcode] from Open Food Facts.
   ///
-  /// Returns null when the product is unknown (status 404 or status != 1).
-  Future<Product?> fetchProduct(
+  /// When [etag] is provided it is sent as If-None-Match; a 304 response
+  /// yields [OffFetchResult.notModified] with no product. A 429 response
+  /// yields [OffFetchResult.rateLimited] and the Retry-After value is
+  /// logged so callers can back off.
+  Future<OffFetchResult> fetchProduct(
     String barcode, {
     String language = 'en',
+    String? etag,
   }) async {
     final uri = Uri.parse('$_baseUrl/api/v3/product/$barcode').replace(
       queryParameters: {
@@ -46,19 +90,34 @@ class OffApiClient {
       },
     );
     try {
-      final response = await _client.get(uri, headers: _headers);
+      final response = await _client.get(uri, headers: _headers(etag: etag));
+      final responseEtag = response.headers['etag'];
+      if (response.statusCode == 304) {
+        logInfo('OFF 304 Not Modified for $barcode (etag $responseEtag)');
+        return OffFetchResult(notModified: true, etag: responseEtag ?? etag);
+      }
+      if (response.statusCode == 429) {
+        final retryAfter = response.headers['retry-after'];
+        logWarning(
+          'OFF rate limited for $barcode (429, Retry-After: $retryAfter)',
+        );
+        return const OffFetchResult(rateLimited: true);
+      }
       if (response.statusCode != 200) {
         logWarning('OFF lookup for $barcode returned ${response.statusCode}');
-        return null;
+        return const OffFetchResult();
       }
-      final body = jsonDecode(response.body) as Map<String, dynamic>;
-      if (body['status'] != 1) return null;
+      final body = jsonDecode(_decodeBody(response)) as Map<String, dynamic>;
+      if (body['status'] != 1) return OffFetchResult(etag: responseEtag);
       final raw = body['product'] as Map<String, dynamic>?;
-      if (raw == null) return null;
-      return _productFromOff(raw, barcode, language);
+      if (raw == null) return OffFetchResult(etag: responseEtag);
+      return OffFetchResult(
+        product: _productFromOff(raw, barcode, language),
+        etag: responseEtag,
+      );
     } on Exception catch (error, stackTrace) {
       logError('OFF lookup for $barcode failed', error, stackTrace);
-      return null;
+      return const OffFetchResult();
     }
   }
 
@@ -85,9 +144,16 @@ class OffApiClient {
       },
     );
     try {
-      final response = await _client.get(uri, headers: _headers);
+      final response = await _client.get(uri, headers: _headers());
+      if (response.statusCode == 429) {
+        logWarning(
+          'OFF search rate limited (429, Retry-After: '
+          '${response.headers['retry-after']})',
+        );
+        return [];
+      }
       if (response.statusCode != 200) return [];
-      final body = jsonDecode(response.body) as Map<String, dynamic>;
+      final body = jsonDecode(_decodeBody(response)) as Map<String, dynamic>;
       final products = body['products'] as List<dynamic>? ?? [];
       return products
           .map(

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -43,46 +44,106 @@ void main() {
   });
 
   group('fetchProduct', () {
-    test('maps a v3 product response to Product', () async {
+    test('maps a v3 product response to Product with etag', () async {
       when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
-        (_) async => http.Response(offProductBody('7613035974685'), 200),
+        (_) async => http.Response(
+          offProductBody('7613035974685'),
+          200,
+          headers: {'etag': '"abc123"'},
+        ),
       );
       final api = OffApiClient(client: client);
-      final product = await api.fetchProduct('7613035974685');
-      expect(product, isNotNull);
-      expect(product!.barcode, '7613035974685');
-      expect(product.name, 'Whole Milk');
-      expect(product.brand, 'DairyCo');
-      expect(product.quantity, '1 L');
-      expect(product.energyKcal, 50);
-      expect(product.proteinG, 3.3);
-      expect(product.nutriscoreGrade, 'b');
-      expect(product.source, 'api');
-      expect(product.lastSynced, isNotNull);
+      final result = await api.fetchProduct('7613035974685');
+      expect(result.product, isNotNull);
+      expect(result.etag, '"abc123"');
+      expect(result.notModified, isFalse);
+      expect(result.rateLimited, isFalse);
+      expect(result.product!.barcode, '7613035974685');
+      expect(result.product!.name, 'Whole Milk');
+      expect(result.product!.brand, 'DairyCo');
+      expect(result.product!.quantity, '1 L');
+      expect(result.product!.energyKcal, 50);
+      expect(result.product!.proteinG, 3.3);
+      expect(result.product!.nutriscoreGrade, 'b');
+      expect(result.product!.source, 'api');
+      expect(result.product!.lastSynced, isNotNull);
     });
 
-    test('returns null when product is unknown (status 0)', () async {
+    test('sends If-None-Match when an etag is provided', () async {
+      when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
+        (_) async =>
+            http.Response(offProductBody('1'), 200, headers: {'etag': '"v2"'}),
+      );
+      final api = OffApiClient(client: client);
+      await api.fetchProduct('1', etag: '"v1"');
+      final captured =
+          verify(
+                () => client.get(any(), headers: captureAny(named: 'headers')),
+              ).captured.single
+              as Map<String, String>;
+      expect(captured['If-None-Match'], '"v1"');
+      expect(captured['Accept-Encoding'], 'gzip');
+    });
+
+    test('returns notModified on 304 and echoes the etag', () async {
+      when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
+        (_) async => http.Response('', 304, headers: {'etag': '"v1"'}),
+      );
+      final api = OffApiClient(client: client);
+      final result = await api.fetchProduct('1', etag: '"v1"');
+      expect(result.notModified, isTrue);
+      expect(result.product, isNull);
+      expect(result.etag, '"v1"');
+    });
+
+    test('returns rateLimited on 429', () async {
+      when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
+        (_) async =>
+            http.Response('slow down', 429, headers: {'retry-after': '30'}),
+      );
+      final api = OffApiClient(client: client);
+      final result = await api.fetchProduct('1');
+      expect(result.rateLimited, isTrue);
+      expect(result.product, isNull);
+    });
+
+    test('decodes gzip-encoded bodies', () async {
+      final gzipped = gzip.encode(utf8.encode(offProductBody('42')));
+      when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
+        (_) async => http.Response.bytes(
+          gzipped,
+          200,
+          headers: {'content-encoding': 'gzip'},
+        ),
+      );
+      final api = OffApiClient(client: client);
+      final result = await api.fetchProduct('42');
+      expect(result.product?.name, 'Whole Milk');
+    });
+
+    test('returns empty result when product is unknown (status 0)', () async {
       when(() => client.get(any(), headers: any(named: 'headers'))).thenAnswer(
         (_) async => http.Response(offProductBody('000', status: 0), 200),
       );
       final api = OffApiClient(client: client);
-      expect(await api.fetchProduct('000'), isNull);
+      final result = await api.fetchProduct('000');
+      expect(result.product, isNull);
     });
 
-    test('returns null on non-200', () async {
+    test('returns empty result on non-200', () async {
       when(
         () => client.get(any(), headers: any(named: 'headers')),
       ).thenAnswer((_) async => http.Response('nope', 500));
       final api = OffApiClient(client: client);
-      expect(await api.fetchProduct('1'), isNull);
+      expect((await api.fetchProduct('1')).product, isNull);
     });
 
-    test('returns null on network error', () async {
+    test('returns empty result on network error', () async {
       when(
         () => client.get(any(), headers: any(named: 'headers')),
       ).thenThrow(http.ClientException('no network'));
       final api = OffApiClient(client: client);
-      expect(await api.fetchProduct('1'), isNull);
+      expect((await api.fetchProduct('1')).product, isNull);
     });
   });
 
@@ -103,6 +164,14 @@ void main() {
       expect(results, hasLength(1));
       expect(results.first.barcode, '111');
       expect(results.first.name, 'Milk');
+    });
+
+    test('returns empty list on 429', () async {
+      when(
+        () => client.get(any(), headers: any(named: 'headers')),
+      ).thenAnswer((_) async => http.Response('slow down', 429));
+      final api = OffApiClient(client: client);
+      expect(await api.searchProducts('milk'), isEmpty);
     });
   });
 }
