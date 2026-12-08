@@ -68,10 +68,11 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">final connectivityProvider = StreamProvider&lt;bool&gt;(
-  (ref) =&gt; ref
-      .watch(connectionCheckerProvider)
-      .onStatusChange
-      .map((status) =&gt; status == InternetConnectionStatus.connected),
+  (ref) =&gt; ref.watch(connectionCheckerProvider).onStatusChange.map((status) {
+    final connected = status == InternetConnectionStatus.connected;
+    addBreadcrumb(connected ? &#39;connectivity:online&#39; : &#39;connectivity:offline&#39;);
+    return connected;
+  }),
 );</code></pre>
 </section>
 

@@ -99,22 +99,37 @@ logged so callers can back off.</p>
       &#39;lc&#39;: language,
     },
   );
+  final stopwatch = Stopwatch()..start();
   try {
     final response = await _client.get(uri, headers: _headers(etag: etag));
+    &#47;&#47; Breadcrumb with method&#47;path&#47;status&#47;duration only — never the body,
+    &#47;&#47; query parameters or auth headers. Barcodes identify products, not
+    &#47;&#47; people, so they are safe to record.
+    addBreadcrumb(
+      &#39;http:GET &#47;api&#47;v3&#47;product&#47;$barcode -&gt; ${response.statusCode} &#39;
+      &#39;in ${stopwatch.elapsedMilliseconds}ms&#39;,
+    );
     final responseEtag = response.headers[&#39;etag&#39;];
     if (response.statusCode == 304) {
-      logInfo(&#39;OFF 304 Not Modified for $barcode (etag $responseEtag)&#39;);
+      logInfo(
+        &#39;OFF 304 Not Modified for $barcode (etag $responseEtag)&#39;,
+        tag: &#39;network&#39;,
+      );
       return OffFetchResult(notModified: true, etag: responseEtag ?? etag);
     }
     if (response.statusCode == 429) {
       final retryAfter = response.headers[&#39;retry-after&#39;];
       logWarning(
         &#39;OFF rate limited for $barcode (429, Retry-After: $retryAfter)&#39;,
+        tag: &#39;network&#39;,
       );
       return const OffFetchResult(rateLimited: true);
     }
     if (response.statusCode != 200) {
-      logWarning(&#39;OFF lookup for $barcode returned ${response.statusCode}&#39;);
+      logWarning(
+        &#39;OFF lookup for $barcode returned ${response.statusCode}&#39;,
+        tag: &#39;network&#39;,
+      );
       return const OffFetchResult();
     }
     final body = jsonDecode(_decodeBody(response)) as Map&lt;String, dynamic&gt;;
@@ -126,7 +141,12 @@ logged so callers can back off.</p>
       etag: responseEtag,
     );
   } on Exception catch (error, stackTrace) {
-    logError(&#39;OFF lookup for $barcode failed&#39;, error, stackTrace);
+    logError(
+      &#39;OFF lookup for $barcode failed&#39;,
+      tag: &#39;network&#39;,
+      error: error,
+      stackTrace: stackTrace,
+    );
     return const OffFetchResult();
   }
 }</code></pre>

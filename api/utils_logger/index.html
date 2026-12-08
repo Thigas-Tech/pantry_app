@@ -61,6 +61,19 @@
     
 
 
+    <section class="summary offset-anchor" id="classes">
+      <h2>Classes</h2>
+      <dl>
+          <dt id="LogEntry">
+  <span class="name "><a href="../utils_logger/LogEntry-class.html">LogEntry</a></span> 
+
+</dt>
+<dd>
+  A single structured, redacted log entry kept in memory.
+</dd>
+
+      </dl>
+    </section>
 
     <section class="summary offset-anchor" id="enums">
       <h2>Enums</h2>
@@ -79,59 +92,53 @@
 
 
 
-
-
-    <section class="summary offset-anchor" id="functions">
-      <h2>Functions</h2>
-      <dl class="callables">
-          <dt id="logError" class="callable">
-  <span class="name"><a href="../utils_logger/logError.html">logError</a></span><span class="signature">(<wbr><span class="parameter" id="logError-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, [</span><span class="parameter" id="logError-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">error</span>, </span><span class="parameter" id="logError-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a>?</span> <span class="parameter-name">stackTrace</span></span>])
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
+    <section class="summary offset-anchor" id="constants">
+      <h2>Constants</h2>
+      <dl class="properties">
+          <dt id="breadcrumbMaxEntries" class="constant">
+    <span class="name "><a href="../utils_logger/breadcrumbMaxEntries-constant.html">breadcrumbMaxEntries</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
 </dt>
 <dd>
-  Logs an error message together with an optional <code>error</code> object.
+  Maximum number of breadcrumbs kept in memory.
   
 
 </dd>
 
-          <dt id="logInfo" class="callable">
-  <span class="name"><a href="../utils_logger/logInfo.html">logInfo</a></span><span class="signature">(<wbr><span class="parameter" id="logInfo-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
+          <dt id="defaultLogTag" class="constant">
+    <span class="name "><a href="../utils_logger/defaultLogTag-constant.html">defaultLogTag</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   
 
 </dt>
 <dd>
-  Logs an informational message. See <a href="../utils_logger/logMessage.html">logMessage</a>.
+  Default tag used when a log call does not specify one.
   
 
 </dd>
 
-          <dt id="logMessage" class="callable">
-  <span class="name"><a href="../utils_logger/logMessage.html">logMessage</a></span><span class="signature">(<wbr><span class="parameter" id="logMessage-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logMessage-param-level"><span class="type-annotation"><a href="../utils_logger/LogLevel.html">LogLevel</a></span> <span class="parameter-name">level</span> = <span class="default-value">LogLevel.info</span></span>})
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
+          <dt id="logBufferMaxEntries" class="constant">
+    <span class="name "><a href="../utils_logger/logBufferMaxEntries-constant.html">logBufferMaxEntries</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
 </dt>
 <dd>
-  Logs <code>message</code> at <code>level</code> to the developer console.
+  Maximum number of entries kept in the in-memory ring buffer.
   
 
 </dd>
 
-          <dt id="logWarning" class="callable">
-  <span class="name"><a href="../utils_logger/logWarning.html">logWarning</a></span><span class="signature">(<wbr><span class="parameter" id="logWarning-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
+          <dt id="maxLogFieldLength" class="constant">
+    <span class="name "><a href="../utils_logger/maxLogFieldLength-constant.html">maxLogFieldLength</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
 </dt>
 <dd>
-  Logs a warning message. See <a href="../utils_logger/logMessage.html">logMessage</a>.
+  Maximum characters kept per message/error field.
   
 
 </dd>
@@ -139,6 +146,165 @@
       </dl>
     </section>
 
+
+    <section class="summary offset-anchor" id="functions">
+      <h2>Functions</h2>
+      <dl class="callables">
+          <dt id="addBreadcrumb" class="callable">
+  <span class="name"><a href="../utils_logger/addBreadcrumb.html">addBreadcrumb</a></span><span class="signature">(<wbr><span class="parameter" id="addBreadcrumb-param-breadcrumb"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">breadcrumb</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Records a breadcrumb (navigation, lifecycle, connectivity, network
+status) for context around later errors. Redacted and capped at
+<a href="../utils_logger/breadcrumbMaxEntries-constant.html">breadcrumbMaxEntries</a>.
+  
+
+</dd>
+
+          <dt id="clearLogState" class="callable">
+  <span class="name"><a href="../utils_logger/clearLogState.html">clearLogState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Clears the ring buffer, breadcrumbs and sink. Used by tests.
+  
+
+</dd>
+
+          <dt id="logDebug" class="callable">
+  <span class="name"><a href="../utils_logger/logDebug.html">logDebug</a></span><span class="signature">(<wbr><span class="parameter" id="logDebug-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logDebug-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">defaultLogTag</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Logs a debug message (console output in debug builds only).
+  
+
+</dd>
+
+          <dt id="logError" class="callable">
+  <span class="name"><a href="../utils_logger/logError.html">logError</a></span><span class="signature">(<wbr><span class="parameter" id="logError-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logError-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">defaultLogTag</span>, </span><span class="parameter" id="logError-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">error</span>, </span><span class="parameter" id="logError-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a>?</span> <span class="parameter-name">stackTrace</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Logs an error message together with an optional <code>error</code> and <code>stackTrace</code>.
+  
+
+</dd>
+
+          <dt id="logFatal" class="callable">
+  <span class="name"><a href="../utils_logger/logFatal.html">logFatal</a></span><span class="signature">(<wbr><span class="parameter" id="logFatal-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logFatal-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">&#39;crash&#39;</span>, </span><span class="parameter" id="logFatal-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">error</span>, </span><span class="parameter" id="logFatal-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a>?</span> <span class="parameter-name">stackTrace</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Logs a fatal, unhandled error (crash capture). Defaults to the <code>crash</code> tag.
+  
+
+</dd>
+
+          <dt id="logInfo" class="callable">
+  <span class="name"><a href="../utils_logger/logInfo.html">logInfo</a></span><span class="signature">(<wbr><span class="parameter" id="logInfo-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logInfo-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">defaultLogTag</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Logs an informational message.
+  
+
+</dd>
+
+          <dt id="logWarning" class="callable">
+  <span class="name"><a href="../utils_logger/logWarning.html">logWarning</a></span><span class="signature">(<wbr><span class="parameter" id="logWarning-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="logWarning-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">defaultLogTag</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Logs a warning message.
+  
+
+</dd>
+
+          <dt id="setLogEntrySink" class="callable">
+  <span class="name"><a href="../utils_logger/setLogEntrySink.html">setLogEntrySink</a></span><span class="signature">(<wbr><span class="parameter" id="setLogEntrySink-param-sink"><span class="type-annotation"><a href="../utils_logger/LogEntrySink.html">LogEntrySink</a>?</span> <span class="parameter-name">sink</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Installs (or clears, with <code>null</code>) the <a href="../utils_logger/LogEntrySink.html">LogEntrySink</a> receiving every entry.
+  
+
+</dd>
+
+          <dt id="snapshotBreadcrumbs" class="callable">
+  <span class="name"><a href="../utils_logger/snapshotBreadcrumbs.html">snapshotBreadcrumbs</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns an unmodifiable snapshot of the breadcrumbs.
+  
+
+</dd>
+
+          <dt id="snapshotLogBuffer" class="callable">
+  <span class="name"><a href="../utils_logger/snapshotLogBuffer.html">snapshotLogBuffer</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../utils_logger/LogEntry-class.html">LogEntry</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns an unmodifiable snapshot of the in-memory log ring buffer.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="typedefs">
+      <h2>Typedefs</h2>
+      <dl>
+          
+  <dt id="LogEntrySink" class="callable">
+    <span class="name"><a href="../utils_logger/LogEntrySink.html">LogEntrySink</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-entry"><span class="type-annotation"><a href="../utils_logger/LogEntry-class.html">LogEntry</a></span> <span class="parameter-name">entry</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Optional sink (for example the rotating log file writer) that receives
+every structured entry, in addition to the console and the ring buffer.
+    
+
+  </dd>
+
+      </dl>
+    </section>
 
   </div> <!-- /.main-content -->
   <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
@@ -184,6 +350,7 @@
       <li><a href="../providers_changelog_provider/">providers/changelog_provider</a></li>
       <li><a href="../providers_connectivity_provider/">providers/connectivity_provider</a></li>
       <li><a href="../providers_database_provider/">providers/database_provider</a></li>
+      <li><a href="../providers_diagnostics_provider/">providers/diagnostics_provider</a></li>
       <li><a href="../providers_inventory_provider/">providers/inventory_provider</a></li>
       <li><a href="../providers_notification_provider/">providers/notification_provider</a></li>
       <li><a href="../providers_off_provider/">providers/off_provider</a></li>
@@ -204,6 +371,8 @@
       <li><a href="../screens_settings_screen/">screens/settings_screen</a></li>
       <li><a href="../screens_shopping_list_screen/">screens/shopping_list_screen</a></li>
       <li><a href="../services_changelog_service/">services/changelog_service</a></li>
+      <li><a href="../services_diagnostics_service/">services/diagnostics_service</a></li>
+      <li><a href="../services_log_file_writer/">services/log_file_writer</a></li>
       <li><a href="../services_notification_service/">services/notification_service</a></li>
       <li><a href="../services_off_api_client/">services/off_api_client</a></li>
       <li><a href="../services_off_submit_service/">services/off_submit_service</a></li>
@@ -211,6 +380,7 @@
       <li><a href="../services_product_image_cache/">services/product_image_cache</a></li>
       <li><a href="../services_product_repository/">services/product_repository</a></li>
       <li><a href="../utils_date_helpers/">utils/date_helpers</a></li>
+      <li><a href="../utils_log_redactor/">utils/log_redactor</a></li>
       <li><a href="../utils_logger/">utils/logger</a></li>
       <li><a href="../utils_snackbar_helper/">utils/snackbar_helper</a></li>
       <li><a href="../widgets_add_price_sheet/">widgets/add_price_sheet</a></li>

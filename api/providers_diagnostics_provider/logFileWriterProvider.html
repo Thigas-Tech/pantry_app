@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="description" content="API docs for the logMessage function from the logger library, for the Dart programming language.">
-  <title>logMessage function - logger library - Dart API</title>
+  <meta name="description" content="API docs for the logFileWriterProvider property from the diagnostics_provider library, for the Dart programming language.">
+  <title>logFileWriterProvider property - diagnostics_provider library - Dart API</title>
 
 
   
@@ -25,10 +25,10 @@
   <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
   <ol class="breadcrumbs gt-separated dark hidden-xs">
     <li><a href="../index.html">pantry_app</a></li>
-    <li><a href="../utils_logger/">utils&#47;logger.dart</a></li>
-    <li class="self-crumb">logMessage function</li>
+    <li><a href="../providers_diagnostics_provider/">providers&#47;diagnostics_provider.dart</a></li>
+    <li class="self-crumb">logFileWriterProvider property</li>
   </ol>
-  <div class="self-name">logMessage</div>
+  <div class="self-name">logFileWriterProvider</div>
   <form class="search navbar-right" role="search">
     <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
   </form>
@@ -45,45 +45,37 @@
   <div
       id="dartdoc-main-content"
       class="main-content"
-      data-above-sidebar="utils_logger&#47;utils_logger-library-sidebar.html"
+      data-above-sidebar="providers_diagnostics_provider&#47;providers_diagnostics_provider-library-sidebar.html"
       data-below-sidebar="">
       <div>
-<h1><span class="kind-function">logMessage</span> function 
+<h1><span class="kind-top-level-property">logFileWriterProvider</span> top-level property 
  
 </h1></div>
 
-    <section class="multi-line-signature">
-        
-<span class="returntype">void</span>
-<span class="name ">logMessage</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="logMessage-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span></li>
-<li><span class="parameter" id="logMessage-param-level"><span class="type-annotation"><a href="../utils_logger/LogLevel.html">LogLevel</a></span> <span class="parameter-name">level</span> = <span class="default-value">LogLevel.info</span>, </span></li>
-</ol>})
+        <section class="multi-line-signature">
+          
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/Provider-class.html">Provider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../services_log_file_writer/LogFileWriter-class.html">LogFileWriter</a></span>&gt;</span>
+          <span class="name ">logFileWriterProvider</span>
+          <div class="features"><span class="feature">final</span></div>
 
+        </section>
         
-
-    </section>
-    
 <section class="desc markdown">
-  <p>Logs <code>message</code> at <code>level</code> to the developer console.</p>
-<p>Verbose output is only emitted in debug builds; in release builds only
-warnings and errors are kept. Secrets and PII must never be logged.</p>
+  <p>Provides the rotating on-disk log writer (512 KB x 3 files).</p>
+<p>Disposed with the container; <a href="../services_log_file_writer/LogFileWriter/flush.html">LogFileWriter.flush</a> is also called on app
+lifecycle pause/hide/detach (see <code>lib/app.dart</code>).</p>
 </section>
 
-
-    
+        
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void logMessage(String message, {LogLevel level = LogLevel.info}) {
-  switch (level) {
-    case LogLevel.info:
-      developer.log(message, name: &#39;pantry_app&#39;, level: 800);
-    case LogLevel.warning:
-      developer.log(message, name: &#39;pantry_app&#39;, level: 900);
-    case LogLevel.error:
-      developer.log(message, name: &#39;pantry_app&#39;, level: 1000);
-  }
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">final logFileWriterProvider = Provider&lt;LogFileWriter&gt;((ref) {
+  final writer = LogFileWriter();
+  ref.onDispose(writer.dispose);
+  return writer;
+});</code></pre>
 </section>
+
 
 
   </div> <!-- /.main-content -->
@@ -96,11 +88,11 @@ warnings and errors are kept. Secrets and PII must never be logged.</p>
 </header>
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="../index.html">pantry_app</a></li>
-    <li><a href="../utils_logger/">logger</a></li>
-    <li class="self-crumb">logMessage function</li>
+    <li><a href="../providers_diagnostics_provider/">diagnostics_provider</a></li>
+    <li class="self-crumb">logFileWriterProvider property</li>
 </ol>
 
-    <h5>logger library</h5>
+    <h5>diagnostics_provider library</h5>
     <div id="dartdoc-sidebar-left-content"></div>
   </div><!--/.sidebar-offcanvas-left-->
   <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">

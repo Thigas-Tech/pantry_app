@@ -92,12 +92,20 @@
       &#39;lc&#39;: language,
     },
   );
+  final stopwatch = Stopwatch()..start();
   try {
     final response = await _client.get(uri, headers: _headers());
+    &#47;&#47; Never record the search terms: free text typed by the user may
+    &#47;&#47; contain personal data (AGENTS.md rule 6).
+    addBreadcrumb(
+      &#39;http:GET &#47;cgi&#47;search.pl -&gt; ${response.statusCode} &#39;
+      &#39;in ${stopwatch.elapsedMilliseconds}ms&#39;,
+    );
     if (response.statusCode == 429) {
       logWarning(
         &#39;OFF search rate limited (429, Retry-After: &#39;
         &#39;${response.headers[&#39;retry-after&#39;]})&#39;,
+        tag: &#39;network&#39;,
       );
       return [];
     }
@@ -115,7 +123,13 @@
         .whereType&lt;Product&gt;()
         .toList();
   } on Exception catch (error, stackTrace) {
-    logError(&quot;OFF search for &#39;$query&#39; failed&quot;, error, stackTrace);
+    &#47;&#47; The query text is intentionally NOT logged (it is user input).
+    logError(
+      &#39;OFF search failed&#39;,
+      tag: &#39;network&#39;,
+      error: error,
+      stackTrace: stackTrace,
+    );
     return [];
   }
 }</code></pre>

@@ -83,7 +83,12 @@
         .toList();
   } on Object catch (error, stackTrace) {
     &#47;&#47; rootBundle throws FlutterError on missing assets, hence catch (Object).
-    logError(&#39;Failed to load changelog asset $path&#39;, error, stackTrace);
+    logError(
+      &#39;Failed to load changelog asset $path&#39;,
+      tag: &#39;changelog&#39;,
+      error: error,
+      stackTrace: stackTrace,
+    );
     return const [];
   }
 }</code></pre>

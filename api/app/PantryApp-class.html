@@ -56,6 +56,9 @@
 <section class="desc markdown">
   <p>Root widget of the Pantry App: theme (Material You capable), locale and
 the navigation shell.</p>
+<p>Also wires diagnostics: a <a href="https://api.flutter.dev/flutter/widgets/NavigatorObserver-class.html">NavigatorObserver</a> recording route names as
+breadcrumbs and an <a href="https://api.flutter.dev/flutter/widgets/AppLifecycleListener-class.html">AppLifecycleListener</a> recording lifecycle transitions
+and flushing the log file when the app goes to the background.</p>
 </section>
 
 
@@ -70,7 +73,6 @@ the navigation shell.</p>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
         <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget-class.html">ConsumerWidget</a></li>
       <li>PantryApp</li>
     </ul>
   </dd>
@@ -150,19 +152,6 @@ the navigation shell.</p>
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="build" class="callable">
-  <span class="name"><a href="../app/PantryApp/build.html">build</a></span><span class="signature">(<wbr><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Describes the part of the user interface represented by this widget.
-  <div class="features"><span class="feature">override</span></div>
-
-</dd>
-
         <dt id="createElement" class="callable inherited">
   <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
@@ -176,16 +165,16 @@ the navigation shell.</p>
 
 </dd>
 
-        <dt id="createState" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; _ConsumerState</span>
+        <dt id="createState" class="callable">
+  <span class="name"><a href="../app/PantryApp/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../app/PantryApp-class.html">PantryApp</a></span>&gt;</span></span>
   </span>
   
 
 </dt>
-<dd class="inherited">
+<dd>
   Creates the mutable state for this widget at a given location in the tree.
-  <div class="features"><span class="feature">inherited</span></div>
+  <div class="features"><span class="feature">override</span></div>
 
 </dd>
 

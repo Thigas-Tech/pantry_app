@@ -55,38 +55,32 @@
     <section class="multi-line-signature">
         
 <span class="returntype">void</span>
-<span class="name ">logError</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="logError-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, [</span></li>
+<span class="name ">logError</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="logError-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span></li>
+<li><span class="parameter" id="logError-param-tag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">tag</span> = <span class="default-value">defaultLogTag</span>, </span></li>
 <li><span class="parameter" id="logError-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">error</span>, </span></li>
-<li><span class="parameter" id="logError-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a>?</span> <span class="parameter-name">stackTrace</span></span></li>
-</ol>])
+<li><span class="parameter" id="logError-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a>?</span> <span class="parameter-name">stackTrace</span>, </span></li>
+</ol>})
 
         
 
     </section>
     
 <section class="desc markdown">
-  <p>Logs an error message together with an optional <code>error</code> object.</p>
+  <p>Logs an error message together with an optional <code>error</code> and <code>stackTrace</code>.</p>
+<p>The message and error are redacted (secrets/PII) and truncated before
+being stored.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void logError(String message, [Object? error, StackTrace? stackTrace]) {
-  logMessage(
-    error == null ? message : &#39;$message: $error&#39;,
-    level: LogLevel.error,
-  );
-  if (error != null) {
-    developer.log(
-      error.toString(),
-      name: &#39;pantry_app&#39;,
-      level: 1000,
-      error: error,
-      stackTrace: stackTrace,
-    );
-  }
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">void logError(
+  String message, {
+  String tag = defaultLogTag,
+  Object? error,
+  StackTrace? stackTrace,
+}) =&gt; _emit(LogLevel.error, tag, message, error: error, stackTrace: stackTrace);</code></pre>
 </section>
 
 

@@ -77,8 +77,9 @@
   } on Exception catch (error, stackTrace) {
     logError(
       &#39;Could not resolve local timezone, falling back to UTC&#39;,
-      error,
-      stackTrace,
+      tag: &#39;notifications&#39;,
+      error: error,
+      stackTrace: stackTrace,
     );
     tz.setLocalLocation(tz.UTC);
   }

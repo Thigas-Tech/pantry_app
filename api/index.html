@@ -74,6 +74,10 @@ the repo)</li>
 <li><strong>Nutri-Score badges</strong> — A–E on cards and product detail</li>
 <li><strong>Localization</strong> — English and Portuguese, with a CI gate that fails on
 untranslated strings (<code>flutter gen-l10n</code> + <code>untranslated.json</code>)</li>
+<li><strong>Structured logging &amp; diagnostics</strong> — redacted logs (never PII/secrets),
+in-memory ring buffer + breadcrumbs, rotating log file on disk (512 KB x 3),
+global crash capture (<code>FlutterError.onError</code> + <code>PlatformDispatcher.onError</code>),
+and an allowlist-only diagnostics bundle for opt-in feedback reports</li>
 <li><strong>Material You</strong> — dynamic colors from the wallpaper, light/dark/system theme</li>
 </ul>
 <h2 id="dev-environment-nix">Dev environment (Nix)</h2>
@@ -415,6 +419,13 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
 <dd>
 </dd>
 
+          <dt id="diagnostics_provider">
+  <span class="name"><a href="providers_diagnostics_provider/">providers/diagnostics_provider</a></span> 
+
+</dt>
+<dd>
+</dd>
+
           <dt id="inventory_provider">
   <span class="name"><a href="providers_inventory_provider/">providers/inventory_provider</a></span> 
 
@@ -555,6 +566,20 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
 <dd>
 </dd>
 
+          <dt id="diagnostics_service">
+  <span class="name"><a href="services_diagnostics_service/">services/diagnostics_service</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="log_file_writer">
+  <span class="name"><a href="services_log_file_writer/">services/log_file_writer</a></span> 
+
+</dt>
+<dd>
+</dd>
+
           <dt id="notification_service">
   <span class="name"><a href="services_notification_service/">services/notification_service</a></span> 
 
@@ -602,6 +627,13 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
 
 </dt>
 <dd>
+</dd>
+
+          <dt id="log_redactor">
+  <span class="name"><a href="utils_log_redactor/">utils/log_redactor</a></span> 
+
+</dt>
+<dd>Redaction of secrets and PII from log lines.
 </dd>
 
           <dt id="logger">
@@ -705,6 +737,7 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
       <li><a href="providers_changelog_provider/">providers/changelog_provider</a></li>
       <li><a href="providers_connectivity_provider/">providers/connectivity_provider</a></li>
       <li><a href="providers_database_provider/">providers/database_provider</a></li>
+      <li><a href="providers_diagnostics_provider/">providers/diagnostics_provider</a></li>
       <li><a href="providers_inventory_provider/">providers/inventory_provider</a></li>
       <li><a href="providers_notification_provider/">providers/notification_provider</a></li>
       <li><a href="providers_off_provider/">providers/off_provider</a></li>
@@ -725,6 +758,8 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
       <li><a href="screens_settings_screen/">screens/settings_screen</a></li>
       <li><a href="screens_shopping_list_screen/">screens/shopping_list_screen</a></li>
       <li><a href="services_changelog_service/">services/changelog_service</a></li>
+      <li><a href="services_diagnostics_service/">services/diagnostics_service</a></li>
+      <li><a href="services_log_file_writer/">services/log_file_writer</a></li>
       <li><a href="services_notification_service/">services/notification_service</a></li>
       <li><a href="services_off_api_client/">services/off_api_client</a></li>
       <li><a href="services_off_submit_service/">services/off_submit_service</a></li>
@@ -732,6 +767,7 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
       <li><a href="services_product_image_cache/">services/product_image_cache</a></li>
       <li><a href="services_product_repository/">services/product_repository</a></li>
       <li><a href="utils_date_helpers/">utils/date_helpers</a></li>
+      <li><a href="utils_log_redactor/">utils/log_redactor</a></li>
       <li><a href="utils_logger/">utils/logger</a></li>
       <li><a href="utils_snackbar_helper/">utils/snackbar_helper</a></li>
       <li><a href="widgets_add_price_sheet/">widgets/add_price_sheet</a></li>
