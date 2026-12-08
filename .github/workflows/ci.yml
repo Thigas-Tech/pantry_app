@@ -9,6 +9,9 @@ on:
   pull_request:
     branches:
       - main
+  # After merge, main is already validated by the required PR checks, so a
+  # push to main only re-runs the cheap static job as a smoke test (the
+  # heavier jobs below are skipped via `if`).
   push:
     branches:
       - main
@@ -33,6 +36,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Format check + static analysis (via nix develop)
         run: |
           nix develop .#ci --command sh -c '
@@ -45,9 +63,25 @@ jobs:
   unit:
     name: Run unit testing
     runs-on: ubuntu-24.04
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Unit tests (via nix develop)
         run: |
           nix develop .#ci --command sh -c '
@@ -58,9 +92,25 @@ jobs:
   widget:
     name: Run widget testing
     runs-on: ubuntu-24.04
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Widget tests (via nix develop)
         run: |
           nix develop .#ci --command sh -c '
@@ -71,9 +121,25 @@ jobs:
   build_debug_apk:
     name: Build debug apk
     runs-on: ubuntu-24.04
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Build debug APK (via nix develop)
         run: |
           nix develop .#ci --command sh -c '

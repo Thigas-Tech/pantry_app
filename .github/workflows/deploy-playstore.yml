@@ -1,0 +1,104 @@
+name: Deploy to Play Store
+
+# Builds the signed release AAB via the Nix-pinned toolchain and uploads it to
+# the internal track of Google Play. Secrets expected in the repository
+# (verified present via `gh secret list`):
+#   ANDROID_KEYSTORE_BASE64, KEY_PROPERTIES_BASE64, PLAY_STORE_SERVICE_ACCOUNT
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-playstore-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NIX_CONFIG: |
+    experimental-features = nix-command flakes
+
+jobs:
+  deploy:
+    name: Build signed AAB and upload to Play (internal)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Clone the repository
+        uses: actions/checkout@v5
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v12
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Decode upload keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is empty — signing will fail" >&2
+            exit 1
+          fi
+          echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > android/upload-keystore.jks
+
+      - name: Decode key properties
+        env:
+          KEY_PROPERTIES_BASE64: ${{ secrets.KEY_PROPERTIES_BASE64 }}
+        run: |
+          if [ -z "${KEY_PROPERTIES_BASE64}" ]; then
+            echo "KEY_PROPERTIES_BASE64 secret is empty — signing will fail" >&2
+            exit 1
+          fi
+          echo "${KEY_PROPERTIES_BASE64}" | base64 -d > android/key.properties
+
+      - name: Static analysis (via nix develop .#ci)
+        run: |
+          nix develop .#ci --command sh -c '
+            dart format --output=none --set-exit-if-changed $(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart")
+            dart analyze --fatal-infos --fatal-warnings lib/ test/ integration_test/
+            dart run custom_lint
+          '
+
+      - name: Unit and widget tests (via nix develop .#ci)
+        run: |
+          nix develop .#ci --command sh -c 'flutter pub get --no-example && flutter test --no-pub --concurrency=2 test/'
+
+      - name: Build release App Bundle (via nix develop .#ci)
+        run: |
+          nix develop .#ci --command bash -c '
+            flutter pub get --no-example
+            cd android && ./gradlew bundleRelease --console=plain
+          '
+
+      - name: Upload AAB to Google Play Console (internal track)
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT }}
+          packageName: com.thigas_tech.pantry_app
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          tracks: internal
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 90
+          if-no-files-found: error
