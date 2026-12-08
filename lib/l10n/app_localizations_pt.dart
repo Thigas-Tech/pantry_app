@@ -536,4 +536,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get viewPro => 'Ver Pantry Pro';
+
+  @override
+  String get adsPreferences => 'Preferências de anúncios';
 }

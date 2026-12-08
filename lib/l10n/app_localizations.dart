@@ -1087,6 +1087,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Pantry Pro'**
   String get viewPro;
+
+  /// No description provided for @adsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad preferences'**
+  String get adsPreferences;
 }
 
 class _AppLocalizationsDelegate

@@ -41,6 +41,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- AdMob app ID. Public value shipped in the binary; wired through a
+             manifest placeholder from a gradle property/env var (debug builds
+             default to Google's official test app ID). Never a secret. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${adMobAppId}" />
     </application>
 
     <queries>
@@ -63,4 +69,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Required by the Google Mobile Ads SDK on Android 13+; must match the
+         "Advertising ID: yes" declaration in the Play Console. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 </manifest>

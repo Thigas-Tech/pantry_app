@@ -36,6 +36,14 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob app ID: public value from a gradle property or env var
+        // (CI passes -PadMobAppId=... for release). Debug builds fall back to
+        // Google's official test app ID so ads never run against production.
+        val adMobAppId =
+            (project.findProperty("adMobAppId") as String?)
+                ?: System.getenv("ADMOB_APP_ID")
+                ?: "ca-app-pub-3940256099942544~3347511713"
+        manifestPlaceholders["adMobAppId"] = adMobAppId
     }
 
     buildTypes {

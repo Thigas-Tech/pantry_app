@@ -184,5 +184,6 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "adsPreferences": "Preferências de anúncios"
 }
