@@ -176,5 +176,13 @@
   "proRestoreDone": "Compras restauradas",
   "proRestoreUnavailable": "Loja indisponível para restaurar",
   "settingsPro": "Pantry Pro",
-  "settingsRestorePurchases": "Restaurar compras"
+  "settingsRestorePurchases": "Restaurar compras",
+  "pantryLimitReached": "Limite de despensas atingido",
+  "pantryLimitReachedBody": "A versão gratuita inclui até {count} despensas. Desbloqueie despensas ilimitadas com o Pantry Pro.",
+  "viewPro": "Ver Pantry Pro",
+  "@pantryLimitReachedBody": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

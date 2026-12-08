@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/database_provider.dart';
+import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/providers/pantry_provider.dart';
+import 'package:pantry_app/screens/pro_screen.dart';
 import 'package:pantry_app/utils/snackbar_helper.dart';
 
 /// Screen to list, create, rename, delete and switch between pantries.
@@ -24,10 +26,13 @@ class ManageInventoriesScreen extends ConsumerWidget {
           itemCount: pantries.length + 1,
           itemBuilder: (context, index) {
             if (index == pantries.length) {
+              final canCreate = ref.watch(canCreatePantryProvider);
               return ListTile(
                 leading: const Icon(Icons.add),
                 title: Text(l10n.createPantry),
-                onTap: () => _create(context, ref),
+                onTap: () => canCreate
+                    ? _create(context, ref)
+                    : _showLimitDialog(context, ref),
               );
             }
             final pantry = pantries[index];
@@ -66,6 +71,32 @@ class ManageInventoriesScreen extends ConsumerWidget {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Future<void> _showLimitDialog(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.pantryLimitReached),
+        content: Text(l10n.pantryLimitReachedBody(freePantryLimit)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ProScreen()),
+              );
+            },
+            child: Text(l10n.viewPro),
+          ),
+        ],
       ),
     );
   }

@@ -1069,6 +1069,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore purchases'**
   String get settingsRestorePurchases;
+
+  /// No description provided for @pantryLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry limit reached'**
+  String get pantryLimitReached;
+
+  /// No description provided for @pantryLimitReachedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The free version includes up to {count} pantries. Unlock unlimited pantries with Pantry Pro.'**
+  String pantryLimitReachedBody(int count);
+
+  /// No description provided for @viewPro.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pantry Pro'**
+  String get viewPro;
 }
 
 class _AppLocalizationsDelegate
