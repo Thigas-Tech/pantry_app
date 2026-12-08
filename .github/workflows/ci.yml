@@ -1,5 +1,10 @@
 name: CI
 
+# CI entirely driven by Nix: the flake.nix dev shell (pinned to nixos-26.05)
+# provides Flutter, Dart, JDK 21 and the Android SDK. Most packages come from
+# the official binary cache; only the (unfree) Android SDK components are
+# unpacked locally, which is fast because their fetchurl sources are cached.
+
 on:
   pull_request:
     branches:
@@ -17,69 +22,66 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NIX_CONFIG: |
+    experimental-features = nix-command flakes
+
 jobs:
   static:
     name: Run static testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          path: code
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-        working-directory: code
-      - run: dart format --output=none --set-exit-if-changed lib/
-        working-directory: code
-      - run: dart analyze lib/
-        working-directory: code
+      - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Format check + static analysis (via nix develop)
+        run: |
+          nix develop .#ci --command sh -c '
+            flutter pub get --no-example
+            DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart"); dart format --output=none --set-exit-if-changed $DART_FILES
+            dart analyze --fatal-infos --fatal-warnings lib/ test/ integration_test/
+            dart run custom_lint
+          '
 
   unit:
     name: Run unit testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          path: code
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-        working-directory: code
-      - run: flutter test --no-pub --concurrency=2 test/ || true
-        working-directory: code
+      - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Unit tests (via nix develop)
+        run: |
+          nix develop .#ci --command sh -c '
+            flutter pub get --no-example
+            flutter test --no-pub --concurrency=2 test/unit
+          '
 
   widget:
     name: Run widget testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          path: code
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-        working-directory: code
-      - run: flutter test --no-pub --concurrency=2 test/ || true
-        working-directory: code
+      - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Widget tests (via nix develop)
+        run: |
+          nix develop .#ci --command sh -c '
+            flutter pub get --no-example
+            flutter test --no-pub --concurrency=2 test/widget
+          '
 
   build_debug_apk:
     name: Build debug apk
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+      - uses: DeterminateSystems/nix-installer-action@v12
+      - name: Build debug APK (via nix develop)
+        run: |
+          nix develop .#ci --command sh -c '
+            flutter pub get --no-example
+            flutter build apk --debug
+          '
+      - uses: actions/upload-artifact@v4
         with:
-          path: code
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-        working-directory: code
-      - run: flutter build apk --debug
-        working-directory: code
+          name: app-debug.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7

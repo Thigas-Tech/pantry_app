@@ -1,0 +1,662 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('pt'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry App'**
+  String get appTitle;
+
+  /// No description provided for @homeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get homeTab;
+
+  /// No description provided for @scanTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanTab;
+
+  /// No description provided for @shoppingTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get shoppingTab;
+
+  /// No description provided for @settingsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTab;
+
+  /// No description provided for @expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expired;
+
+  /// No description provided for @expiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get expiringSoon;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get good;
+
+  /// No description provided for @emptyPantryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pantry is empty'**
+  String get emptyPantryTitle;
+
+  /// No description provided for @emptyPantrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a barcode or add a product manually to get started.'**
+  String get emptyPantrySubtitle;
+
+  /// No description provided for @scanProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a product'**
+  String get scanProduct;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a barcode'**
+  String get scanHint;
+
+  /// No description provided for @manualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get manualEntry;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products...'**
+  String get searchHint;
+
+  /// No description provided for @productDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get productDetail;
+
+  /// No description provided for @addToPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to pantry'**
+  String get addToPantry;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unit;
+
+  /// No description provided for @expiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get expiryDate;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get itemDeleted;
+
+  /// No description provided for @itemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added to pantry'**
+  String get itemAdded;
+
+  /// No description provided for @productNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Product not found'**
+  String get productNotFound;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline — showing cached data'**
+  String get offline;
+
+  /// No description provided for @addProductManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product manually'**
+  String get addProductManually;
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get productName;
+
+  /// No description provided for @brand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brand;
+
+  /// No description provided for @barcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get barcode;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get nameRequired;
+
+  /// No description provided for @barcodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode is required'**
+  String get barcodeRequired;
+
+  /// No description provided for @shoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get shoppingList;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItem;
+
+  /// No description provided for @clearPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear purchased'**
+  String get clearPurchased;
+
+  /// No description provided for @movePurchasedToPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Move purchased to pantry'**
+  String get movePurchasedToPantry;
+
+  /// No description provided for @purchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get purchased;
+
+  /// No description provided for @unpurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get unpurchased;
+
+  /// No description provided for @emptyShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to buy'**
+  String get emptyShoppingList;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry notifications'**
+  String get notifications;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before items expire'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @pantries.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantries'**
+  String get pantries;
+
+  /// No description provided for @managePantries.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage pantries'**
+  String get managePantries;
+
+  /// No description provided for @createPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Create pantry'**
+  String get createPantry;
+
+  /// No description provided for @renamePantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename pantry'**
+  String get renamePantry;
+
+  /// No description provided for @deletePantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete pantry'**
+  String get deletePantry;
+
+  /// No description provided for @pantryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry name'**
+  String get pantryName;
+
+  /// No description provided for @deletePantryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this pantry and all its items?'**
+  String get deletePantryConfirm;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @expiryReminderOneDayBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires tomorrow'**
+  String get expiryReminderOneDayBefore;
+
+  /// No description provided for @expiryReminderOneDayBeforeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} expires tomorrow.'**
+  String expiryReminderOneDayBeforeBody(Object product);
+
+  /// No description provided for @expiryReminderToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires today'**
+  String get expiryReminderToday;
+
+  /// No description provided for @expiryReminderTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{product} expires today.'**
+  String expiryReminderTodayBody(Object product);
+
+  /// No description provided for @scanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scanAgain;
+
+  /// No description provided for @recentScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent scans'**
+  String get recentScans;
+
+  /// No description provided for @noRecentScans.
+  ///
+  /// In en, this message translates to:
+  /// **'No scans yet'**
+  String get noRecentScans;
+
+  /// No description provided for @nutritionPer100.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition per 100 g / 100 ml'**
+  String get nutritionPer100;
+
+  /// No description provided for @energy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get energy;
+
+  /// No description provided for @protein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get protein;
+
+  /// No description provided for @carbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get carbs;
+
+  /// No description provided for @fat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get fat;
+
+  /// No description provided for @fiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get fiber;
+
+  /// No description provided for @salt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt'**
+  String get salt;
+
+  /// No description provided for @ingredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get ingredients;
+
+  /// No description provided for @servingSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Serving size'**
+  String get servingSize;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Package quantity'**
+  String get quantityLabel;
+
+  /// No description provided for @pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'pieces'**
+  String get pieces;
+
+  /// No description provided for @grams.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get grams;
+
+  /// No description provided for @kilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get kilograms;
+
+  /// No description provided for @milliliters.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get milliliters;
+
+  /// No description provided for @liters.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get liters;
+
+  /// No description provided for @pantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get pantry;
+
+  /// No description provided for @fridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge'**
+  String get fridge;
+
+  /// No description provided for @freezer.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezer'**
+  String get freezer;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @noExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry date'**
+  String get noExpiryDate;
+
+  /// No description provided for @addedToShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to shopping list'**
+  String get addedToShoppingList;
+
+  /// No description provided for @alreadyInPantry.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in this pantry'**
+  String get alreadyInPantry;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

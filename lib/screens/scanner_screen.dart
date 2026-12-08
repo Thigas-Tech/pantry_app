@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/connectivity_provider.dart';
+import 'package:pantry_app/providers/off_provider.dart';
+import 'package:pantry_app/providers/scan_history_provider.dart';
+import 'package:pantry_app/screens/add_product_screen.dart';
+import 'package:pantry_app/screens/product_detail_screen.dart';
+import 'package:pantry_app/utils/snackbar_helper.dart';
+
+/// Full-screen barcode scanner. On a successful scan it looks the product
+/// up (cache first, then OFF when online) and opens its detail screen.
+class ScannerScreen extends ConsumerStatefulWidget {
+  /// Creates the scanner screen.
+  const ScannerScreen({super.key});
+
+  @override
+  ConsumerState<ScannerScreen> createState() => _ScannerScreenState();
+}
+
+class _ScannerScreenState extends ConsumerState<ScannerScreen> {
+  MobileScannerController? _controller;
+  bool _handling = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = MobileScannerController();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final history = ref.watch(scanHistoryProvider).value ?? [];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.scanProduct),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.flash_on),
+            onPressed: () => _controller?.toggleTorch(),
+          ),
+          IconButton(
+            icon: const Icon(Icons.flip_camera_ios),
+            onPressed: () => _controller?.switchCamera(),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            flex: 3,
+            child: Stack(
+              children: [
+                MobileScanner(controller: _controller, onDetect: _onDetect),
+                Center(
+                  child: Container(
+                    width: 250,
+                    height: 150,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.primary,
+                        width: 3,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 16,
+                  left: 0,
+                  right: 0,
+                  child: Text(
+                    l10n.scanHint,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.edit_note),
+                  title: Text(l10n.manualEntry),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AddProductScreen(),
+                    ),
+                  ),
+                ),
+                if (history.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.recentScans,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: history.length,
+                      itemBuilder: (context, index) => ListTile(
+                        leading: const Icon(Icons.history),
+                        title: Text(history[index].barcode),
+                        onTap: () => _lookup(history[index].barcode),
+                      ),
+                    ),
+                  ),
+                ] else
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(l10n.noRecentScans),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _onDetect(BarcodeCapture capture) async {
+    if (_handling) return;
+    final barcode = capture.barcodes.firstOrNull?.rawValue;
+    if (barcode == null || barcode.isEmpty) return;
+    _handling = true;
+    try {
+      await recordScan(ref, barcode);
+      await _lookup(barcode);
+    } finally {
+      _handling = false;
+    }
+  }
+
+  Future<void> _lookup(String barcode) async {
+    final l10n = AppLocalizations.of(context)!;
+    final online = await ref.read(isOnlineProvider.future);
+    if (!online) {
+      if (mounted) SnackbarHelper.show(context, l10n.offline);
+    }
+    final product = await ref
+        .read(productRepositoryProvider)
+        .getProduct(barcode, online: online);
+    if (!mounted) return;
+    if (product == null) {
+      SnackbarHelper.showError(context, l10n.productNotFound);
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProductDetailScreen.fromProduct(product: product),
+      ),
+    );
+  }
+}

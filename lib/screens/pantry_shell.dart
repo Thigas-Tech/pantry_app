@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/shopping_list_provider.dart';
+import 'package:pantry_app/screens/home_screen.dart';
+import 'package:pantry_app/screens/scanner_screen.dart';
+import 'package:pantry_app/screens/settings_screen.dart';
+import 'package:pantry_app/screens/shopping_list_screen.dart';
+
+/// The main navigation shell with a bottom navigation bar:
+/// Pantry, Scan, Shopping and Settings.
+class PantryShell extends ConsumerStatefulWidget {
+  /// Creates the shell.
+  const PantryShell({super.key});
+
+  @override
+  ConsumerState<PantryShell> createState() => _PantryShellState();
+}
+
+class _PantryShellState extends ConsumerState<PantryShell> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final badge = ref.watch(shoppingBadgeProvider).value ?? 0;
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: const [
+          HomeScreen(),
+          ScannerScreen(),
+          ShoppingListScreen(),
+          SettingsScreen(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: l10n.homeTab,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.qr_code_scanner_outlined),
+            selectedIcon: const Icon(Icons.qr_code_scanner),
+            label: l10n.scanTab,
+          ),
+          NavigationDestination(
+            icon: badge > 0
+                ? Badge(
+                    label: Text('$badge'),
+                    child: const Icon(Icons.shopping_cart_outlined),
+                  )
+                : const Icon(Icons.shopping_cart_outlined),
+            selectedIcon: badge > 0
+                ? Badge(
+                    label: Text('$badge'),
+                    child: const Icon(Icons.shopping_cart),
+                  )
+                : const Icon(Icons.shopping_cart),
+            label: l10n.shoppingTab,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: l10n.settingsTab,
+          ),
+        ],
+      ),
+    );
+  }
+}
