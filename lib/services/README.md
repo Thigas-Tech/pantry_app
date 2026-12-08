@@ -18,6 +18,7 @@ Services that talk to the outside world or to the OS: HTTP, local database acces
 - `nfce_client.dart` — fetches the NFC-e by the full QR URL (chave-only consulta often requires CAPTCHA); gzip, timeouts, captcha detection; injectable `http.Client`.
 - `nfce_parser.dart` — parses the NFC-e XML (`package:xml`, never reads `dest/CPF`) and, best-effort, the DANFE HTML consulta page.
 - `receipt_import_service.dart` — idempotent fetch/store of receipts, ask-once alias resolution (cEAN cache → per-store alias), import into a pantry with last price/store, offline `pending_fetch` outbox and undo.
+- `purchase_gateway.dart` — fakeable abstraction over Google Play Billing (`in_app_purchase` 3.3.1, android 0.5.0 pinned for PBL 8); real impl `InAppPurchaseGateway`.
 
 ## What does NOT belong here
 

@@ -9,6 +9,7 @@ Immutable-ish data models mapped 1:1 to database tables or API responses: `Pantr
 - `ChangelogEntry` is parsed from `assets/changelog/whats_new_*.json`.
 - `FeedbackReport` + `FeedbackType` back the in-app feedback offline queue (schema v4).
 - `Receipt`, `ReceiptItem`, `ProductAlias` back the NFC-e receipt reader (schema v5); `ProductAlias.normalizeDescription` strips accents/punctuation so "ask once" matches across receipts.
+- `ProEntitlement` is the locally cached Pro purchase record (product id + date + hash of verification data; the raw token is never persisted).
 
 ## What does NOT belong here
 

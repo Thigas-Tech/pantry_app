@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pantry_app/models/pro_entitlement.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Keys used in [SharedPreferences].
@@ -20,6 +21,9 @@ class SettingsKeys {
 
   /// App version (`version+build`) for which the changelog was last shown.
   static const changelogLastSeenVersion = 'changelog_last_seen_version';
+
+  /// JSON-serialized [ProEntitlement] (local Pro purchase cache).
+  static const entitlementPro = 'entitlement_pro';
 }
 
 /// Exposes [SharedPreferences] as a provider.
