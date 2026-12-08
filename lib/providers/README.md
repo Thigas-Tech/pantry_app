@@ -4,7 +4,7 @@ Riverpod providers/notifiers that expose app state to screens and coordinate ser
 
 ## What belongs here
 
-- `pantry_provider.dart`, `inventory_provider.dart`, `shopping_list_provider.dart`, `scan_history_provider.dart`, `off_provider.dart`, `connectivity_provider.dart`, `database_provider.dart`, `notification_provider.dart`, `settings_provider.dart`.
+- `pantry_provider.dart`, `inventory_provider.dart`, `shopping_list_provider.dart`, `scan_history_provider.dart`, `off_provider.dart`, `connectivity_provider.dart`, `database_provider.dart`, `notification_provider.dart`, `settings_provider.dart`, `price_provider.dart`.
 
 ## What does NOT belong here
 

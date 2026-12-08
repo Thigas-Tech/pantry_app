@@ -276,4 +276,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alreadyInPantry => 'Already in this pantry';
+
+  @override
+  String get dataTab => 'Data';
+
+  @override
+  String get metricsTitle => 'Spending data';
+
+  @override
+  String get monthlySpending => 'Monthly spending';
+
+  @override
+  String get spendingPerStore => 'Spending per store';
+
+  @override
+  String get totalSpent => 'Total spent';
+
+  @override
+  String get noPriceData => 'No price data yet';
+
+  @override
+  String get noPriceDataHint =>
+      'Record prices on a product to see charts here.';
+
+  @override
+  String get priceHistory => 'Price history';
+
+  @override
+  String get addPrice => 'Add price';
+
+  @override
+  String get store => 'Store';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get purchaseDate => 'Purchase date';
+
+  @override
+  String get packageQuantity => 'Package quantity';
+
+  @override
+  String get pricePerUnit => 'Price per unit';
+
+  @override
+  String get cheapestStore => 'Cheapest store';
+
+  @override
+  String get priceRecorded => 'Price recorded';
+
+  @override
+  String get priceChartTitle => 'Price over time by store';
+
+  @override
+  String get noHistoryForProduct => 'No price history for this product yet.';
+
+  @override
+  String get enterStore => 'Enter store name';
+
+  @override
+  String get enterPrice => 'Enter price';
 }

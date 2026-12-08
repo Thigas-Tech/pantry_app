@@ -625,6 +625,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already in this pantry'**
   String get alreadyInPantry;
+
+  /// No description provided for @dataTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataTab;
+
+  /// No description provided for @metricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending data'**
+  String get metricsTitle;
+
+  /// No description provided for @monthlySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending'**
+  String get monthlySpending;
+
+  /// No description provided for @spendingPerStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending per store'**
+  String get spendingPerStore;
+
+  /// No description provided for @totalSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get totalSpent;
+
+  /// No description provided for @noPriceData.
+  ///
+  /// In en, this message translates to:
+  /// **'No price data yet'**
+  String get noPriceData;
+
+  /// No description provided for @noPriceDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record prices on a product to see charts here.'**
+  String get noPriceDataHint;
+
+  /// No description provided for @priceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Price history'**
+  String get priceHistory;
+
+  /// No description provided for @addPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add price'**
+  String get addPrice;
+
+  /// No description provided for @store.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get store;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @purchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get purchaseDate;
+
+  /// No description provided for @packageQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Package quantity'**
+  String get packageQuantity;
+
+  /// No description provided for @pricePerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per unit'**
+  String get pricePerUnit;
+
+  /// No description provided for @cheapestStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest store'**
+  String get cheapestStore;
+
+  /// No description provided for @priceRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Price recorded'**
+  String get priceRecorded;
+
+  /// No description provided for @priceChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price over time by store'**
+  String get priceChartTitle;
+
+  /// No description provided for @noHistoryForProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'No price history for this product yet.'**
+  String get noHistoryForProduct;
+
+  /// No description provided for @enterStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter store name'**
+  String get enterStore;
+
+  /// No description provided for @enterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter price'**
+  String get enterPrice;
 }
 
 class _AppLocalizationsDelegate

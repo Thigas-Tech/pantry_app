@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/database_helper.dart';
+import 'package:pantry_app/database/price_entry_dao.dart';
 import 'package:pantry_app/database/product_dao.dart';
+import 'package:pantry_app/database/store_dao.dart';
+import 'package:pantry_app/models/price_entry.dart';
 import 'package:pantry_app/models/product.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -91,6 +94,63 @@ void main() {
       expect(decoded!.etag, '"w/xyz"');
       expect(decoded.source, 'manual');
     });
+  });
+
+  group('v2 -> v3 migration', () {
+    test(
+      'adds stores and price_entries tables to an existing v2 database',
+      () async {
+        final factory = databaseFactoryFfi;
+        final path = await factory.getDatabasesPath().then(
+          (dir) => '$dir/migration_v3_test.db',
+        );
+        await factory.deleteDatabase(path);
+        addTearDown(() => factory.deleteDatabase(path));
+        var db = await factory.openDatabase(
+          path,
+          options: OpenDatabaseOptions(
+            version: 2,
+            onCreate: (db, version) async {
+              await db.execute(
+                'CREATE TABLE products (barcode TEXT PRIMARY KEY, name TEXT)',
+              );
+              // Needed because price_entries has a FK to inventories.
+              await db.execute(
+                'CREATE TABLE inventories ('
+                ' id INTEGER PRIMARY KEY AUTOINCREMENT,'
+                ' name TEXT NOT NULL, created_at INTEGER NOT NULL)',
+              );
+            },
+          ),
+        );
+        await db.close();
+
+        final helper = DatabaseHelper(
+          databaseFactory: factory,
+          databasePath: path,
+        );
+        addTearDown(helper.close);
+        db = await helper.database;
+
+        final store = await const StoreDao().upsertByName(db, 'Mercado Bom');
+        final entry = await const PriceEntryDao().insert(
+          db,
+          PriceEntry(
+            barcode: '123',
+            storeId: store.id,
+            storeName: store.name,
+            price: 4.99,
+            purchasedAt: 1700000000000,
+            quantity: 1,
+            unit: 'L',
+          ),
+        );
+        expect(entry.id, isNotNull);
+        final history = await const PriceEntryDao().listForBarcode(db, '123');
+        expect(history, hasLength(1));
+        expect(history.first.price, 4.99);
+      },
+    );
   });
 
   group('ProductDao protobuf payload', () {
