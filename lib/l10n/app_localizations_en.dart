@@ -420,4 +420,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get scanModeBarcode => 'Barcode';
+
+  @override
+  String get scanModeReceipt => 'Receipt';
+
+  @override
+  String get scanReceiptHint =>
+      'Point the camera at the QR code on the fiscal receipt';
+
+  @override
+  String get notAReceiptQr => 'This QR code is not a fiscal receipt';
+
+  @override
+  String get fetchingReceipt => 'Downloading the invoice...';
+
+  @override
+  String get receiptQueuedOffline =>
+      'No internet: the receipt was saved and will be processed later';
+
+  @override
+  String get receiptFetchPending => 'This receipt has not been downloaded yet';
+
+  @override
+  String get receiptReviewTitle => 'Review receipt';
+
+  @override
+  String get identifyProduct => 'Identify product';
+
+  @override
+  String get unknownProductQuestion => 'Which product is this?';
+
+  @override
+  String get aliasSaved =>
+      'Product identified — future receipts from this store will not ask again';
+
+  @override
+  String addItemsToPantry(int count) {
+    return 'Add $count items to the pantry';
+  }
+
+  @override
+  String itemsAdded(int count) {
+    return '$count items added to the pantry';
+  }
+
+  @override
+  String get receiptError => 'This receipt could not be processed';
+
+  @override
+  String get clearFiscalData => 'Clear fiscal data';
+
+  @override
+  String get clearFiscalDataConfirm =>
+      'Delete all receipts, items and product aliases stored on this device?';
+
+  @override
+  String get fiscalDataCleared => 'Fiscal data deleted';
 }

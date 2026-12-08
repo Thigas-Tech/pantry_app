@@ -135,5 +135,32 @@
     }
   },
   "retryNow": "Tentar agora",
-  "privacyPolicy": "Política de privacidade"
+  "privacyPolicy": "Política de privacidade",
+  "scanModeBarcode": "Código de barras",
+  "scanModeReceipt": "Cupom fiscal",
+  "scanReceiptHint": "Aponte a câmera para o QR Code do cupom fiscal",
+  "notAReceiptQr": "Esse QR Code não é de cupom fiscal",
+  "fetchingReceipt": "Baixando a nota fiscal...",
+  "receiptQueuedOffline": "Sem internet: o cupom foi salvo e será processado depois",
+  "receiptFetchPending": "Este cupom ainda não foi baixado",
+  "receiptReviewTitle": "Revisar cupom",
+  "identifyProduct": "Identificar produto",
+  "unknownProductQuestion": "Que produto é este?",
+  "aliasSaved": "Produto identificado — próximos cupons desta loja não perguntam de novo",
+  "addItemsToPantry": "Adicionar {count} itens à despensa",
+  "@addItemsToPantry": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "itemsAdded": "{count} itens adicionados à despensa",
+  "@itemsAdded": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "receiptError": "Não foi possível processar este cupom",
+  "clearFiscalData": "Limpar dados fiscais",
+  "clearFiscalDataConfirm": "Apagar todos os cupons, itens e apelidos de produtos guardados neste dispositivo?",
+  "fiscalDataCleared": "Dados fiscais apagados"
 }

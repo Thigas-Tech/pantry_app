@@ -21,7 +21,7 @@ class DatabaseHelper {
        _databasePath = databasePath;
 
   static const String _databaseName = 'pantry_app.db';
-  static const int _databaseVersion = 4;
+  static const int _databaseVersion = 5;
 
   final DatabaseFactory? _databaseFactory;
   final bool _inMemory;
@@ -206,6 +206,70 @@ class DatabaseHelper {
         )
       ''');
       logInfo('Migrated schema to version 4 (feedback_queue)');
+    }
+    if (oldVersion < 5) {
+      // v5: NFC-e fiscal receipts, their items and per-store product aliases
+      // (ask-once mapping for receipt items). The full QR URL is never
+      // persisted — only the 44-digit access key — because the URL can carry
+      // the consumer's CPF (cDest/idDest).
+      await db.execute('''
+        CREATE TABLE receipts (
+          chave_acesso TEXT PRIMARY KEY,
+          uf TEXT NOT NULL,
+          store_cnpj TEXT,
+          store_name TEXT,
+          emitted_at INTEGER,
+          total REAL,
+          status TEXT NOT NULL DEFAULT 'pending_fetch',
+          raw_source TEXT,
+          error_message TEXT,
+          fetched_at INTEGER,
+          inventory_id INTEGER REFERENCES inventories(id)
+        )
+      ''');
+      await db.execute('''
+        CREATE TABLE receipt_items (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          chave_acesso TEXT NOT NULL
+            REFERENCES receipts(chave_acesso) ON DELETE CASCADE,
+          cprod TEXT NOT NULL,
+          cean TEXT,
+          description TEXT NOT NULL,
+          quantity REAL NOT NULL,
+          unit TEXT,
+          unit_price REAL,
+          total_price REAL,
+          resolved_barcode TEXT REFERENCES products(barcode),
+          needs_review INTEGER NOT NULL DEFAULT 1,
+          inventory_item_id INTEGER REFERENCES inventory(id) ON DELETE SET NULL
+        )
+      ''');
+      await db.execute(
+        'CREATE INDEX idx_receipt_items_chave ON receipt_items(chave_acesso)',
+      );
+      await db.execute('''
+        CREATE TABLE product_aliases (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          store_cnpj TEXT NOT NULL,
+          cprod TEXT NOT NULL,
+          description_norm TEXT NOT NULL,
+          barcode TEXT NOT NULL REFERENCES products(barcode),
+          created_at INTEGER NOT NULL,
+          UNIQUE(store_cnpj, cprod, description_norm)
+        )
+      ''');
+      await db.execute(
+        'CREATE INDEX idx_aliases_lookup ON product_aliases( '
+        'store_cnpj, cprod, description_norm)',
+      );
+      // Last paid price + store on pantry items (no FK: ALTER TABLE cannot
+      // add references in SQLite).
+      await db.execute('ALTER TABLE inventory ADD COLUMN last_unit_price REAL');
+      await db.execute('ALTER TABLE inventory ADD COLUMN purchase_store TEXT');
+      logInfo(
+        'Migrated schema to version 5 (receipts, receipt_items, '
+        'product_aliases)',
+      );
     }
   }
 

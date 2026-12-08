@@ -45,6 +45,18 @@ class InventoryDao {
     await db.delete('inventory', where: 'id = ?', whereArgs: [id]);
   }
 
+  /// Returns the item with [id], or null when it does not exist.
+  Future<InventoryItem?> findById(DatabaseExecutor db, int id) async {
+    final rows = await db.query(
+      'inventory',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return InventoryItem.fromMap(rows.first);
+  }
+
   /// Deletes the item with [id] and returns it, for undo support.
   Future<InventoryItem?> deleteAndReturn(DatabaseExecutor db, int id) async {
     final rows = await db.query(

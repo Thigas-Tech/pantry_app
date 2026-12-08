@@ -8,6 +8,7 @@ Immutable-ish data models mapped 1:1 to database tables or API responses: `Pantr
 - `Store` and `PriceEntry` back the per-store price history (schema v3).
 - `ChangelogEntry` is parsed from `assets/changelog/whats_new_*.json`.
 - `FeedbackReport` + `FeedbackType` back the in-app feedback offline queue (schema v4).
+- `Receipt`, `ReceiptItem`, `ProductAlias` back the NFC-e receipt reader (schema v5); `ProductAlias.normalizeDescription` strips accents/punctuation so "ask once" matches across receipts.
 
 ## What does NOT belong here
 

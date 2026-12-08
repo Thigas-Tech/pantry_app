@@ -423,4 +423,63 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Política de privacidade';
+
+  @override
+  String get scanModeBarcode => 'Código de barras';
+
+  @override
+  String get scanModeReceipt => 'Cupom fiscal';
+
+  @override
+  String get scanReceiptHint =>
+      'Aponte a câmera para o QR Code do cupom fiscal';
+
+  @override
+  String get notAReceiptQr => 'Esse QR Code não é de cupom fiscal';
+
+  @override
+  String get fetchingReceipt => 'Baixando a nota fiscal...';
+
+  @override
+  String get receiptQueuedOffline =>
+      'Sem internet: o cupom foi salvo e será processado depois';
+
+  @override
+  String get receiptFetchPending => 'Este cupom ainda não foi baixado';
+
+  @override
+  String get receiptReviewTitle => 'Revisar cupom';
+
+  @override
+  String get identifyProduct => 'Identificar produto';
+
+  @override
+  String get unknownProductQuestion => 'Que produto é este?';
+
+  @override
+  String get aliasSaved =>
+      'Produto identificado — próximos cupons desta loja não perguntam de novo';
+
+  @override
+  String addItemsToPantry(int count) {
+    return 'Adicionar $count itens à despensa';
+  }
+
+  @override
+  String itemsAdded(int count) {
+    return '$count itens adicionados à despensa';
+  }
+
+  @override
+  String get receiptError => 'Não foi possível processar este cupom';
+
+  @override
+  String get clearFiscalData => 'Limpar dados fiscais';
+
+  @override
+  String get clearFiscalDataConfirm =>
+      'Apagar todos os cupons, itens e apelidos de produtos guardados neste dispositivo?';
+
+  @override
+  String get fiscalDataCleared => 'Dados fiscais apagados';
 }

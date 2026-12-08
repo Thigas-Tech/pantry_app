@@ -135,5 +135,32 @@
     }
   },
   "retryNow": "Try again now",
-  "privacyPolicy": "Privacy policy"
+  "privacyPolicy": "Privacy policy",
+  "scanModeBarcode": "Barcode",
+  "scanModeReceipt": "Receipt",
+  "scanReceiptHint": "Point the camera at the QR code on the fiscal receipt",
+  "notAReceiptQr": "This QR code is not a fiscal receipt",
+  "fetchingReceipt": "Downloading the invoice...",
+  "receiptQueuedOffline": "No internet: the receipt was saved and will be processed later",
+  "receiptFetchPending": "This receipt has not been downloaded yet",
+  "receiptReviewTitle": "Review receipt",
+  "identifyProduct": "Identify product",
+  "unknownProductQuestion": "Which product is this?",
+  "aliasSaved": "Product identified — future receipts from this store will not ask again",
+  "addItemsToPantry": "Add {count} items to the pantry",
+  "@addItemsToPantry": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "itemsAdded": "{count} items added to the pantry",
+  "@itemsAdded": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "receiptError": "This receipt could not be processed",
+  "clearFiscalData": "Clear fiscal data",
+  "clearFiscalDataConfirm": "Delete all receipts, items and product aliases stored on this device?",
+  "fiscalDataCleared": "Fiscal data deleted"
 }

@@ -39,6 +39,12 @@ Android-only. MIT license.
 - **In-app feedback** — bug reports / feature requests delivered as
   pre-filled public GitHub issues (no tokens, `mailto:` fallback), offline
   queue with backoff, LGPD opt-in diagnostics, privacy policy in-repo
+- **NFC-e receipt reader** — scan the fiscal receipt QR Code in the scanner;
+  the app fetches the note from the state SEFAZ portal (per-UF, no
+  certificate), resolves items by barcode or a per-store "ask once" alias,
+  and imports them into the pantry with last paid price + store recorded
+  (schema v5: `receipts`, `receipt_items`, `product_aliases`; LGPD: the QR
+  URL and consumer CPF are never logged or stored)
 - **Material You** — dynamic colors from the wallpaper, light/dark/system theme
 
 ## Dev environment (Nix)

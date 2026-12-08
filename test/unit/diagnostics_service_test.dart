@@ -63,7 +63,7 @@ void main() {
       expect(bundle, contains('Android 15 (API 35)'));
       expect(bundle, contains('Google Pixel 8 (google)'));
       expect(bundle, contains('## Database'));
-      expect(bundle, contains('schema version: 4'));
+      expect(bundle, contains('schema version: 5'));
       expect(bundle, contains('inventory: 0'));
       expect(bundle, contains('test log line'));
       expect(bundle, contains('nav:push home'));
