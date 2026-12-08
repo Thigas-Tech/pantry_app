@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# Generated l10n files are excluded from formatting (regenerate with gen-l10n).
-DART_FILES=$(find lib test integration_test tool -name '*.dart' ! -name 'app_localizations*.dart')
+# Generated files are excluded from formatting (regenerate with gen-l10n / gen_protos.sh).
+DART_FILES=$(find lib test integration_test tool -name '*.dart' ! -name 'app_localizations*.dart' ! -path 'lib/generated/*')
 
 echo "==> dart format (check)"
 # ignore: avoid-unused-dart-files

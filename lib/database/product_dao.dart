@@ -1,3 +1,4 @@
+import 'package:pantry_app/generated/product_cache.pb.dart' as pb;
 import 'package:pantry_app/models/product.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -7,15 +8,24 @@ class ProductDao {
   const ProductDao();
 
   /// Inserts or replaces a product in the cache.
+  ///
+  /// Besides the columnar fields, the row stores the protobuf-serialized
+  /// product in the `payload` BLOB (see protos/product_cache.proto) so the
+  /// cache can later be served/transmitted via gRPC without re-encoding.
   Future<void> upsert(DatabaseExecutor db, Product product) async {
+    final map = product.toMap();
+    map['payload'] = product.toProto().writeToBuffer();
     await db.insert(
       'products',
-      product.toMap(),
+      map,
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
   /// Returns the cached product for [barcode], or null when unknown.
+  ///
+  /// Prefers the protobuf `payload` BLOB and falls back to the columnar
+  /// fields for rows written before the v2 migration.
   Future<Product?> getByBarcode(DatabaseExecutor db, String barcode) async {
     final rows = await db.query(
       'products',
@@ -24,7 +34,12 @@ class ProductDao {
       limit: 1,
     );
     if (rows.isEmpty) return null;
-    return Product.fromMap(rows.first);
+    final row = rows.first;
+    final payload = row['payload'];
+    if (payload is List<int> && payload.isNotEmpty) {
+      return Product.fromProto(pb.CachedProduct.fromBuffer(payload));
+    }
+    return Product.fromMap(row);
   }
 
   /// Returns cached products whose name or brand matches [query]

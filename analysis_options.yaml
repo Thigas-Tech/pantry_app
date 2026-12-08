@@ -19,6 +19,7 @@ analyzer:
     - "**.g.dart"
     - "**.freezed.dart"
     - "lib/l10n/app_localizations*.dart"
+    - "lib/generated/**"
     - "build/**"
     - ".dart_tool/**"
 
