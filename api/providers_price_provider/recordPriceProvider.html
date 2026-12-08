@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the recordPriceProvider property from the price_provider library, for the Dart programming language.">
+  <title>recordPriceProvider property - price_provider library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">pantry_app</a></li>
+    <li><a href="../providers_price_provider/">providers&#47;price_provider.dart</a></li>
+    <li class="self-crumb">recordPriceProvider property</li>
+  </ol>
+  <div class="self-name">recordPriceProvider</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="providers_price_provider&#47;providers_price_provider-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-top-level-property">recordPriceProvider</span> top-level property 
+ 
+</h1></div>
+
+        <section class="multi-line-signature">
+          
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/Provider-class.html">Provider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_price_entry/PriceEntry-class.html">PriceEntry</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="null-param-entry"><span class="type-annotation"><a href="../models_price_entry/PriceEntry-class.html">PriceEntry</a></span> <span class="parameter-name">entry</span></span>)</span></span>&gt;</span>
+          <span class="name ">recordPriceProvider</span>
+          <div class="features"><span class="feature">final</span></div>
+
+        </section>
+        
+<section class="desc markdown">
+  <p>Records a price entry and invalidates every price-related provider for
+the entry's barcode plus the aggregate metrics providers.</p>
+</section>
+
+        
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final recordPriceProvider =
+    Provider&lt;Future&lt;PriceEntry&gt; Function(PriceEntry entry)&gt;(
+      (ref) =&gt; (entry) async {
+        final db = await ref.read(databaseHelperProvider).database;
+        final store = await const StoreDao().upsertByName(db, entry.storeName);
+        final stored = await const PriceEntryDao().insert(
+          db,
+          PriceEntry(
+            barcode: entry.barcode,
+            storeId: store.id,
+            storeName: store.name,
+            price: entry.price,
+            purchasedAt: entry.purchasedAt,
+            quantity: entry.quantity,
+            unit: entry.unit,
+            discount: entry.discount,
+            inventoryId: entry.inventoryId,
+          ),
+        );
+        ref
+          ..invalidate(priceHistoryProvider(entry.barcode))
+          ..invalidate(latestPricesProvider(entry.barcode))
+          ..invalidate(cheapestStoreProvider(entry.barcode))
+          ..invalidate(monthlySpendingProvider)
+          ..invalidate(spendingPerStoreProvider)
+          ..invalidate(storesProvider);
+        return stored;
+      },
+    );</code></pre>
+</section>
+
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">pantry_app</a></li>
+    <li><a href="../providers_price_provider/">price_provider</a></li>
+    <li class="self-crumb">recordPriceProvider property</li>
+</ol>
+
+    <h5>price_provider library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    pantry_app
+      1.0.0+100
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

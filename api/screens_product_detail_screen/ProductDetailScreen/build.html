@@ -193,6 +193,54 @@ Widget build(BuildContext context, WidgetRef ref) {
             }
           },
         ),
+        const SizedBox(height: 24),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.priceHistory,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            TextButton.icon(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addPrice),
+              onPressed: () =&gt; AddPriceSheet.show(context, p.barcode),
+            ),
+          ],
+        ),
+        Builder(
+          builder: (context) {
+            final latest = ref.watch(latestPricesProvider(p.barcode)).value;
+            if (latest == null) {
+              return const SizedBox.shrink();
+            }
+            if (latest.isEmpty) {
+              return Text(l10n.noHistoryForProduct);
+            }
+            final currency = NumberFormat.simpleCurrency(locale: &#39;pt_BR&#39;);
+            return Column(
+              children: [
+                for (final e in latest.take(3))
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.storefront),
+                    title: Text(e.storeName),
+                    trailing: Text(currency.format(e.price)),
+                  ),
+                TextButton(
+                  onPressed: () =&gt; Navigator.of(context).push(
+                    MaterialPageRoute&lt;void&gt;(
+                      builder: (_) =&gt; PriceHistoryScreen(barcode: p.barcode),
+                    ),
+                  ),
+                  child: Text(l10n.priceHistory),
+                ),
+              ],
+            );
+          },
+        ),
       ],
     ),
   );
