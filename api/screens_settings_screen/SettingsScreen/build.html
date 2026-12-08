@@ -212,6 +212,27 @@ Widget build(BuildContext context, WidgetRef ref) {
             MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const FeedbackScreen()),
           ),
         ),
+        ListTile(
+          leading: const Icon(Icons.workspace_premium_outlined),
+          title: Text(l10n.settingsPro),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =&gt; Navigator.of(
+            context,
+          ).push(MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const ProScreen())),
+        ),
+        ListTile(
+          leading: const Icon(Icons.restore_outlined),
+          title: Text(l10n.settingsRestorePurchases),
+          onTap: () async {
+            final ok = await ref.read(entitlementProvider.notifier).restore();
+            if (context.mounted) {
+              SnackbarHelper.show(
+                context,
+                ok ? l10n.proRestoreDone : l10n.proRestoreUnavailable,
+              );
+            }
+          },
+        ),
         ref
             .watch(pendingFeedbackCountProvider)
             .when(
