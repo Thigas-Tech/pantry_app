@@ -204,6 +204,46 @@ Widget build(BuildContext context, WidgetRef ref) {
             }
           },
         ),
+        ListTile(
+          leading: const Icon(Icons.bug_report_outlined),
+          title: Text(l10n.sendFeedback),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =&gt; Navigator.of(context).push(
+            MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const FeedbackScreen()),
+          ),
+        ),
+        ref
+            .watch(pendingFeedbackCountProvider)
+            .when(
+              data: (count) =&gt; count &gt; 0
+                  ? ListTile(
+                      leading: const Icon(Icons.cloud_off_outlined),
+                      title: Text(l10n.pendingFeedback(count)),
+                      trailing: TextButton(
+                        onPressed: () async {
+                          final delivered = await ref.read(
+                            flushFeedbackQueueProvider,
+                          )();
+                          if (context.mounted) {
+                            SnackbarHelper.show(
+                              context,
+                              l10n.pendingFeedback(count - delivered),
+                            );
+                          }
+                        },
+                        child: Text(l10n.retryNow),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              loading: () =&gt; const SizedBox.shrink(),
+              error: (_, _) =&gt; const SizedBox.shrink(),
+            ),
+        ListTile(
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: Text(l10n.privacyPolicy),
+          trailing: const Icon(Icons.open_in_new),
+          onTap: () =&gt; launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
+        ),
       ],
     ),
   );
