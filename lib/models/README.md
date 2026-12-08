@@ -1,0 +1,11 @@
+# lib/models/ — plain data classes
+
+Immutable-ish data models mapped 1:1 to database tables or API responses: `Pantry`, `InventoryEntry`, `InventoryItem`, `Product`, `ScanHistoryEntry`, `ShoppingItem`.
+
+## What belongs here
+
+- `fromMap`/`toMap` (SQLite) and `fromJson`/`toJson` (OFF API) conversions.
+
+## What does NOT belong here
+
+- Queries (go to `lib/database/`), network (go to `lib/services/`), UI (go to `lib/widgets/`).
