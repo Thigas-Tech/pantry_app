@@ -1,7 +1,7 @@
 name: pantry_app
 description: Offline-first pantry manager — scan barcodes, track expiry dates, never waste food again.
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.11.5
