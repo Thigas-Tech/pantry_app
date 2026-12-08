@@ -51,10 +51,22 @@ class ProductRepository {
       return cached;
     }
     logInfo('Fetching product $barcode from Open Food Facts');
-    final remote = await _off.fetchProduct(barcode);
-    if (remote != null) {
-      await _productDao.upsert(db, remote);
-      return remote;
+    final result = await _off.fetchProduct(barcode, etag: cached?.etag);
+    if (result.notModified) {
+      // Cache is still fresh per the server; just bump last_synced.
+      final refreshed = cached!.copyWith(
+        lastSynced: DateTime.now().millisecondsSinceEpoch,
+        etag: result.etag ?? cached.etag,
+      );
+      await _productDao.upsert(db, refreshed);
+      return refreshed;
+    }
+    if (result.product case final remote?) {
+      await _productDao.upsert(
+        db,
+        remote.copyWith(etag: result.etag ?? remote.etag),
+      );
+      return remote.copyWith(etag: result.etag ?? remote.etag);
     }
     return cached;
   }

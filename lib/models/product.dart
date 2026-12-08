@@ -1,3 +1,6 @@
+import 'package:fixnum/fixnum.dart' show Int64;
+import 'package:pantry_app/generated/product_cache.pb.dart' as pb;
+
 /// A product known to the app, either fetched from Open Food Facts or
 /// entered manually by the user.
 class Product {
@@ -20,6 +23,7 @@ class Product {
     this.saltG,
     this.nutriscoreGrade,
     this.lastSynced,
+    this.etag,
   });
 
   /// Creates a product from a SQLite row.
@@ -41,6 +45,30 @@ class Product {
     nutriscoreGrade: map['nutriscore_grade'] as String?,
     source: map['source'] as String? ?? 'api',
     lastSynced: map['last_synced'] as int?,
+    etag: map['etag'] as String?,
+  );
+
+  /// Creates a product from a protobuf [pb.CachedProduct] payload (the
+  /// `payload` BLOB column of the products table).
+  factory Product.fromProto(pb.CachedProduct proto) => Product(
+    barcode: proto.barcode,
+    name: proto.name,
+    brand: proto.hasBrand() ? proto.brand : null,
+    imageUrl: proto.hasImageUrl() ? proto.imageUrl : null,
+    category: proto.hasCategory() ? proto.category : null,
+    quantity: proto.hasQuantity() ? proto.quantity : null,
+    ingredients: proto.hasIngredients() ? proto.ingredients : null,
+    servingSize: proto.hasServingSize() ? proto.servingSize : null,
+    energyKcal: proto.hasEnergyKcal() ? proto.energyKcal : null,
+    proteinG: proto.hasProteinG() ? proto.proteinG : null,
+    carbsG: proto.hasCarbsG() ? proto.carbsG : null,
+    fatG: proto.hasFatG() ? proto.fatG : null,
+    fiberG: proto.hasFiberG() ? proto.fiberG : null,
+    saltG: proto.hasSaltG() ? proto.saltG : null,
+    nutriscoreGrade: proto.hasNutriscoreGrade() ? proto.nutriscoreGrade : null,
+    source: proto.hasSource() ? proto.source : 'api',
+    lastSynced: proto.hasLastSynced() ? proto.lastSynced.toInt() : null,
+    etag: proto.hasEtag() ? proto.etag : null,
   );
 
   /// The barcode (EAN/UPC) identifying the product. Manual products use a
@@ -96,6 +124,10 @@ class Product {
   /// Facts, or null when never synced.
   final int? lastSynced;
 
+  /// HTTP ETag of the last OFF response for this product, used to revalidate
+  /// the cache with If-None-Match instead of refetching unchanged data.
+  final String? etag;
+
   /// Converts the product to a SQLite row.
   Map<String, Object?> toMap() => {
     'barcode': barcode,
@@ -115,7 +147,51 @@ class Product {
     'nutriscore_grade': nutriscoreGrade,
     'source': source,
     'last_synced': lastSynced,
+    'etag': etag,
   };
+
+  /// Serializes this product to a protobuf [pb.CachedProduct] for storage in
+  /// the `payload` BLOB column of the products table. Nullable fields are
+  /// only set when non-null so proto3 `optional` presence is preserved.
+  pb.CachedProduct toProto() {
+    final proto = pb.CachedProduct()
+      ..barcode = barcode
+      ..name = name;
+    final brandValue = brand;
+    final imageUrlValue = imageUrl;
+    final categoryValue = category;
+    final quantityValue = quantity;
+    final ingredientsValue = ingredients;
+    final servingSizeValue = servingSize;
+    final energyKcalValue = energyKcal;
+    final proteinGValue = proteinG;
+    final carbsGValue = carbsG;
+    final fatGValue = fatG;
+    final fiberGValue = fiberG;
+    final saltGValue = saltG;
+    final nutriscoreGradeValue = nutriscoreGrade;
+    final lastSyncedValue = lastSynced;
+    final etagValue = etag;
+    if (brandValue != null) proto.brand = brandValue;
+    if (imageUrlValue != null) proto.imageUrl = imageUrlValue;
+    if (categoryValue != null) proto.category = categoryValue;
+    if (quantityValue != null) proto.quantity = quantityValue;
+    if (ingredientsValue != null) proto.ingredients = ingredientsValue;
+    if (servingSizeValue != null) proto.servingSize = servingSizeValue;
+    if (energyKcalValue != null) proto.energyKcal = energyKcalValue;
+    if (proteinGValue != null) proto.proteinG = proteinGValue;
+    if (carbsGValue != null) proto.carbsG = carbsGValue;
+    if (fatGValue != null) proto.fatG = fatGValue;
+    if (fiberGValue != null) proto.fiberG = fiberGValue;
+    if (saltGValue != null) proto.saltG = saltGValue;
+    if (nutriscoreGradeValue != null) {
+      proto.nutriscoreGrade = nutriscoreGradeValue;
+    }
+    proto.source = source;
+    if (lastSyncedValue != null) proto.lastSynced = Int64(lastSyncedValue);
+    if (etagValue != null) proto.etag = etagValue;
+    return proto;
+  }
 
   /// Returns a copy of this product with the given fields replaced.
   Product copyWith({
@@ -136,6 +212,7 @@ class Product {
     String? nutriscoreGrade,
     String? source,
     int? lastSynced,
+    String? etag,
   }) => Product(
     barcode: barcode ?? this.barcode,
     name: name ?? this.name,
@@ -154,5 +231,6 @@ class Product {
     nutriscoreGrade: nutriscoreGrade ?? this.nutriscoreGrade,
     source: source ?? this.source,
     lastSynced: lastSynced ?? this.lastSynced,
+    etag: etag ?? this.etag,
   );
 }
