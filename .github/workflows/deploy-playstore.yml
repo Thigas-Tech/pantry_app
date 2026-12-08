@@ -84,7 +84,7 @@ jobs:
         run: |
           nix develop .#ci --command bash -c '
             flutter pub get --no-example
-            cd android && ./gradlew bundleRelease --console=plain
+            flutter build appbundle --release
           '
 
       - name: Upload AAB to Google Play Console (internal track)
