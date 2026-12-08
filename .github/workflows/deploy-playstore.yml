@@ -1,12 +1,13 @@
 name: Deploy to Play Store
 
 # Builds the signed release AAB via the Nix-pinned toolchain and uploads it to
-# the internal track of Google Play. Secrets expected in the repository
-# (verified present via `gh secret list`):
+# the internal track of Google Play. Runs ONLY when a GitHub release is
+# published (tag vX.Y.Z or vX.Y.Z+N): the app version is derived from the
+# release tag, so each release maps to a unique versionCode. Secrets expected
+# in the repository (verified present via `gh secret list`):
 #   ANDROID_KEYSTORE_BASE64, KEY_PROPERTIES_BASE64, PLAY_STORE_SERVICE_ACCOUNT
 
 on:
-  workflow_dispatch:
   release:
     types: [published]
 
@@ -27,8 +28,21 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Clone the repository
+      - name: Clone the repository (at the release tag)
         uses: actions/checkout@v5
+
+      - name: Set app version from the release tag
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          VER="${TAG#v}"
+          if [[ "$VER" == *+* ]]; then
+            V="$VER"
+          else
+            V="$VER+${{ github.run_number }}"
+          fi
+          echo "Release $TAG -> pubspec version $V"
+          sed -i "s/^version: .*/version: $V/" pubspec.yaml
+          grep '^version:' pubspec.yaml
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v12
