@@ -65,6 +65,9 @@
     
 <section class="desc markdown">
   <p>Inserts or replaces a product in the cache.</p>
+<p>Besides the columnar fields, the row stores the protobuf-serialized
+product in the <code>payload</code> BLOB (see protos/product_cache.proto) so the
+cache can later be served/transmitted via gRPC without re-encoding.</p>
 </section>
 
 
@@ -72,9 +75,11 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; upsert(DatabaseExecutor db, Product product) async {
+  final map = product.toMap();
+  map[&#39;payload&#39;] = product.toProto().writeToBuffer();
   await db.insert(
     &#39;products&#39;,
-    product.toMap(),
+    map,
     conflictAlgorithm: ConflictAlgorithm.replace,
   );
 }</code></pre>

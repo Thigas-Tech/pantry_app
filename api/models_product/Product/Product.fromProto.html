@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the Product.fromProto constructor from Class Product from the product library, for the Dart programming language.">
+  <title>Product.fromProto constructor - Product - product library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">pantry_app</a></li>
+    <li><a href="../../models_product/">models&#47;product.dart</a></li>
+    <li><a href="../../models_product/Product-class.html">Product</a></li>
+    <li class="self-crumb">Product.fromProto factory constructor</li>
+  </ol>
+  <div class="self-name">Product.fromProto</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="models_product&#47;Product-class-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-constructor">Product.fromProto</span> constructor 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+      <span class="name ">Product.fromProto</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="fromProto-param-proto"><span class="type-annotation"><a href="../../generated_product_cache.pb/CachedProduct-class.html">CachedProduct</a></span> <span class="parameter-name">proto</span></span></li>
+</ol>)
+    </section>
+    
+<section class="desc markdown">
+  <p>Creates a product from a protobuf <a href="../../generated_product_cache.pb/CachedProduct-class.html">pb.CachedProduct</a> payload (the
+<code>payload</code> BLOB column of the products table).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">factory Product.fromProto(pb.CachedProduct proto) =&gt; Product(
+  barcode: proto.barcode,
+  name: proto.name,
+  brand: proto.hasBrand() ? proto.brand : null,
+  imageUrl: proto.hasImageUrl() ? proto.imageUrl : null,
+  category: proto.hasCategory() ? proto.category : null,
+  quantity: proto.hasQuantity() ? proto.quantity : null,
+  ingredients: proto.hasIngredients() ? proto.ingredients : null,
+  servingSize: proto.hasServingSize() ? proto.servingSize : null,
+  energyKcal: proto.hasEnergyKcal() ? proto.energyKcal : null,
+  proteinG: proto.hasProteinG() ? proto.proteinG : null,
+  carbsG: proto.hasCarbsG() ? proto.carbsG : null,
+  fatG: proto.hasFatG() ? proto.fatG : null,
+  fiberG: proto.hasFiberG() ? proto.fiberG : null,
+  saltG: proto.hasSaltG() ? proto.saltG : null,
+  nutriscoreGrade: proto.hasNutriscoreGrade() ? proto.nutriscoreGrade : null,
+  source: proto.hasSource() ? proto.source : &#39;api&#39;,
+  lastSynced: proto.hasLastSynced() ? proto.lastSynced.toInt() : null,
+  etag: proto.hasEtag() ? proto.etag : null,
+);</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">pantry_app</a></li>
+    <li><a href="../../models_product/">product</a></li>
+    <li><a href="../../models_product/Product-class.html">Product</a></li>
+    <li class="self-crumb">Product.fromProto factory constructor</li>
+</ol>
+
+    <h5>Product class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    pantry_app
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

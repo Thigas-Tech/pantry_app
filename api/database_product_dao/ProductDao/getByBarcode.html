@@ -65,6 +65,8 @@
     
 <section class="desc markdown">
   <p>Returns the cached product for <code>barcode</code>, or null when unknown.</p>
+<p>Prefers the protobuf <code>payload</code> BLOB and falls back to the columnar
+fields for rows written before the v2 migration.</p>
 </section>
 
 
@@ -79,7 +81,12 @@
     limit: 1,
   );
   if (rows.isEmpty) return null;
-  return Product.fromMap(rows.first);
+  final row = rows.first;
+  final payload = row[&#39;payload&#39;];
+  if (payload is List&lt;int&gt; &amp;&amp; payload.isNotEmpty) {
+    return Product.fromProto(pb.CachedProduct.fromBuffer(payload));
+  }
+  return Product.fromMap(row);
 }</code></pre>
 </section>
 

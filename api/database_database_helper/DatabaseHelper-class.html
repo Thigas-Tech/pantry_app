@@ -67,11 +67,12 @@ always enabled so cascade rules apply.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="DatabaseHelper.new" class="callable">
-          <span class="name"><a href="../database_database_helper/DatabaseHelper/DatabaseHelper.html">DatabaseHelper</a></span><span class="signature">({<span class="parameter" id="-param-databaseFactory"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseFactory-class.html">DatabaseFactory</a>?</span> <span class="parameter-name">databaseFactory</span>, </span><span class="parameter" id="-param-inMemory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">inMemory</span> = <span class="default-value">false</span></span>})</span>
+          <span class="name"><a href="../database_database_helper/DatabaseHelper/DatabaseHelper.html">DatabaseHelper</a></span><span class="signature">({<span class="parameter" id="-param-databaseFactory"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseFactory-class.html">DatabaseFactory</a>?</span> <span class="parameter-name">databaseFactory</span>, </span><span class="parameter" id="-param-inMemory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">inMemory</span> = <span class="default-value">false</span>, </span><span class="parameter" id="-param-databasePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">databasePath</span></span>})</span>
         </dt>
         <dd>
           Creates the helper. Pass <code>databaseFactory</code> to inject a factory in tests
-(for example sqflite_common_ffi) and <code>inMemory</code> for a throwaway database.
+(for example sqflite_common_ffi), <code>inMemory</code> for a throwaway database,
+and <code>databasePath</code> to override the database file location.
         </dd>
     </dl>
   </section>

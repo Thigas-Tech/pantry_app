@@ -93,9 +93,16 @@
     },
   );
   try {
-    final response = await _client.get(uri, headers: _headers);
+    final response = await _client.get(uri, headers: _headers());
+    if (response.statusCode == 429) {
+      logWarning(
+        &#39;OFF search rate limited (429, Retry-After: &#39;
+        &#39;${response.headers[&#39;retry-after&#39;]})&#39;,
+      );
+      return [];
+    }
     if (response.statusCode != 200) return [];
-    final body = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+    final body = jsonDecode(_decodeBody(response)) as Map&lt;String, dynamic&gt;;
     final products = body[&#39;products&#39;] as List&lt;dynamic&gt;? ?? [];
     return products
         .map(

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the toProto method from the Product class, for the Dart programming language.">
+  <title>toProto method - Product class - product library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">pantry_app</a></li>
+    <li><a href="../../models_product/">models&#47;product.dart</a></li>
+    <li><a href="../../models_product/Product-class.html">Product</a></li>
+    <li class="self-crumb">toProto method</li>
+  </ol>
+  <div class="self-name">toProto</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="models_product&#47;Product-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">toProto</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="../../generated_product_cache.pb/CachedProduct-class.html">CachedProduct</a></span>
+<span class="name ">toProto</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Serializes this product to a protobuf <a href="../../generated_product_cache.pb/CachedProduct-class.html">pb.CachedProduct</a> for storage in
+the <code>payload</code> BLOB column of the products table. Nullable fields are
+only set when non-null so proto3 <code>optional</code> presence is preserved.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">pb.CachedProduct toProto() {
+  final proto = pb.CachedProduct()
+    ..barcode = barcode
+    ..name = name;
+  final brandValue = brand;
+  final imageUrlValue = imageUrl;
+  final categoryValue = category;
+  final quantityValue = quantity;
+  final ingredientsValue = ingredients;
+  final servingSizeValue = servingSize;
+  final energyKcalValue = energyKcal;
+  final proteinGValue = proteinG;
+  final carbsGValue = carbsG;
+  final fatGValue = fatG;
+  final fiberGValue = fiberG;
+  final saltGValue = saltG;
+  final nutriscoreGradeValue = nutriscoreGrade;
+  final lastSyncedValue = lastSynced;
+  final etagValue = etag;
+  if (brandValue != null) proto.brand = brandValue;
+  if (imageUrlValue != null) proto.imageUrl = imageUrlValue;
+  if (categoryValue != null) proto.category = categoryValue;
+  if (quantityValue != null) proto.quantity = quantityValue;
+  if (ingredientsValue != null) proto.ingredients = ingredientsValue;
+  if (servingSizeValue != null) proto.servingSize = servingSizeValue;
+  if (energyKcalValue != null) proto.energyKcal = energyKcalValue;
+  if (proteinGValue != null) proto.proteinG = proteinGValue;
+  if (carbsGValue != null) proto.carbsG = carbsGValue;
+  if (fatGValue != null) proto.fatG = fatGValue;
+  if (fiberGValue != null) proto.fiberG = fiberGValue;
+  if (saltGValue != null) proto.saltG = saltGValue;
+  if (nutriscoreGradeValue != null) {
+    proto.nutriscoreGrade = nutriscoreGradeValue;
+  }
+  proto.source = source;
+  if (lastSyncedValue != null) proto.lastSynced = Int64(lastSyncedValue);
+  if (etagValue != null) proto.etag = etagValue;
+  return proto;
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">pantry_app</a></li>
+    <li><a href="../../models_product/">product</a></li>
+    <li><a href="../../models_product/Product-class.html">Product</a></li>
+    <li class="self-crumb">toProto method</li>
+</ol>
+
+    <h5>Product class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    pantry_app
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

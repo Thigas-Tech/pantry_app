@@ -54,9 +54,10 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../services_off_api_client/OffFetchResult-class.html">OffFetchResult</a></span>&gt;</span></span>
 <span class="name ">fetchProduct</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="fetchProduct-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span></li>
 <li><span class="parameter" id="fetchProduct-param-language"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">language</span> = <span class="default-value">&#39;en&#39;</span>, </span></li>
+<li><span class="parameter" id="fetchProduct-param-etag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">etag</span>, </span></li>
 </ol>})
 
       
@@ -65,16 +66,20 @@
     
 <section class="desc markdown">
   <p>Fetches the product for <code>barcode</code> from Open Food Facts.</p>
-<p>Returns null when the product is unknown (status 404 or status != 1).</p>
+<p>When <code>etag</code> is provided it is sent as If-None-Match; a 304 response
+yields <a href="../../services_off_api_client/OffFetchResult/notModified.html">OffFetchResult.notModified</a> with no product. A 429 response
+yields <a href="../../services_off_api_client/OffFetchResult/rateLimited.html">OffFetchResult.rateLimited</a> and the Retry-After value is
+logged so callers can back off.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;Product?&gt; fetchProduct(
+  <pre class="language-dart"><code class="language-dart">Future&lt;OffFetchResult&gt; fetchProduct(
   String barcode, {
   String language = &#39;en&#39;,
+  String? etag,
 }) async {
   final uri = Uri.parse(&#39;$_baseUrl&#47;api&#47;v3&#47;product&#47;$barcode&#39;).replace(
     queryParameters: {
@@ -95,19 +100,34 @@
     },
   );
   try {
-    final response = await _client.get(uri, headers: _headers);
+    final response = await _client.get(uri, headers: _headers(etag: etag));
+    final responseEtag = response.headers[&#39;etag&#39;];
+    if (response.statusCode == 304) {
+      logInfo(&#39;OFF 304 Not Modified for $barcode (etag $responseEtag)&#39;);
+      return OffFetchResult(notModified: true, etag: responseEtag ?? etag);
+    }
+    if (response.statusCode == 429) {
+      final retryAfter = response.headers[&#39;retry-after&#39;];
+      logWarning(
+        &#39;OFF rate limited for $barcode (429, Retry-After: $retryAfter)&#39;,
+      );
+      return const OffFetchResult(rateLimited: true);
+    }
     if (response.statusCode != 200) {
       logWarning(&#39;OFF lookup for $barcode returned ${response.statusCode}&#39;);
-      return null;
+      return const OffFetchResult();
     }
-    final body = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
-    if (body[&#39;status&#39;] != 1) return null;
+    final body = jsonDecode(_decodeBody(response)) as Map&lt;String, dynamic&gt;;
+    if (body[&#39;status&#39;] != 1) return OffFetchResult(etag: responseEtag);
     final raw = body[&#39;product&#39;] as Map&lt;String, dynamic&gt;?;
-    if (raw == null) return null;
-    return _productFromOff(raw, barcode, language);
+    if (raw == null) return OffFetchResult(etag: responseEtag);
+    return OffFetchResult(
+      product: _productFromOff(raw, barcode, language),
+      etag: responseEtag,
+    );
   } on Exception catch (error, stackTrace) {
     logError(&#39;OFF lookup for $barcode failed&#39;, error, stackTrace);
-    return null;
+    return const OffFetchResult();
   }
 }</code></pre>
 </section>
