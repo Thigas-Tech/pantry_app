@@ -1,0 +1,280 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'App Despensa';
+
+  @override
+  String get homeTab => 'Despensa';
+
+  @override
+  String get scanTab => 'Ler código';
+
+  @override
+  String get shoppingTab => 'Compras';
+
+  @override
+  String get settingsTab => 'Ajustes';
+
+  @override
+  String get expired => 'Vencido';
+
+  @override
+  String get expiringSoon => 'Vence em breve';
+
+  @override
+  String get good => 'Bom';
+
+  @override
+  String get emptyPantryTitle => 'Sua despensa está vazia';
+
+  @override
+  String get emptyPantrySubtitle =>
+      'Leia um código de barras ou adicione um produto manualmente para começar.';
+
+  @override
+  String get scanProduct => 'Ler um produto';
+
+  @override
+  String get scanHint => 'Aponte a câmera para o código de barras';
+
+  @override
+  String get manualEntry => 'Inserir manualmente';
+
+  @override
+  String get searchHint => 'Buscar produtos...';
+
+  @override
+  String get productDetail => 'Detalhes do produto';
+
+  @override
+  String get addToPantry => 'Adicionar à despensa';
+
+  @override
+  String get quantity => 'Quantidade';
+
+  @override
+  String get unit => 'Unidade';
+
+  @override
+  String get expiryDate => 'Data de validade';
+
+  @override
+  String get location => 'Local';
+
+  @override
+  String get notes => 'Observações';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Excluir';
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get itemDeleted => 'Item excluído';
+
+  @override
+  String get itemAdded => 'Item adicionado à despensa';
+
+  @override
+  String get productNotFound => 'Produto não encontrado';
+
+  @override
+  String get offline => 'Você está offline — exibindo dados em cache';
+
+  @override
+  String get addProductManually => 'Adicionar produto manualmente';
+
+  @override
+  String get productName => 'Nome do produto';
+
+  @override
+  String get brand => 'Marca';
+
+  @override
+  String get barcode => 'Código de barras';
+
+  @override
+  String get nameRequired => 'O nome é obrigatório';
+
+  @override
+  String get barcodeRequired => 'O código de barras é obrigatório';
+
+  @override
+  String get shoppingList => 'Lista de compras';
+
+  @override
+  String get addItem => 'Adicionar item';
+
+  @override
+  String get clearPurchased => 'Limpar comprados';
+
+  @override
+  String get movePurchasedToPantry => 'Mover comprados para a despensa';
+
+  @override
+  String get purchased => 'Comprados';
+
+  @override
+  String get unpurchased => 'A comprar';
+
+  @override
+  String get emptyShoppingList => 'Nada para comprar';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get notifications => 'Notificações de validade';
+
+  @override
+  String get notificationsSubtitle => 'Lembre-me antes dos itens vencerem';
+
+  @override
+  String get pantries => 'Despensas';
+
+  @override
+  String get managePantries => 'Gerenciar despensas';
+
+  @override
+  String get createPantry => 'Criar despensa';
+
+  @override
+  String get renamePantry => 'Renomear despensa';
+
+  @override
+  String get deletePantry => 'Excluir despensa';
+
+  @override
+  String get pantryName => 'Nome da despensa';
+
+  @override
+  String get deletePantryConfirm =>
+      'Excluir esta despensa e todos os seus itens?';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get expiryReminderOneDayBefore => 'Vence amanhã';
+
+  @override
+  String expiryReminderOneDayBeforeBody(Object product) {
+    return '$product vence amanhã.';
+  }
+
+  @override
+  String get expiryReminderToday => 'Vence hoje';
+
+  @override
+  String expiryReminderTodayBody(Object product) {
+    return '$product vence hoje.';
+  }
+
+  @override
+  String get scanAgain => 'Ler novamente';
+
+  @override
+  String get recentScans => 'Leituras recentes';
+
+  @override
+  String get noRecentScans => 'Nenhuma leitura ainda';
+
+  @override
+  String get nutritionPer100 => 'Nutrição por 100 g / 100 ml';
+
+  @override
+  String get energy => 'Energia';
+
+  @override
+  String get protein => 'Proteínas';
+
+  @override
+  String get carbs => 'Carboidratos';
+
+  @override
+  String get fat => 'Gorduras';
+
+  @override
+  String get fiber => 'Fibras';
+
+  @override
+  String get salt => 'Sal';
+
+  @override
+  String get ingredients => 'Ingredientes';
+
+  @override
+  String get servingSize => 'Porção';
+
+  @override
+  String get category => 'Categoria';
+
+  @override
+  String get quantityLabel => 'Quantidade da embalagem';
+
+  @override
+  String get pieces => 'unidades';
+
+  @override
+  String get grams => 'g';
+
+  @override
+  String get kilograms => 'kg';
+
+  @override
+  String get milliliters => 'ml';
+
+  @override
+  String get liters => 'L';
+
+  @override
+  String get pantry => 'Despensa';
+
+  @override
+  String get fridge => 'Geladeira';
+
+  @override
+  String get freezer => 'Freezer';
+
+  @override
+  String get selectDate => 'Selecionar data';
+
+  @override
+  String get noExpiryDate => 'Sem data de validade';
+
+  @override
+  String get addedToShoppingList => 'Adicionado à lista de compras';
+
+  @override
+  String get alreadyInPantry => 'Já está nesta despensa';
+}
