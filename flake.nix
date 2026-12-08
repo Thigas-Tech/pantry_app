@@ -128,6 +128,15 @@
             fi
             export ANDROID_HOME="$androidCache"
             export ANDROID_SDK_ROOT="$androidCache"
+            # The flutter tool locates the Android SDK via `which sdkmanager`,
+            # so the overlay's cmdline-tools must come first on PATH for
+            # local.properties sdk.dir to point at the writable overlay.
+            for ct in "$androidCache"/cmdline-tools/*/bin; do
+              export PATH="$ct:$PATH"
+            done
+            # flutter config takes precedence over env vars when locating the
+            # Android SDK; pin it to the writable overlay.
+            flutter config --android-sdk "$androidCache" >/dev/null 2>&1 || true
             # Some pub plugins pin build-tools 35.0.0 while the Nix SDK only
             # ships 37.0.0; install the pinned one into the writable overlay.
             if [ ! -d "$androidCache/build-tools/35.0.0" ] || [ ! -d "$androidCache/cmake/3.22.1" ]; then

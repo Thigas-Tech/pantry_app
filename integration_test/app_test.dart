@@ -24,8 +24,12 @@ void main() {
 
     // Add an item via the text field.
     await tester.enterText(find.byType(TextField), 'Milk');
+    await tester.pump();
     await tester.tap(find.byIcon(Icons.add));
-    await tester.pumpAndSettle();
+    // The database write is real async work on a device; pump fixed frames.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
     expect(find.text('Milk'), findsOneWidget);
   });
 }
