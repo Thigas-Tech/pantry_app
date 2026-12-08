@@ -7,6 +7,7 @@ import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/models/pantry.dart';
 import 'package:pantry_app/providers/connectivity_provider.dart';
 import 'package:pantry_app/providers/database_provider.dart';
+import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/providers/inventory_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
 import 'package:pantry_app/providers/pantry_provider.dart';
@@ -14,6 +15,8 @@ import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import '../fakes/fake_purchase_gateway.dart';
 
 class _MockNotificationService extends Mock implements NotificationService {}
 
@@ -44,6 +47,10 @@ void main() {
           ),
           inventoryListProvider.overrideWith((ref) async => []),
           shoppingBadgeProvider.overrideWith((ref) async => 0),
+          // Avoid the real Play Billing channel in tests.
+          purchaseGatewayProvider.overrideWith(
+            (ref) => FakePurchaseGateway(available: false),
+          ),
         ],
         child: const PantryApp(),
       ),

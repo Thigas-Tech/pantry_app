@@ -162,5 +162,19 @@
   "receiptError": "Não foi possível processar este cupom",
   "clearFiscalData": "Limpar dados fiscais",
   "clearFiscalDataConfirm": "Apagar todos os cupons, itens e apelidos de produtos guardados neste dispositivo?",
-  "fiscalDataCleared": "Dados fiscais apagados"
+  "fiscalDataCleared": "Dados fiscais apagados",
+  "proTitle": "Pantry Pro",
+  "proIntro": "Desbloqueie a experiência completa do Pantry App:",
+  "proFeatureUnlimitedPantries": "Despensas ilimitadas",
+  "proFeatureMetrics": "Métricas avançadas de preços e dados",
+  "proFeatureSupport": "Apoie o desenvolvimento independente",
+  "proActiveTitle": "Pantry Pro está ativo",
+  "proActiveSubtitle": "Obrigado por apoiar o app",
+  "proProductsUnavailable": "Os produtos Pro não estão disponíveis agora",
+  "proPurchaseFailed": "Não foi possível iniciar a compra",
+  "proRestore": "Restaurar compras",
+  "proRestoreDone": "Compras restauradas",
+  "proRestoreUnavailable": "Loja indisponível para restaurar",
+  "settingsPro": "Pantry Pro",
+  "settingsRestorePurchases": "Restaurar compras"
 }

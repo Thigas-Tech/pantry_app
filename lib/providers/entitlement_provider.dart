@@ -70,15 +70,26 @@ class EntitlementNotifier extends Notifier<ProEntitlement?> {
   }
 
   /// Re-asks the store for past purchases (Play requirement for
-  /// non-consumables) and refreshes the cached entitlement.
+  /// non-consumables) and refreshes the cached entitlement. Returns false
+  /// when the store is unavailable or the call fails (never throws).
   Future<bool> restore() async {
-    final gateway = ref.read(purchaseGatewayProvider);
-    if (!await gateway.isAvailable()) {
-      logWarning('Store unavailable for restore', tag: 'iap');
+    try {
+      final gateway = ref.read(purchaseGatewayProvider);
+      if (!await gateway.isAvailable()) {
+        logWarning('Store unavailable for restore', tag: 'iap');
+        return false;
+      }
+      await gateway.restorePurchases();
+      return true;
+    } on Exception catch (error, stackTrace) {
+      logWarning(
+        'restorePurchases failed: $error',
+        tag: 'iap',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return false;
     }
-    await gateway.restorePurchases();
-    return true;
   }
 
   /// Revokes the local entitlement (e.g. refund detected later).

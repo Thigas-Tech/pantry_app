@@ -5,11 +5,13 @@ import 'package:pantry_app/database/receipt_dao.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/database_provider.dart';
+import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/providers/feedback_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/screens/feedback_screen.dart';
 import 'package:pantry_app/screens/manage_inventories_screen.dart';
+import 'package:pantry_app/screens/pro_screen.dart';
 import 'package:pantry_app/utils/snackbar_helper.dart';
 import 'package:pantry_app/widgets/whats_new_sheet.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -122,6 +124,27 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const FeedbackScreen()),
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l10n.settingsPro),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const ProScreen())),
+          ),
+          ListTile(
+            leading: const Icon(Icons.restore_outlined),
+            title: Text(l10n.settingsRestorePurchases),
+            onTap: () async {
+              final ok = await ref.read(entitlementProvider.notifier).restore();
+              if (context.mounted) {
+                SnackbarHelper.show(
+                  context,
+                  ok ? l10n.proRestoreDone : l10n.proRestoreUnavailable,
+                );
+              }
+            },
           ),
           ref
               .watch(pendingFeedbackCountProvider)
