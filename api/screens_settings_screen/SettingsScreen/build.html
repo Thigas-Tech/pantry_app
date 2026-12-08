@@ -266,6 +266,17 @@ Widget build(BuildContext context, WidgetRef ref) {
           onTap: () =&gt; launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
         ),
         ListTile(
+          leading: const Icon(Icons.ads_click_outlined),
+          title: Text(l10n.adsPreferences),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () async {
+            await ref.read(reopenConsentFormProvider.future);
+            ref
+              ..invalidate(adsConsentProvider)
+              ..invalidate(adsBootProvider);
+          },
+        ),
+        ListTile(
           leading: const Icon(Icons.delete_forever_outlined),
           title: Text(l10n.clearFiscalData),
           onTap: () async {
