@@ -63,11 +63,24 @@ and information about sharing of your data. Contact the controller at
 **pantry-feedback@thigas.tech** to exercise any right (for example, asking
 us to delete a public issue you submitted).
 
+### Advertising (Google Mobile Ads / UMP)
+
+The free version shows banner ads served by Google AdMob. Before any ad is
+loaded, the app asks for consent through Google's User Messaging Platform
+(UMP); you can change your choice anytime in Settings → "Ad preferences".
+The ads SDK may use the Android Advertising ID (the `AD_ID` permission is
+declared for this and matches the "Advertising ID: yes" Play Console
+declaration). Pantry Pro users see no ads. Ad-related data is handled by
+Google under its own privacy policy and is never mixed with your pantry,
+receipt or feedback data, which stay on-device.
+
 ### Data safety declaration (Google Play)
 
-The app does not collect or share user data for advertising or analytics
-purposes. Feedback content is user-initiated and sent to a public third
-party (GitHub) under the user's control.
+The app does not collect or share pantry, receipt or feedback data for
+advertising or analytics purposes. Advertising is handled solely by the
+Google Mobile Ads SDK after consent, using at most the Advertising ID.
+Feedback content is user-initiated and sent to a public third party
+(GitHub) under the user's control.
 
 ### Children
 
@@ -125,11 +138,25 @@ correção, exclusão, portabilidade e informações sobre compartilhamento.
 Contate o controlador em **pantry-feedback@thigas.tech** para exercer qualquer
 direito (por exemplo, pedir a exclusão de uma issue pública que você enviou).
 
+### Publicidade (Google Mobile Ads / UMP)
+
+A versão gratuita exibe anúncios em banner veiculados pelo Google AdMob.
+Antes de qualquer anúncio carregar, o app pede consentimento pela User
+Messaging Platform (UMP) do Google; você pode mudar sua escolha a qualquer
+momento em Configurações → "Preferências de anúncios". O SDK de anúncios pode
+usar o Advertising ID do Android (a permissão `AD_ID` é declarada para isso e
+corresponde à declaração "Advertising ID: sim" no Play Console). Usuários do
+Pantry Pro não veem anúncios. Dados de publicidade são tratados pelo Google
+segundo a política de privacidade dele e nunca são misturados com dados da
+despensa, de cupons ou de feedback, que permanecem no dispositivo.
+
 ### Declaração de segurança de dados (Google Play)
 
-O app não coleta nem compartilha dados de usuários para fins de publicidade ou
-analytics. O conteúdo do feedback é iniciado pelo usuário e enviado a um
-terceiro público (GitHub) sob controle do usuário.
+O app não coleta nem compartilha dados da despensa, de cupons ou de feedback
+para fins de publicidade ou analytics. A publicidade é tratada somente pelo
+SDK do Google Mobile Ads após consentimento, usando no máximo o Advertising
+ID. O conteúdo do feedback é iniciado pelo usuário e enviado a um terceiro
+público (GitHub) sob controle do usuário.
 
 ### Menores
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/config.dart';
 import 'package:pantry_app/database/receipt_dao.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/ads_provider.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/database_provider.dart';
 import 'package:pantry_app/providers/entitlement_provider.dart';
@@ -177,6 +178,17 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.privacyPolicy),
             trailing: const Icon(Icons.open_in_new),
             onTap: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
+          ),
+          ListTile(
+            leading: const Icon(Icons.ads_click_outlined),
+            title: Text(l10n.adsPreferences),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await ref.read(reopenConsentFormProvider.future);
+              ref
+                ..invalidate(adsConsentProvider)
+                ..invalidate(adsBootProvider);
+            },
           ),
           ListTile(
             leading: const Icon(Icons.delete_forever_outlined),

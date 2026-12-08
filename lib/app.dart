@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/ads_provider.dart';
 import 'package:pantry_app/providers/diagnostics_provider.dart';
 import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
@@ -34,6 +35,8 @@ class _PantryAppState extends ConsumerState<PantryApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         unawaited(ref.read(entitlementProvider.notifier).restore());
+        // Consent first, then ads SDK (no-op when consent is missing).
+        unawaited(ref.read(adsBootProvider.future));
       }
     });
     _lifecycleListener = AppLifecycleListener(

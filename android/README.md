@@ -5,7 +5,7 @@ Standard Flutter Android embedding. The build toolchain (SDK, NDK, build-tools, 
 ## What belongs here
 
 - `app/build.gradle.kts` — app module config (`ndkVersion` pinned to the Nix-provided NDK).
-- `app/src/main/` — Kotlin `MainActivity`, `AndroidManifest.xml`, resources (`res/values-pt/` for pt strings, launcher icons).
+- `app/src/main/` — Kotlin `MainActivity` + `ConsentChannel.kt` (MethodChannel `pantry_app/consent` wrapping the native UMP SDK that ships with the ads SDK), `AndroidManifest.xml` (AD_ID permission + AdMob `APPLICATION_ID` placeholder), resources (`res/values-pt/` for pt strings, launcher icons).
 - `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties` — project-level Gradle config.
 
 ## What does NOT belong here

@@ -19,6 +19,8 @@ Services that talk to the outside world or to the OS: HTTP, local database acces
 - `nfce_parser.dart` — parses the NFC-e XML (`package:xml`, never reads `dest/CPF`) and, best-effort, the DANFE HTML consulta page.
 - `receipt_import_service.dart` — idempotent fetch/store of receipts, ask-once alias resolution (cEAN cache → per-store alias), import into a pantry with last price/store, offline `pending_fetch` outbox and undo.
 - `purchase_gateway.dart` — fakeable abstraction over Google Play Billing (`in_app_purchase` 3.3.1, android 0.5.0 pinned for PBL 8); real impl `InAppPurchaseGateway`.
+- `consent_service.dart` — fakeable UMP consent abstraction; real impl talks to the native UMP SDK (bundled with the ads SDK) through the `pantry_app/consent` MethodChannel (`ConsentChannel.kt`) — the `user_messaging_platform` Flutter plugin is intentionally NOT used (no AGP 8 namespace in its last release).
+- `ad_service.dart` — fakeable AdMob gateway (`google_mobile_ads` 9.2.0) + banner ad unit id resolution (`--dart-define`, Google test id fallback).
 
 ## What does NOT belong here
 
