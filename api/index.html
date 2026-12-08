@@ -48,21 +48,32 @@
 track expiration dates. Scan barcodes, look up products via Open Food Facts,
 and never waste food again.</p>
 <p>Android-only. MIT license.</p>
-<h2 id="features-mvp">Features (MVP)</h2>
+<h2 id="features">Features</h2>
 <ul>
 <li><strong>Barcode scanning</strong> — camera-based via Google ML Kit (<code>mobile_scanner</code>)</li>
 <li><strong>Product lookup</strong> — name, brand, nutrition, Nutri-Score and image from the
-Open Food Facts v3 API (no auth needed for reads)</li>
-<li><strong>Offline-first</strong> — products are cached in local SQLite; known items work
-without internet; the API is skipped (with a warning) when offline</li>
+Open Food Facts v3 API, with conditional requests (ETag / If-None-Match /
+304), gzip and 429/Retry-After handling</li>
+<li><strong>Offline-first cache</strong> — products cached in local SQLite, serialized as
+<strong>protobuf</strong> (<code>protos/product_cache.proto</code> → <code>lib/generated/</code>, ready for a
+future gRPC backend); known items work without internet</li>
+<li><strong>WebP image cache</strong> — product photos stored locally as WebP for smaller
+disk usage</li>
 <li><strong>Multiple pantries</strong> — create, rename, delete and switch named pantries</li>
 <li><strong>Expiry tracking</strong> — items grouped into Expired / Expiring soon / Good</li>
 <li><strong>Local notifications</strong> — reminders one day before expiry and on expiry day</li>
 <li><strong>Shopping list</strong> — free-text items per pantry, mark purchased, clear or
 move purchased items into the pantry</li>
+<li><strong>Price history &amp; data</strong> — record prices per store, see price-over-time
+charts per store, cheapest-store suggestions and a <strong>Data</strong> tab with
+monthly spending and per-store charts (fl_chart)</li>
+<li><strong>Product contribution</strong> — submit new products and photos to Open Food
+Facts via <code>openfoodfacts-dart</code> (credentials via <code>--dart-define</code>, never in
+the repo)</li>
 <li><strong>Manual product entry</strong> — for unknown barcodes or offline use</li>
 <li><strong>Nutri-Score badges</strong> — A–E on cards and product detail</li>
-<li><strong>Localization</strong> — English and Portuguese (system locale by default)</li>
+<li><strong>Localization</strong> — English and Portuguese, with a CI gate that fails on
+untranslated strings (<code>flutter gen-l10n</code> + <code>untranslated.json</code>)</li>
 <li><strong>Material You</strong> — dynamic colors from the wallpaper, light/dark/system theme</li>
 </ul>
 <h2 id="dev-environment-nix">Dev environment (Nix)</h2>
@@ -98,28 +109,37 @@ strict-raw-types, <code>require_trailing_commas</code>, <code>always_declare_ret
 same file, so editor squiggles match CI.</li>
 <li><strong>Formatter</strong>: <code>dart format</code> with 80-char page width.</li>
 <li><strong>CI</strong> (<code>.github/workflows/ci.yml</code>) runs the same gates through
-<code>nix develop</code> on every PR: static testing, unit tests, widget tests and a
-debug APK build.</li>
+<code>nix develop</code> on every PR: static testing (including l10n coverage and
+protobuf drift checks), unit tests, widget tests and a debug APK build.</li>
+<li><strong>CD</strong>: <code>deploy-playstore.yml</code> runs <strong>only when a GitHub release is
+published</strong> — the app version/versionCode is derived from the release tag
+and the signed AAB is uploaded to the Play Store internal track.
+<code>docs.yml</code> publishes the <code>dart doc</code> API documentation to GitHub Pages on
+every push to <code>main</code>. <code>e2e.yml</code> runs the emulator suite weekly.</li>
 </ul>
 <h2 id="project-structure">Project structure</h2>
 <pre class="language-dart"><code>lib/
   main.dart               # entry point
   app.dart                # MaterialApp (theme, locale, shell)
-  database/               # DatabaseHelper (frozen v1 baseline) + DAOs
-  models/                 # Product, Pantry, InventoryItem, ShoppingItem, ...
-  services/               # ProductRepository (cache+OFF), OffApiClient,
-                          # NotificationService
+  database/               # DatabaseHelper (versioned migrations) + DAOs
+  models/                 # Product, Store, PriceEntry, Pantry, ...
+  services/               # ProductRepository (protobuf cache + OFF), OffApiClient
+                          # (ETag/429/gzip), PriceService, OffSubmitService,
+                          # NotificationService, ProductImageCache (WebP)
   providers/              # Riverpod providers
-  screens/                # PantryShell, Home, Scanner, ProductDetail, ...
-  widgets/                # InventoryCard, NutriScoreBadge, EmptyPantry
+  screens/                # PantryShell, Home, Scanner, ProductDetail, Metrics, ...
+  widgets/                # InventoryCard, NutriScoreBadge, AddPriceSheet, ...
+  generated/              # protobuf Dart classes (tool/gen_protos.sh) — do not edit
   l10n/                   # app_en.arb / app_pt.arb (flutter gen-l10n)
   utils/                  # logger, snackbar helper, date helpers
+protos/                   # protobuf schema sources (product_cache.proto)
 test/unit, test/widget    # unit + widget tests
 integration_test/         # E2E on emulator (tool/e2e_emulator.sh)
-tool/                     # setup.sh, e2e_emulator.sh
+tool/                     # setup.sh, e2e_emulator.sh, gen_protos.sh, quality_gate.sh
 .githooks/                # pre-commit, pre-push
-flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK)
+flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + protoc)
 </code></pre>
+<p>Every directory has its own <code>README.md</code> explaining what belongs there.</p>
 <h2 id="tech-stack">Tech stack</h2>
 <table>
 <thead>
@@ -135,7 +155,7 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK)
 </tr>
 <tr>
 <td>Language</td>
-<td>Dart 3.12+</td>
+<td>Dart 3.11 (Flutter 3.41.9)</td>
 </tr>
 <tr>
 <td>State management</td>
@@ -143,15 +163,27 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK)
 </tr>
 <tr>
 <td>Local database</td>
-<td>SQLite (sqflite)</td>
+<td>SQLite (sqflite), protobuf payloads</td>
 </tr>
 <tr>
 <td>HTTP</td>
-<td>http (Open Food Facts v3)</td>
+<td>http (Open Food Facts v3, ETag/gzip)</td>
+</tr>
+<tr>
+<td>Cache format</td>
+<td>protobuf (protoc via Nix)</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td>fl_chart</td>
 </tr>
 <tr>
 <td>Barcode scanning</td>
 <td>mobile_scanner (ML Kit)</td>
+</tr>
+<tr>
+<td>Product upload</td>
+<td>openfoodfacts-dart</td>
 </tr>
 <tr>
 <td>Notifications</td>
