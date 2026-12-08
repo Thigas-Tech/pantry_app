@@ -337,4 +337,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterPrice => 'Enter price';
+
+  @override
+  String get whatsNewTitle => 'What\'s new';
+
+  @override
+  String get whatsNewDismiss => 'Got it';
 }

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "version": "1.0.0",
+      "title": "Pantry App reiniciado",
+      "changes": [
+        "Leitura de código de barras com consulta ao Open Food Facts (ETag, gzip, respeita limite de requisições)",
+        "Cache offline de produtos serializado em protobuf (pronto para o futuro backend gRPC)",
+        "Imagens dos produtos em cache local como WebP",
+        "Histórico de preços por loja e aba Dados com gráficos de gastos",
+        "Localização em inglês e português",
+        "Deploy automático na Play Store (faixa interna) a cada release publicada",
+        "Documentação da API publicada no GitHub Pages"
+      ]
+    }
+  ]
+}

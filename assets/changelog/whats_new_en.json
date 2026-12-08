@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "version": "1.0.0",
+      "title": "Pantry App restart",
+      "changes": [
+        "Barcode scanning with Open Food Facts lookup (ETag, gzip, rate-limit aware)",
+        "Offline-first product cache serialized as protobuf (ready for the future gRPC backend)",
+        "Product images cached locally as WebP",
+        "Price history per store and a Data tab with spending charts",
+        "English and Portuguese localization",
+        "Automatic Play Store (internal track) deploy on every published release",
+        "API documentation published to GitHub Pages"
+      ]
+    }
+  ]
+}

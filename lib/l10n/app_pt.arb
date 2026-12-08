@@ -107,5 +107,7 @@
   "priceChartTitle": "Preço ao longo do tempo por loja",
   "noHistoryForProduct": "Ainda não há histórico de preços deste produto.",
   "enterStore": "Digite o nome da loja",
-  "enterPrice": "Digite o preço"
+  "enterPrice": "Digite o preço",
+  "whatsNewTitle": "Novidades",
+  "whatsNewDismiss": "Entendi"
 }

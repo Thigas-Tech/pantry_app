@@ -17,6 +17,9 @@ class SettingsKeys {
 
   /// Active pantry id.
   static const activeInventoryId = 'active_inventory_id';
+
+  /// App version (`version+build`) for which the changelog was last shown.
+  static const changelogLastSeenVersion = 'changelog_last_seen_version';
 }
 
 /// Exposes [SharedPreferences] as a provider.
