@@ -38,7 +38,11 @@
           includeEmulator = false;
           includeSystemImages = false;
           includeNDK = true;
-          ndkVersions = [ "29.0.14206865" ];
+          ndkVersions = [
+            "29.0.14206865"
+            # pinned by the jni plugin (pulled in by package:image)
+            "28.2.13676358"
+          ];
           includeCmake = true;
           cmakeVersions = [ "3.22.1" ];
         }).androidsdk;
@@ -57,7 +61,11 @@
           systemImageTypes = [ "google_apis" ];
           abiVersions = [ "x86_64" ];
           includeNDK = true;
-          ndkVersions = [ "29.0.14206865" ];
+          ndkVersions = [
+            "29.0.14206865"
+            # pinned by the jni plugin (pulled in by package:image)
+            "28.2.13676358"
+          ];
           includeCmake = true;
           cmakeVersions = [ "3.22.1" ];
         }).androidsdk;
