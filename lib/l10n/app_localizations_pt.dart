@@ -482,4 +482,47 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fiscalDataCleared => 'Dados fiscais apagados';
+
+  @override
+  String get proTitle => 'Pantry Pro';
+
+  @override
+  String get proIntro => 'Desbloqueie a experiência completa do Pantry App:';
+
+  @override
+  String get proFeatureUnlimitedPantries => 'Despensas ilimitadas';
+
+  @override
+  String get proFeatureMetrics => 'Métricas avançadas de preços e dados';
+
+  @override
+  String get proFeatureSupport => 'Apoie o desenvolvimento independente';
+
+  @override
+  String get proActiveTitle => 'Pantry Pro está ativo';
+
+  @override
+  String get proActiveSubtitle => 'Obrigado por apoiar o app';
+
+  @override
+  String get proProductsUnavailable =>
+      'Os produtos Pro não estão disponíveis agora';
+
+  @override
+  String get proPurchaseFailed => 'Não foi possível iniciar a compra';
+
+  @override
+  String get proRestore => 'Restaurar compras';
+
+  @override
+  String get proRestoreDone => 'Compras restauradas';
+
+  @override
+  String get proRestoreUnavailable => 'Loja indisponível para restaurar';
+
+  @override
+  String get settingsPro => 'Pantry Pro';
+
+  @override
+  String get settingsRestorePurchases => 'Restaurar compras';
 }

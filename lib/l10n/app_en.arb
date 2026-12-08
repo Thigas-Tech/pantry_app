@@ -162,5 +162,19 @@
   "receiptError": "This receipt could not be processed",
   "clearFiscalData": "Clear fiscal data",
   "clearFiscalDataConfirm": "Delete all receipts, items and product aliases stored on this device?",
-  "fiscalDataCleared": "Fiscal data deleted"
+  "fiscalDataCleared": "Fiscal data deleted",
+  "proTitle": "Pantry Pro",
+  "proIntro": "Unlock the full Pantry App experience:",
+  "proFeatureUnlimitedPantries": "Unlimited pantries",
+  "proFeatureMetrics": "Advanced price metrics and data",
+  "proFeatureSupport": "Support independent development",
+  "proActiveTitle": "Pantry Pro is active",
+  "proActiveSubtitle": "Thank you for supporting the app",
+  "proProductsUnavailable": "Pro products are not available right now",
+  "proPurchaseFailed": "Could not start the purchase",
+  "proRestore": "Restore purchases",
+  "proRestoreDone": "Purchases restored",
+  "proRestoreUnavailable": "Store unavailable for restore",
+  "settingsPro": "Pantry Pro",
+  "settingsRestorePurchases": "Restore purchases"
 }

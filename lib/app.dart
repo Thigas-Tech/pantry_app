@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/diagnostics_provider.dart';
+import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/screens/pantry_shell.dart';
 import 'package:pantry_app/utils/logger.dart';
@@ -28,6 +29,13 @@ class _PantryAppState extends ConsumerState<PantryApp> {
   @override
   void initState() {
     super.initState();
+    // Re-ask Play Billing for past purchases on every launch (required for
+    // non-consumables); the notifier never throws and no-ops off Android.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(ref.read(entitlementProvider.notifier).restore());
+      }
+    });
     _lifecycleListener = AppLifecycleListener(
       onStateChange: (state) {
         addBreadcrumb('lifecycle:${state.name}');

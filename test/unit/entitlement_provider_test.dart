@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -9,44 +7,7 @@ import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/services/purchase_gateway.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _FakeGateway implements PurchaseGateway {
-  _FakeGateway(this.controller);
-
-  final StreamController<PurchaseEvent> controller;
-  bool available = true;
-  int restoreCalls = 0;
-  final completed = <String>[];
-
-  @override
-  Future<bool> isAvailable() async => available;
-
-  @override
-  Future<Set<String>> queryAvailableProductIds(Set<String> productIds) async =>
-      productIds;
-
-  @override
-  Future<bool> buyNonConsumable(String productId) async => true;
-
-  @override
-  Stream<PurchaseEvent> purchaseEvents() => controller.stream;
-
-  @override
-  Future<void> completePurchase(PurchaseEvent event) async {
-    completed.add(event.productId);
-  }
-
-  @override
-  Future<void> restorePurchases() async {
-    restoreCalls++;
-  }
-}
-
-PurchaseEvent _purchased(String productId) => PurchaseEvent(
-  productId: productId,
-  status: PurchaseStatus.purchased,
-  verificationData: 'token-$productId',
-  transactionDate: '2026-12-08T00:00:00.000Z',
-);
+import '../fakes/fake_purchase_gateway.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -73,8 +34,7 @@ void main() {
   });
 
   group('EntitlementNotifier', () {
-    late StreamController<PurchaseEvent> stream;
-    late _FakeGateway gateway;
+    late FakePurchaseGateway gateway;
 
     ProviderContainer makeContainer({Map<String, Object>? prefs}) {
       SharedPreferences.setMockInitialValues(
@@ -87,8 +47,7 @@ void main() {
               ).toJsonString(),
             },
       );
-      stream = StreamController<PurchaseEvent>.broadcast();
-      gateway = _FakeGateway(stream);
+      gateway = FakePurchaseGateway();
       return ProviderContainer(
         overrides: [
           purchaseGatewayProvider.overrideWith((ref) => gateway),
@@ -115,7 +74,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         expect(container.read(isProProvider), isFalse);
 
-        stream.add(_purchased('pro_lifetime'));
+        gateway.events.add(purchasedEvent('pro_lifetime'));
         await Future<void>.delayed(Duration.zero);
         await Future<void>.delayed(Duration.zero);
         expect(container.read(isProProvider), isTrue);
@@ -141,8 +100,8 @@ void main() {
         container.read(entitlementProvider.notifier);
         await Future<void>.delayed(Duration.zero);
 
-        stream
-          ..add(_purchased('some_other_product'))
+        gateway.events
+          ..add(purchasedEvent('some_other_product'))
           ..add(
             const PurchaseEvent(
               productId: 'pro_lifetime',

@@ -985,6 +985,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal data deleted'**
   String get fiscalDataCleared;
+
+  /// No description provided for @proTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Pro'**
+  String get proTitle;
+
+  /// No description provided for @proIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the full Pantry App experience:'**
+  String get proIntro;
+
+  /// No description provided for @proFeatureUnlimitedPantries.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited pantries'**
+  String get proFeatureUnlimitedPantries;
+
+  /// No description provided for @proFeatureMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced price metrics and data'**
+  String get proFeatureMetrics;
+
+  /// No description provided for @proFeatureSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support independent development'**
+  String get proFeatureSupport;
+
+  /// No description provided for @proActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Pro is active'**
+  String get proActiveTitle;
+
+  /// No description provided for @proActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for supporting the app'**
+  String get proActiveSubtitle;
+
+  /// No description provided for @proProductsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro products are not available right now'**
+  String get proProductsUnavailable;
+
+  /// No description provided for @proPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the purchase'**
+  String get proPurchaseFailed;
+
+  /// No description provided for @proRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get proRestore;
+
+  /// No description provided for @proRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored'**
+  String get proRestoreDone;
+
+  /// No description provided for @proRestoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Store unavailable for restore'**
+  String get proRestoreUnavailable;
+
+  /// No description provided for @settingsPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Pro'**
+  String get settingsPro;
+
+  /// No description provided for @settingsRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get settingsRestorePurchases;
 }
 
 class _AppLocalizationsDelegate
