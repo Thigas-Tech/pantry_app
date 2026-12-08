@@ -61,7 +61,7 @@
   </div>
 <span class="returntype"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
 <span class="name ">build</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
-<li><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span></li>
+<li><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span></li>
 </ol>)
 
       <div class="features"><span class="feature">override</span></div>
@@ -111,450 +111,86 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context, WidgetRef ref) {
   final l10n = AppLocalizations.of(context)!;
-  final themeMode =
-      ref.watch(themeModeProvider).value ?? ThemeModeOption.system;
-  final settings = ref.watch(settingsProvider).value ?? const Settings();
-
+  final themeMode = ref.watch(themeModeProvider);
+  final locale = ref.watch(localeProvider);
+  final notificationsEnabled = ref.watch(notificationsEnabledProvider);
   return Scaffold(
     appBar: AppBar(title: Text(l10n.settings)),
     body: ListView(
-      padding: const EdgeInsets.all(16),
       children: [
-        ExpansionTile(
-          leading: const Icon(Icons.brightness_6),
-          title: Text(l10n.settingsAppearance),
-          initiallyExpanded: true,
-          children: [
-            ListTile(
-              title: Text(l10n.theme),
-              subtitle: Text(l10n.localizeThemeMode(themeMode.name)),
-              onTap: () =&gt; _showThemeDialog(context, ref),
-            ),
-            SwitchListTile(
-              title: Text(l10n.amoledDarkMode),
-              subtitle: Text(l10n.amoledDarkModeExplanation),
-              value: settings.amoledDarkMode,
-              onChanged: (value) {
-                logInfo(&#39;AMOLED dark mode toggled: $value&#39;);
-                ref
-                    .read(settingsProvider.notifier)
-                    .setAmoledDarkMode(value: value);
-
-                if (context.mounted) {
-                  SnackbarHelper.showInfo(
-                    context,
-                    value
-                        ? l10n.amoledDarkModeEnabled
-                        : l10n.amoledDarkModeDisabled,
-                  );
-                }
-              },
-            ),
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.straighten),
-          title: Text(l10n.units),
-          children: [
-            RadioGroup&lt;UnitSystem&gt;(
-              groupValue: settings.unitSystem,
-              onChanged: (v) {
-                if (v != null) {
-                  logInfo(&#39;Unit system changed to: ${v.name}&#39;);
-                  ref.read(settingsProvider.notifier).setUnitSystem(v);
-                  if (context.mounted) {
-                    SnackbarHelper.showInfo(
-                      context,
-                      l10n.unitSystemChanged(
-                        v == UnitSystem.metric
-                            ? l10n.unitSystemMetric
-                            : l10n.unitSystemImperial,
-                      ),
-                    );
-                  }
-                }
-              },
-              child: Column(
-                children: [
-                  RadioListTile&lt;UnitSystem&gt;(
-                    title: Text(l10n.unitSystemMetric),
-                    value: UnitSystem.metric,
-                  ),
-                  RadioListTile&lt;UnitSystem&gt;(
-                    title: Text(l10n.unitSystemImperial),
-                    value: UnitSystem.imperial,
-                  ),
-                ],
+        ListTile(
+          leading: const Icon(Icons.palette_outlined),
+          title: Text(l10n.theme),
+          trailing: DropdownButton&lt;ThemeMode&gt;(
+            value: themeMode,
+            underline: const SizedBox.shrink(),
+            items: [
+              DropdownMenuItem(
+                value: ThemeMode.system,
+                child: Text(l10n.themeSystem),
               ),
-            ),
-            const Divider(),
-            ExpansionTile(
-              title: Text(l10n.perContextOverrides),
-              leading: const Icon(Icons.swap_horiz),
-              children: [
-                _contextOverrideTile(
-                  context,
-                  l10n: l10n,
-                  label: l10n.servingSizeContext,
-                  value: settings.unitSystemServingSize,
-                  onChanged: (v) {
-                    ref
-                        .read(settingsProvider.notifier)
-                        .setUnitSystemServingSize(v);
-                  },
-                ),
-                _contextOverrideTile(
-                  context,
-                  l10n: l10n,
-                  label: l10n.recipeIngredientsContext,
-                  value: settings.unitSystemRecipeIngredients,
-                  onChanged: (v) {
-                    ref
-                        .read(settingsProvider.notifier)
-                        .setUnitSystemRecipeIngredients(v);
-                  },
-                ),
-                _contextOverrideTile(
-                  context,
-                  l10n: l10n,
-                  label: l10n.inventoryContext,
-                  value: settings.unitSystemInventory,
-                  onChanged: (v) {
-                    ref
-                        .read(settingsProvider.notifier)
-                        .setUnitSystemInventory(v);
-                  },
-                ),
-              ],
-            ),
-            if (_usesImperialInAnyContext(settings)) ...[
-              const Divider(),
-              ExpansionTile(
-                title: Text(l10n.imperialPreferences),
-                leading: const Icon(Icons.tune),
-                initiallyExpanded: true,
-                children: [
-                  ListTile(
-                    title: Text(l10n.weightPreference),
-                    subtitle: Text(
-                      _weightPrefLabel(settings.preferredWeightUnit, l10n),
-                    ),
-                    onTap: () =&gt; _showWeightPrefDialog(context, ref),
-                  ),
-                  ListTile(
-                    title: Text(l10n.volumePreference),
-                    subtitle: Text(
-                      _volumePrefLabel(settings.preferredVolumeUnit, l10n),
-                    ),
-                    onTap: () =&gt; _showVolumePrefDialog(context, ref),
-                  ),
-                ],
+              DropdownMenuItem(
+                value: ThemeMode.light,
+                child: Text(l10n.themeLight),
+              ),
+              DropdownMenuItem(
+                value: ThemeMode.dark,
+                child: Text(l10n.themeDark),
               ),
             ],
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.notifications_active),
-          title: Text(l10n.expiryNotifications),
-          initiallyExpanded: true,
-          children: [
-            ListTile(
-              title: Text(l10n.testNotification),
-              onTap: () async {
-                if (!context.mounted) return;
-                final proceed = await _showPermissionRationaleIfNeeded(
-                  context,
-                  ref,
-                  l10n,
-                );
-                if (!proceed) return;
-                final notifService = ref.read(notificationServiceProvider);
-                final granted = await notifService.requestPermission();
-                if (granted != false) {
-                  await notifService.showTestNotification(
-                    title: l10n.testNotificationTitle,
-                    body: l10n.testNotificationBody,
-                    channelName: l10n.generalNotificationChannelName,
-                    channelDescription:
-                        l10n.generalNotificationChannelDescription,
-                  );
-                  if (context.mounted) {
-                    SnackbarHelper.showInfo(
-                      context,
-                      l10n.testNotificationSent,
-                    );
-                  }
-                }
-              },
-            ),
-            ListTile(
-              title: Text(l10n.testScheduledNotification),
-              subtitle:
-                  ref.watch(canScheduleExactNotificationsProvider).value ==
-                      false
-                  ? Text(
-                      l10n.exactAlarmsDeniedHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    )
-                  : const SizedBox.shrink(),
-              onTap: () async {
-                if (!context.mounted) return;
-                final proceed = await _showPermissionRationaleIfNeeded(
-                  context,
-                  ref,
-                  l10n,
-                );
-                if (!proceed) return;
-                final notifService = ref.read(notificationServiceProvider);
-                final granted = await notifService.requestPermission();
-                if (granted != false) {
-                  await notifService.scheduleTestNotification(
-                    title: l10n.testScheduledTitle,
-                    body: l10n.testScheduledBody,
-                    channelName: l10n.generalNotificationChannelName,
-                    channelDescription:
-                        l10n.generalNotificationChannelDescription,
-                  );
-                  if (context.mounted) {
-                    SnackbarHelper.showInfo(
-                      context,
-                      l10n.testNotificationScheduled,
-                    );
-                  }
-                }
-              },
-            ),
-            SwitchListTile(
-              title: Text(l10n.remindBeforeExpiry),
-              value: settings.notificationsEnabled,
-              onChanged: (value) async {
-                logInfo(&#39;Notifications toggled: $value&#39;);
-                if (value) {
-                  if (!context.mounted) return;
-                  final proceed = await _showPermissionRationaleIfNeeded(
-                    context,
-                    ref,
-                    l10n,
-                  );
-                  if (!proceed) return;
-                  final notifService = ref.read(
-                    notificationServiceProvider,
-                  );
-                  final granted = await notifService.requestPermission();
-                  if (granted == false) {
-                    if (context.mounted) {
-                      await _showPermissionDeniedDialog(
-                        context,
-                        l10n,
-                      );
-                    }
-                    return;
-                  }
-                  &#47;&#47; Reschedule all items when re-enabled
-                  unawaited(_rescheduleAllItems(ref, l10n));
-                } else {
-                  final notifService = ref.read(
-                    notificationServiceProvider,
-                  );
-                  await notifService.cancelAllReminders();
-                }
-                ref
-                    .read(settingsProvider.notifier)
-                    .setNotificationsEnabled(value: value);
-
-                if (context.mounted) {
-                  SnackbarHelper.showInfo(
-                    context,
-                    value
-                        ? l10n.notificationsEnabled
-                        : l10n.notificationsDisabled,
-                  );
-                }
-              },
-            ),
-            SwitchListTile(
-              title: Text(l10n.inactivityReminderEnabled),
-              value: settings.inactivityReminderEnabled,
-              onChanged: (value) async {
-                logInfo(&#39;Inactivity reminder toggled: $value&#39;);
-                final notifService = ref.read(
-                  notificationServiceProvider,
-                );
-                if (value) {
-                  if (!context.mounted) return;
-                  final proceed = await _showPermissionRationaleIfNeeded(
-                    context,
-                    ref,
-                    l10n,
-                  );
-                  if (!proceed) return;
-                  final granted = await notifService.requestPermission();
-                  if (granted == false) {
-                    if (context.mounted) {
-                      await _showPermissionDeniedDialog(
-                        context,
-                        l10n,
-                      );
-                    }
-                    return;
-                  }
-                } else {
-                  await notifService.cancelInactivityReminder();
-                }
-                ref
-                    .read(settingsProvider.notifier)
-                    .setInactivityReminderEnabled(value: value);
-
-                if (context.mounted) {
-                  SnackbarHelper.showInfo(
-                    context,
-                    value
-                        ? l10n.notificationsEnabled
-                        : l10n.notificationsDisabled,
-                  );
-                }
-              },
-            ),
-            ListTile(
-              title: Text(l10n.inactivityThresholdDays),
-              subtitle: Text(
-                l10n.expiringSoonDaysValue(settings.inactivityThresholdDays),
-              ),
-              onTap: () =&gt; _showInactivityThresholdDialog(context, ref),
-            ),
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.restaurant_menu),
-          title: Text(l10n.weeklyRecipeSuggestionEnabled),
-          children: [
-            SwitchListTile(
-              title: Text(l10n.weeklyRecipeSuggestionEnabled),
-              value: settings.weeklyRecipeSuggestionEnabled,
-              onChanged: (value) async {
-                logInfo(&#39;Weekly recipe suggestion toggled: $value&#39;);
-                final notifService = ref.read(notificationServiceProvider);
-                if (value) {
-                  if (!context.mounted) return;
-                  final proceed = await _showPermissionRationaleIfNeeded(
-                    context,
-                    ref,
-                    l10n,
-                  );
-                  if (!proceed) return;
-                  final granted = await notifService.requestPermission();
-                  if (granted == false) {
-                    if (context.mounted) {
-                      await _showPermissionDeniedDialog(context, l10n);
-                    }
-                    return;
-                  }
-                } else {
-                  await notifService.cancelWeeklyRecipeSuggestion();
-                }
-                ref
-                    .read(settingsProvider.notifier)
-                    .setWeeklyRecipeSuggestionEnabled(value: value);
-                if (value) {
-                  unawaited(_rescheduleWeeklyRecipeSuggestion(ref, l10n));
-                }
-                if (context.mounted) {
-                  SnackbarHelper.showInfo(
-                    context,
-                    value
-                        ? l10n.weeklyRecipeSuggestionSet
-                        : l10n.notificationsDisabled,
-                  );
-                }
-              },
-            ),
-            ListTile(
-              title: Text(l10n.weeklyRecipeSuggestionDay),
-              subtitle: Text(
-                _weekdayName(l10n, settings.weeklyRecipeSuggestionDay),
-              ),
-              onTap: () =&gt; _showRecipeSuggestionDayDialog(context, ref),
-            ),
-            ListTile(
-              title: Text(l10n.weeklyRecipeSuggestionTime),
-              subtitle: Text(
-                TimeOfDay(
-                  hour: settings.weeklyRecipeSuggestionHour,
-                  minute: settings.weeklyRecipeSuggestionMinute,
-                ).format(context),
-              ),
-              onTap: () =&gt; _showRecipeSuggestionTimeDialog(context, ref),
-            ),
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.timer),
-          title: Text(l10n.settingsDataManagement),
-          children: [
-            ListTile(
-              title: Text(l10n.dataRetention),
-              subtitle: Text(
-                l10n.retentionDaysValue(settings.retentionDays),
-              ),
-              onTap: () =&gt; _showRetentionDialog(context, ref),
-            ),
-            ListTile(
-              title: Text(l10n.expiringSoonDays),
-              subtitle: Text(
-                l10n.expiringSoonDaysValue(settings.expiringSoonDays),
-              ),
-              onTap: () =&gt; _showExpiringSoonDialog(context, ref),
-            ),
-            ListTile(
-              title: Text(l10n.manageInventories),
-              subtitle: Text(l10n.manageInventoriesSub),
-              onTap: () async {
-                await Navigator.of(context).push(
-                  MaterialPageRoute&lt;void&gt;(
-                    builder: (_) =&gt; const ManageInventoriesScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.cleaning_services),
-          title: Text(l10n.settingsMaintenance),
-          children: [
-            ListTile(
-              title: Text(l10n.flushCache),
-              subtitle: Text(l10n.flushCacheSub),
-              onTap: () =&gt; _flushCache(context, ref),
-            ),
-          ],
-        ),
-        ExpansionTile(
-          leading: const Icon(Icons.info_outline),
-          title: Text(l10n.settingsAbout),
-          children: [
-            ListTile(
-              title: Text(l10n.whatsNewTitle),
-              subtitle: Text(l10n.whatsNewDismiss),
-              onTap: () =&gt; _showWhatsNew(context),
-            ),
-          ],
-        ),
-        if (kDebugMode)
-          ExpansionTile(
-            leading: const Icon(Icons.build_outlined),
-            title: Text(l10n.debugSection),
-            children: [
-              ListTile(
-                leading: const Icon(Icons.delete_forever_outlined),
-                title: Text(l10n.resetDatabase),
-                subtitle: Text(l10n.resetDatabaseSubtitle),
-                onTap: () =&gt; _resetDatabase(context, ref),
-              ),
-            ],
+            onChanged: (v) {
+              if (v != null) ref.read(themeModeProvider.notifier).set(v);
+            },
           ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.language),
+          title: Text(l10n.language),
+          trailing: DropdownButton&lt;String&gt;(
+            value: locale?.languageCode ?? &#39;system&#39;,
+            underline: const SizedBox.shrink(),
+            items: [
+              DropdownMenuItem(
+                value: &#39;system&#39;,
+                child: Text(l10n.themeSystem),
+              ),
+              const DropdownMenuItem(value: &#39;en&#39;, child: Text(&#39;English&#39;)),
+              const DropdownMenuItem(value: &#39;pt&#39;, child: Text(&#39;Português&#39;)),
+            ],
+            onChanged: (v) {
+              ref
+                  .read(localeProvider.notifier)
+                  .set(v == null || v == &#39;system&#39; ? null : Locale(v));
+            },
+          ),
+        ),
+        SwitchListTile(
+          secondary: const Icon(Icons.notifications_outlined),
+          title: Text(l10n.notifications),
+          subtitle: Text(l10n.notificationsSubtitle),
+          value: notificationsEnabled,
+          onChanged: (v) async {
+            await ref
+                .read(notificationsEnabledProvider.notifier)
+                .set(enabled: v);
+            if (!v) {
+              await ref.read(notificationServiceProvider).cancelAll();
+            } else {
+              await ref.read(notificationServiceProvider).requestPermission();
+            }
+          },
+        ),
+        const Divider(),
+        ListTile(
+          leading: const Icon(Icons.inventory_outlined),
+          title: Text(l10n.pantries),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =&gt; Navigator.of(context).push(
+            MaterialPageRoute&lt;void&gt;(
+              builder: (_) =&gt; const ManageInventoriesScreen(),
+            ),
+          ),
+        ),
       ],
     ),
   );
@@ -586,7 +222,7 @@ Widget build(BuildContext context, WidgetRef ref) {
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

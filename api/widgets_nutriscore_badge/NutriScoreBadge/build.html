@@ -109,50 +109,26 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
-  final l10n = AppLocalizations.of(context)!;
-  if (_isNotApplicable(grade)) {
-    return Semantics(
-      label: l10n.nutriscoreNotApplicableSemantics,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: Colors.grey.shade500,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Center(
-          child: Text(
-            &#39;—&#39;,
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: size * 0.55,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  final color = _colorForGrade(grade);
+  final g = grade?.toLowerCase();
+  if (g == null) return const SizedBox.shrink();
+  final color = _colors[g];
   if (color == null) return const SizedBox.shrink();
   return Semantics(
-    label: l10n.nutriscoreGradeSemantics(grade!.toUpperCase()),
+    label: semanticsLabel ?? &#39;Nutri-Score ${g.toUpperCase()}&#39;,
     child: Container(
-      width: size,
-      height: size,
+      width: 24,
+      height: 24,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(4),
       ),
-      child: Center(
-        child: Text(
-          grade!.toUpperCase(),
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: size * 0.55,
-          ),
+      alignment: Alignment.center,
+      child: Text(
+        g.toUpperCase(),
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 13,
         ),
       ),
     ),
@@ -185,7 +161,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

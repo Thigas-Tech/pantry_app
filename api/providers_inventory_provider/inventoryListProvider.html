@@ -54,26 +54,25 @@
 
         <section class="multi-line-signature">
           
-  <div>
-    <ol class="annotation-list">
-        <li>@ProviderFor.new(inventoryList)</li>
-    </ol>
-  </div>
-          <a href="../providers_inventory_provider/InventoryListProvider-class.html">InventoryListProvider</a>
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/FutureProvider-class.html">FutureProvider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_inventory_entry/InventoryEntry-class.html">InventoryEntry</a></span>&gt;</span></span>&gt;</span>
           <span class="name ">inventoryListProvider</span>
           <div class="features"><span class="feature">final</span></div>
 
         </section>
         
 <section class="desc markdown">
-  <p>Provides the list of all inventories as typed <a href="../models_inventory_summary/InventorySummary-class.html">InventorySummary</a> rows.</p>
+  <p>Lists the joined inventory entries of the active pantry.
+Invalidate after every mutation.</p>
 </section>
 
         
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@ProviderFor(inventoryList)
-final inventoryListProvider = InventoryListProvider._();</code></pre>
+  <pre class="language-dart"><code class="language-dart">final inventoryListProvider = FutureProvider&lt;List&lt;InventoryEntry&gt;&gt;((ref) async {
+  final db = await ref.watch(databaseProvider.future);
+  final inventoryId = ref.watch(activeInventoryProvider);
+  return ref.watch(inventoryDaoProvider).listByInventory(db, inventoryId);
+});</code></pre>
 </section>
 
 
@@ -101,7 +100,7 @@ final inventoryListProvider = InventoryListProvider._();</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

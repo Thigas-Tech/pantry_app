@@ -54,20 +54,20 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ProductDetailScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-product"><span>required</span> <span class="type-annotation"><a href="../../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span>, </span></li>
-<li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+      <span class="name ">ProductDetailScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-entry"><span>required</span> <span class="type-annotation"><a href="../../models_inventory_entry/InventoryEntry-class.html">InventoryEntry</a>?</span> <span class="parameter-name">entry</span>, </span></li>
+<li><span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates a <a href="../../screens_product_detail_screen/ProductDetailScreen-class.html">ProductDetailScreen</a> for the given <code>product</code>.</p>
+  <p>Creates the screen from a joined inventory entry.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const ProductDetailScreen({required this.product, super.key});</code></pre>
+  <pre class="language-dart"><code class="language-dart">const ProductDetailScreen({required this.entry, super.key}) : product = null;</code></pre>
 </section>
 
 
@@ -95,7 +95,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

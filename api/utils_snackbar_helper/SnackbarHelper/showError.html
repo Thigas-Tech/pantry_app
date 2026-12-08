@@ -64,7 +64,7 @@
     </section>
     
 <section class="desc markdown">
-  <p>Shows an error snackbar (red) that auto-dismisses after 3 seconds.</p>
+  <p>Shows an error snackbar.</p>
 </section>
 
 
@@ -72,14 +72,12 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">static void showError(BuildContext context, String message) {
-  _show(
-    context,
-    message: message,
-    icon: Icons.error_outline,
-    backgroundColor: Colors.red.shade700,
-    foregroundColor: Colors.white,
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(message),
+      backgroundColor: Theme.of(context).colorScheme.error,
+    ),
   );
-  logError(&#39;Error from SnackBar: $message&#39;);
 }</code></pre>
 </section>
 
@@ -108,7 +106,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

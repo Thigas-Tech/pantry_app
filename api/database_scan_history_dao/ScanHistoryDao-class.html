@@ -54,10 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>Data-access layer for the scan_history table.</p>
-<p>Each method receives a <a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a> (a <a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a> or a transaction)
-so it can be used independently of <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> in tests and composed
-inside transactions.</p>
+  <p>CRUD operations for the scan_history table (last 50 scanned barcodes).</p>
 </section>
 
 
@@ -70,7 +67,7 @@ inside transactions.</p>
           <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/ScanHistoryDao.html">ScanHistoryDao</a></span><span class="signature">()</span>
         </dt>
         <dd>
-          Creates a <a href="../database_scan_history_dao/ScanHistoryDao-class.html">ScanHistoryDao</a>.
+          Creates the DAO.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -114,67 +111,15 @@ inside transactions.</p>
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="clear" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/clear.html">clear</a></span><span class="signature">(<wbr><span class="parameter" id="clear-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+        <dt id="listRecent" class="callable">
+  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/listRecent.html">listRecent</a></span><span class="signature">(<wbr><span class="parameter" id="listRecent-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span>&gt;</span></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Deletes every row from the scan_history table.
-  
-
-</dd>
-
-        <dt id="deleteOld" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/deleteOld.html">deleteOld</a></span><span class="signature">(<wbr><span class="parameter" id="deleteOld-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, {</span><span class="parameter" id="deleteOld-param-keepCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">keepCount</span> = <span class="default-value">ScanHistoryDao.defaultKeepCount</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes all but the <code>keepCount</code> most recent history entries.
-  
-
-</dd>
-
-        <dt id="fromMap" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/fromMap.html">fromMap</a></span><span class="signature">(<wbr><span class="parameter" id="fromMap-param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Converts a database row map into a <a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a>.
-  
-
-</dd>
-
-        <dt id="getRecent" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/getRecent.html">getRecent</a></span><span class="signature">(<wbr><span class="parameter" id="getRecent-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, {</span><span class="parameter" id="getRecent-param-limit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">limit</span> = <span class="default-value">ScanHistoryDao.defaultKeepCount</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns the most recent scan history entries, newest first.
-  
-
-</dd>
-
-        <dt id="insert" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/insert.html">insert</a></span><span class="signature">(<wbr><span class="parameter" id="insert-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="insert-param-entry"><span class="type-annotation"><a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span> <span class="parameter-name">entry</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Inserts a scan history entry and returns its row ID.
+  Returns the most recently scanned barcodes, newest first.
   
 
 </dd>
@@ -192,15 +137,15 @@ inside transactions.</p>
 
 </dd>
 
-        <dt id="toMap" class="callable">
-  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/toMap.html">toMap</a></span><span class="signature">(<wbr><span class="parameter" id="toMap-param-entry"><span class="type-annotation"><a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span> <span class="parameter-name">entry</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
+        <dt id="record" class="callable">
+  <span class="name"><a href="../database_scan_history_dao/ScanHistoryDao/record.html">record</a></span><span class="signature">(<wbr><span class="parameter" id="record-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="record-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Converts a <a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a> to a map for database insertion.
+  Records a scan of <code>barcode</code> now, replacing any previous entry.
   
 
 </dd>
@@ -248,14 +193,14 @@ inside transactions.</p>
   <section class="summary offset-anchor" id="constants">
     <h2>Constants</h2>
     <dl class="properties">
-        <dt id="defaultKeepCount" class="constant">
-    <span class="name "><a href="../database_scan_history_dao/ScanHistoryDao/defaultKeepCount-constant.html">defaultKeepCount</a></span>
+        <dt id="maxEntries" class="constant">
+    <span class="name "><a href="../database_scan_history_dao/ScanHistoryDao/maxEntries-constant.html">maxEntries</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
 </dt>
 <dd>
-  The maximum number of history entries kept in the table.
+  Maximum number of barcodes kept in the history.
   
 
 </dd>
@@ -285,7 +230,7 @@ inside transactions.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

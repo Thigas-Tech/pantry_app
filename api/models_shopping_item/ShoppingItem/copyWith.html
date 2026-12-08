@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="description" content="API docs for the copyWith property from the ShoppingItem class, for the Dart programming language.">
-  <title>copyWith property - ShoppingItem class - shopping_item library - Dart API</title>
+  <meta name="description" content="API docs for the copyWith method from the ShoppingItem class, for the Dart programming language.">
+  <title>copyWith method - ShoppingItem class - shopping_item library - Dart API</title>
 
 
   
@@ -27,7 +27,7 @@
     <li><a href="../../index.html">pantry_app</a></li>
     <li><a href="../../models_shopping_item/">models&#47;shopping_item.dart</a></li>
     <li><a href="../../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a></li>
-    <li class="self-crumb">copyWith property</li>
+    <li class="self-crumb">copyWith method</li>
   </ol>
   <div class="self-name">copyWith</div>
   <form class="search navbar-right" role="search">
@@ -49,47 +49,59 @@
     data-above-sidebar="models_shopping_item&#47;ShoppingItem-class-sidebar.html"
     data-below-sidebar="">
     <div>
-<h1><span class="kind-property">copyWith</span> property 
+<h1><span class="kind-method">copyWith</span> method 
 </h1></div>
 
-    
-
-    
-        
-  <section id="getter">
     <section class="multi-line-signature">
       
-  <div>
-    <ol class="annotation-list">
-        <li>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(includeFromJson: false, includeToJson: false)</li>
-    </ol>
-  </div>
-      <span class="returntype">$ShoppingItemCopyWith<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a></span>&gt;</span></span>
-      get
-      <span class="name ">copyWith</span>
-      <div class="features"><span class="feature">inherited</span></div>
+<span class="returntype"><a href="../../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a></span>
+<span class="name ">copyWith</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="copyWith-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">id</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-inventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inventoryId</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">barcode</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">quantity</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-unit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">unit</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-purchased"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">purchased</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-sortOrder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">sortOrder</span>, </span></li>
+</ol>})
+
+      
 
     </section>
     
 <section class="desc markdown">
-  <p>Create a copy of ShoppingItem
-with the given fields replaced by the non-null parameter values.</p>
+  <p>Returns a copy of this item with the given fields replaced.</p>
 </section>
+
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma(&#39;vm:prefer-inline&#39;)
-$ShoppingItemCopyWith&lt;ShoppingItem&gt; get copyWith =&gt; _$ShoppingItemCopyWithImpl&lt;ShoppingItem&gt;(this as ShoppingItem, _$identity);</code></pre>
+  <pre class="language-dart"><code class="language-dart">ShoppingItem copyWith({
+  int? id,
+  int? inventoryId,
+  String? label,
+  String? barcode,
+  double? quantity,
+  String? unit,
+  bool? purchased,
+  int? sortOrder,
+}) =&gt; ShoppingItem(
+  id: id ?? this.id,
+  inventoryId: inventoryId ?? this.inventoryId,
+  label: label ?? this.label,
+  barcode: barcode ?? this.barcode,
+  quantity: quantity ?? this.quantity,
+  unit: unit ?? this.unit,
+  purchased: purchased ?? this.purchased,
+  sortOrder: sortOrder ?? this.sortOrder,
+);</code></pre>
 </section>
 
-  </section>
 
-
-</div> <!-- /.main-content -->
-<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
-  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
 <header id="header-search-sidebar" class="hidden-l">
   <form class="search-sidebar" role="search">
     <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
@@ -99,19 +111,19 @@ $ShoppingItemCopyWith&lt;ShoppingItem&gt; get copyWith =&gt; _$ShoppingItemCopyW
     <li><a href="../../index.html">pantry_app</a></li>
     <li><a href="../../models_shopping_item/">shopping_item</a></li>
     <li><a href="../../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a></li>
-    <li class="self-crumb">copyWith property</li>
+    <li class="self-crumb">copyWith method</li>
 </ol>
 
-  <h5>ShoppingItem class</h5>
-  <div id="dartdoc-sidebar-left-content"></div>
-</div><!--/.sidebar-offcanvas-->
-<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+    <h5>ShoppingItem class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
 </div><!--/.sidebar-offcanvas-->
 </main>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

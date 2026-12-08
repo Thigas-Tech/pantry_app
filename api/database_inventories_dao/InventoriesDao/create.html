@@ -54,8 +54,8 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-<span class="name ">create</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="create-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span></li>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+<span class="name ">create</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="create-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span></li>
 <li><span class="parameter" id="create-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span></li>
 </ol>)
 
@@ -64,22 +64,17 @@
     </section>
     
 <section class="desc markdown">
-  <p>Creates a new inventory (pantry) with the given <code>name</code>.</p>
+  <p>Creates a pantry and returns its id.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;int&gt; create(Database db, String name) {
-  if (name.trim().isEmpty) {
-    throw ArgumentError(&#39;inventory name must not be empty&#39;);
-  }
-  return db.insert(&#39;inventories&#39;, {
-    &#39;name&#39;: name,
-    &#39;created_at&#39;: DateTime.now().millisecondsSinceEpoch,
-  });
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">Future&lt;int&gt; create(DatabaseExecutor db, String name) async =&gt; db.insert(
+  &#39;inventories&#39;,
+  {&#39;name&#39;: name, &#39;created_at&#39;: DateTime.now().millisecondsSinceEpoch},
+);</code></pre>
 </section>
 
 
@@ -107,7 +102,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

@@ -54,95 +54,37 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">InventoryItem</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span></li>
-<li><span class="parameter" id="param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">id</span>, </span></li>
-<li><span class="parameter" id="param-quantity"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(1)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">quantity</span>, </span></li>
-<li><span class="parameter" id="param-unit"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&#39;pieces&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">unit</span>, </span></li>
-<li><span class="parameter" id="param-expiryDate"><span>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;expiry_date&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">expiryDate</span>, </span></li>
-<li><span class="parameter" id="param-location"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&#39;pantry&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">location</span>, </span></li>
-<li><span class="parameter" id="param-notes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">notes</span>, </span></li>
-<li><span class="parameter" id="param-dateAdded"><span>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;date_added&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">dateAdded</span>, </span></li>
-<li><span class="parameter" id="param-inventoryId"><span>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;inventory_id&#39;)</span> <span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(1)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span>, </span></li>
-<li><span class="parameter" id="param-servingWeightG"><span>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;serving_weight_g&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">servingWeightG</span>, </span></li>
+      <span class="name ">InventoryItem</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span>, </span></li>
+<li><span class="parameter" id="-param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span></li>
+<li><span class="parameter" id="-param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span>, </span></li>
+<li><span class="parameter" id="-param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">quantity</span> = <span class="default-value">1</span>, </span></li>
+<li><span class="parameter" id="-param-unit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">unit</span> = <span class="default-value">&#39;pieces&#39;</span>, </span></li>
+<li><span class="parameter" id="-param-expiryDate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">expiryDate</span>, </span></li>
+<li><span class="parameter" id="-param-location"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">location</span> = <span class="default-value">&#39;pantry&#39;</span>, </span></li>
+<li><span class="parameter" id="-param-notes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">notes</span>, </span></li>
+<li><span class="parameter" id="-param-dateAdded"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">dateAdded</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Constructs an <a href="../../models_inventory_item/InventoryItem-class.html">InventoryItem</a>.</p>
-<p>Only <code>barcode</code> is required. All other fields are either optional
-or have sensible defaults.</p>
+  <p>Creates an inventory item.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const factory InventoryItem({
-  &#47;&#47;&#47; The barcode of the product (e.g. EAN-13, UPC).
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; This is a foreign key referencing [Product.barcode] and must match an
-  &#47;&#47;&#47; existing product in the products table (or be added to it).
-  required String barcode,
-
-  &#47;&#47;&#47; The auto-generated primary key from the database.
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; Set to null for items that have not yet been inserted. After
-  &#47;&#47;&#47; [DatabaseHelper.insertInventoryItem] returns, the generated ID is
-  &#47;&#47;&#47; available in the returned integer (the caller should update this field
-  &#47;&#47;&#47; if needed).
-  int? id,
-
-  &#47;&#47;&#47; The quantity of the item, expressed in the given [unit].
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; The value is stored as a [double] to support fractional quantities
-  &#47;&#47;&#47; (e.g., 0.5 for half a pack). Defaults to 1.
-  @Default(1) double quantity,
-
-  &#47;&#47;&#47; The unit of measurement for [quantity].
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; Common values: &#39;pieces&#39;, &#39;g&#39;, &#39;kg&#39;, &#39;ml&#39;, &#39;L&#39;.
-  &#47;&#47;&#47; Defaults to &#39;pieces&#39;.
-  @Default(&#39;pieces&#39;) String unit,
-
-  &#47;&#47;&#47; The expiry date in ISO 8601 format (YYYY-MM-DD).
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; May be null if the user has not set an expiry date. When present,
-  &#47;&#47;&#47; the date is treated as the last day the item is safe to consume
-  &#47;&#47;&#47; (inclusive).
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; The home screen uses this value to group items into expired &#47;
-  &#47;&#47;&#47; expiring soon &#47; good categories.
-  @JsonKey(name: &#39;expiry_date&#39;) String? expiryDate,
-
-  &#47;&#47;&#47; The storage location of the item.
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; Common values: &#39;pantry&#39;, &#39;fridge&#39;, &#39;freezer&#39;.
-  &#47;&#47;&#47; Defaults to &#39;pantry&#39;.
-  @Default(&#39;pantry&#39;) String location,
-
-  &#47;&#47;&#47; Optional free-form notes about this item.
-  String? notes,
-
-  &#47;&#47;&#47; Epoch timestamp (milliseconds since Unix epoch) of when the item
-  &#47;&#47;&#47; was first added.
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; Set automatically when the user creates the item. Used by the
-  &#47;&#47;&#47; database cleanup routine to purge old entries after 60 days.
-  @JsonKey(name: &#39;date_added&#39;) int? dateAdded,
-
-  &#47;&#47;&#47; The ID of the inventory (pantry) this item belongs to.
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; This is a foreign key referencing the inventories table.
-  &#47;&#47;&#47; Defaults to 1 (the default &quot;Home&quot; inventory).
-  @JsonKey(name: &#39;inventory_id&#39;) @Default(1) int inventoryId,
-
-  &#47;&#47;&#47; The weight in grams of one serving unit.
-  &#47;&#47;&#47;
-  &#47;&#47;&#47; Only meaningful for produce items added in unit mode (e.g. 182 for
-  &#47;&#47;&#47; &quot;1 medium apple&quot;). null for weight-mode items, non-produce items,
-  &#47;&#47;&#47; and legacy items without serving data.
-  @JsonKey(name: &#39;serving_weight_g&#39;) double? servingWeightG,
-}) = _InventoryItem;</code></pre>
+  <pre class="language-dart"><code class="language-dart">const InventoryItem({
+  required this.id,
+  required this.barcode,
+  required this.inventoryId,
+  this.quantity = 1,
+  this.unit = &#39;pieces&#39;,
+  this.expiryDate,
+  this.location = &#39;pantry&#39;,
+  this.notes,
+  this.dateAdded,
+});</code></pre>
 </section>
 
 
@@ -170,7 +112,7 @@ or have sensible defaults.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

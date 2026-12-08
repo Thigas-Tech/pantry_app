@@ -61,7 +61,7 @@
   </div>
 <span class="returntype"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
 <span class="name ">build</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
-<li><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span></li>
+<li><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span></li>
 </ol>)
 
       <div class="features"><span class="feature">override</span></div>
@@ -111,78 +111,59 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context, WidgetRef ref) {
   final l10n = AppLocalizations.of(context)!;
-  final inventoriesAsync = ref.watch(inventoryListProvider);
-  final activeId = ref.watch(activeInventoryProvider).value ?? 1;
-
+  final pantriesAsync = ref.watch(pantriesProvider);
+  final activeId = ref.watch(activeInventoryProvider);
   return Scaffold(
-    appBar: AppBar(title: Text(l10n.manageInventories)),
-    body: inventoriesAsync.when(
-      loading: () =&gt; Center(child: ProgressIndicatorHelper.build()),
-      error: (err, _) =&gt; ErrorView(
-        message: l10n.inventoryLoadFailed,
-        onRetry: () =&gt; ref.invalidate(inventoryListProvider),
-      ),
-      data: (list) {
-        if (list.isEmpty) {
-          return Center(child: Text(l10n.noInventories));
-        }
-
-        return ListView.builder(
-          itemCount: list.length + 2,
-          itemBuilder: (context, index) {
-            if (index &lt; list.length) {
-              final inv = list[index];
-              return Dismissible(
-                key: ValueKey(&#39;manage-inv-${inv.id}&#39;),
-                direction: DismissDirection.endToStart,
-                background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
-                  color: Colors.red,
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-                confirmDismiss: (_) =&gt; _confirmDelete(
-                  context,
-                  ref,
-                  inv.id,
-                  inv.name,
-                ),
-                child: ListTile(
-                  title: Text(
-                    l10n.displayInventoryName(inv.name),
-                  ),
-                  subtitle: Text(
-                    l10n.itemsCount(inv.itemCount),
-                  ),
-                  trailing: inv.id == activeId
-                      ? const Icon(Icons.check, color: Colors.teal)
-                      : null,
-                  onTap: () {
-                    ref
-                        .read(activeInventoryProvider.notifier)
-                        .setActiveInventory(inv.id);
-                    Navigator.of(context).pop();
-                  },
-                  onLongPress: () =&gt; _showRenameDialog(
-                    context,
-                    ref,
-                    inv.id,
-                    inv.name,
-                  ),
-                ),
-              );
-            }
-            if (index == list.length) {
-              return const Divider();
-            }
+    appBar: AppBar(title: Text(l10n.managePantries)),
+    body: pantriesAsync.when(
+      loading: () =&gt; const Center(child: CircularProgressIndicator()),
+      error: (e, _) =&gt; Center(child: Text(&#39;$e&#39;)),
+      data: (pantries) =&gt; ListView.builder(
+        itemCount: pantries.length + 1,
+        itemBuilder: (context, index) {
+          if (index == pantries.length) {
             return ListTile(
               leading: const Icon(Icons.add),
-              title: Text(l10n.createNewPantry),
-              onTap: () =&gt; _showCreateDialog(context, ref),
+              title: Text(l10n.createPantry),
+              onTap: () =&gt; _create(context, ref),
             );
-          },
-        );
-      },
+          }
+          final pantry = pantries[index];
+          return ListTile(
+            leading: RadioGroup&lt;int&gt;(
+              groupValue: activeId,
+              onChanged: (v) {
+                if (v != null) {
+                  ref.read(activeInventoryProvider.notifier).set(v);
+                }
+              },
+              child: Radio&lt;int&gt;(value: pantry.id),
+            ),
+            title: Text(pantry.name),
+            trailing: PopupMenuButton&lt;String&gt;(
+              onSelected: (v) {
+                if (v == &#39;rename&#39;) {
+                  _rename(context, ref, pantry.id, pantry.name);
+                } else if (v == &#39;delete&#39;) {
+                  _delete(context, ref, pantry.id);
+                }
+              },
+              itemBuilder: (_) =&gt; [
+                PopupMenuItem(
+                  value: &#39;rename&#39;,
+                  child: Text(l10n.renamePantry),
+                ),
+                PopupMenuItem(
+                  value: &#39;delete&#39;,
+                  child: Text(l10n.deletePantry),
+                ),
+              ],
+            ),
+            onTap: () =&gt;
+                ref.read(activeInventoryProvider.notifier).set(pantry.id),
+          );
+        },
+      ),
     ),
   );
 }</code></pre>
@@ -213,7 +194,7 @@ Widget build(BuildContext context, WidgetRef ref) {
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

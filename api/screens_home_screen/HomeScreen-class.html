@@ -54,9 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>The main pantry screen showing inventory items grouped by expiry.</p>
-<p>Displays a search bar, inventory switcher, and a scrollable list of
-inventory cards grouped by expiry status.</p>
+  <p>Home screen: the active pantry's items grouped by expiry status.</p>
 </section>
 
 
@@ -70,7 +68,8 @@ inventory cards grouped by expiry status.</p>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget-class.html">ConsumerWidget</a></li>
       <li>HomeScreen</li>
     </ul>
   </dd>
@@ -91,10 +90,10 @@ inventory cards grouped by expiry status.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="HomeScreen.new" class="callable">
-          <span class="name"><a href="../screens_home_screen/HomeScreen/HomeScreen.html">HomeScreen</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_home_screen/HomeScreen/HomeScreen.html">HomeScreen</a></span><span class="signature">({<span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Creates a <a href="../screens_home_screen/HomeScreen-class.html">HomeScreen</a>.
+          Creates the home screen.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -150,8 +149,21 @@ inventory cards grouped by expiry status.</p>
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
+        <dt id="build" class="callable">
+  <span class="name"><a href="../screens_home_screen/HomeScreen/build.html">build</a></span><span class="signature">(<wbr><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Describes the part of the user interface represented by this widget.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
@@ -163,16 +175,16 @@ inventory cards grouped by expiry status.</p>
 
 </dd>
 
-        <dt id="createState" class="callable">
-  <span class="name"><a href="../screens_home_screen/HomeScreen/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_home_screen/HomeScreen-class.html">HomeScreen</a></span>&gt;</span></span>
+        <dt id="createState" class="callable inherited">
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; _ConsumerState</span>
   </span>
   
 
 </dt>
-<dd>
+<dd class="inherited">
   Creates the mutable state for this widget at a given location in the tree.
-  <div class="features"><span class="feature">override</span></div>
+  <div class="features"><span class="feature">inherited</span></div>
 
 </dd>
 
@@ -332,7 +344,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

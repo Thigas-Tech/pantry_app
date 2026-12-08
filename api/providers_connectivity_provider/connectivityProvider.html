@@ -54,37 +54,25 @@
 
         <section class="multi-line-signature">
           
-  <div>
-    <ol class="annotation-list">
-        <li>@ProviderFor.new(connectivity)</li>
-    </ol>
-  </div>
-          <a href="../providers_connectivity_provider/ConnectivityProvider-class.html">ConnectivityProvider</a>
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/StreamProvider-class.html">StreamProvider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span>
           <span class="name ">connectivityProvider</span>
           <div class="features"><span class="feature">final</span></div>
 
         </section>
         
 <section class="desc markdown">
-  <p>Provides a reactive stream of internet connectivity status.</p>
-<p>Uses <a href="https://pub.dev/documentation/internet_connection_checker/3.0.1/internet_connection_checker/InternetConnectionChecker/instance.html">InternetConnectionChecker.instance</a> to monitor whether the
-device has internet access. Emits true when connected, false
-when offline.</p>
-<p>Unlike the default <a href="https://pub.dev/documentation/riverpod/3.3.2/riverpod/StreamProvider-class.html">StreamProvider</a> which starts as <a href="https://pub.dev/documentation/riverpod/3.3.2/riverpod/AsyncLoading-class.html">AsyncLoading</a>,
-this implementation yields the initial connectivity state as the
-first event so that downstream code never sees a null/loading state.
-A 3-second timeout prevents slow DNS lookups from blocking the
-initial emission.</p>
-<p>Offline transitions are debounced for 3 seconds to suppress transient
-network blips (DNS hiccups, mobile network handovers, slow server
-responses).</p>
+  <p>Streams whether the device currently has internet connectivity.</p>
 </section>
 
         
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@ProviderFor(connectivity)
-final connectivityProvider = ConnectivityProvider._();</code></pre>
+  <pre class="language-dart"><code class="language-dart">final connectivityProvider = StreamProvider&lt;bool&gt;(
+  (ref) =&gt; ref
+      .watch(connectionCheckerProvider)
+      .onStatusChange
+      .map((status) =&gt; status == InternetConnectionStatus.connected),
+);</code></pre>
 </section>
 
 
@@ -112,7 +100,7 @@ final connectivityProvider = ConnectivityProvider._();</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
         
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">main</span>(<wbr>)
 
         
@@ -62,21 +62,9 @@
     </section>
     
 <section class="desc markdown">
-  <p>Entry point of the Pantry application.</p>
-<p>Startup sequence:</p>
-<ol>
-<li>Flutter binding.</li>
-<li>Environment variables loaded via flutter_dotenv.</li>
-<li>App version comparison (one fast platform call) via
-<a href="../services_app_startup_service/AppStartupService/checkAppUpdateBeforeFrame.html">AppStartupService.checkAppUpdateBeforeFrame</a>; the changelog flag and
-post-update cache flush run after the first frame.</li>
-<li>Notification service initialized (timezone, channel, plugin).</li>
-<li>Notification permission requested (system dialog, after first frame).</li>
-<li>Database cleanup, feedback flush, cache refresh (after first frame),
-all owned by <a href="../services_app_startup_service/AppStartupService/schedulePostInitTasks.html">AppStartupService.schedulePostInitTasks</a>.</li>
-<li>App launched inside <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/UncontrolledProviderScope-class.html">UncontrolledProviderScope</a> so all providers
-share the same <a href="../main/appContainer.html">appContainer</a>.</li>
-</ol>
+  <p>Application entry point.</p>
+<p>Initializes local notifications, prunes the stale product cache and runs
+the app inside a <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ProviderScope-class.html">ProviderScope</a>.</p>
 </section>
 
 
@@ -85,79 +73,22 @@ share the same <a href="../main/appContainer.html">appContainer</a>.</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SnackbarHelper.messengerKey = rootMessengerKey;
-
-  if (kDebugMode) {
-    SemanticsBinding.instance.ensureSemantics();
-  }
-
-  await dotenv.load(isOptional: true);
-  logInfo(&#39;Environment loaded&#39;);
-
-  &#47;&#47; Create the shared container before any startup task that needs
-  &#47;&#47; services, so everything (including the app-update check) consumes the
-  &#47;&#47; same singleton instances as the widget tree.
-  appContainer = ProviderContainer();
-  final appStartup = AppStartupService(container: appContainer);
-
-  off.OpenFoodAPIConfiguration.userAgent = off.UserAgent(
-    name: &#39;PantryApp&#39;,
-    version: &#39;1.0&#39;,
-    system: Platform.operatingSystem,
-    comment: AppConfig.contactEmail,
-  );
-  off.OpenFoodAPIConfiguration.globalLanguages = [
-    off.OpenFoodFactsLanguage.ENGLISH,
-  ];
-  logInfo(&#39;OFF SDK configured&#39;);
-
-  InternetConnectionChecker.instance.configure(
-    addresses: [
-      AddressCheckOption(
-        uri: Uri.parse(&#39;https:&#47;&#47;world.openfoodfacts.org&#39;),
-      ),
-    ],
-    timeout: const Duration(seconds: 10),
-    interval: const Duration(seconds: 10),
-  );
-  logInfo(&#39;InternetConnectionChecker configured with OFF endpoints&#39;);
-
-  await appStartup.checkAppUpdateBeforeFrame();
-
+  final container = ProviderContainer();
   try {
-    final notifService = appContainer.read(notificationServiceProvider);
-    await notifService.initialize(
-      onDidReceiveResponse: appStartup.handleNotificationTap,
-      onDidReceiveBackgroundResponse: notificationTapBackground,
+    await container.read(notificationServiceProvider).initialize();
+    final db = await container.read(databaseProvider.future);
+    final removed = await const ProductDao().pruneStaleCache(
+      db,
+      _twoMonthsMillis(),
     );
-    logInfo(&#39;Notification service initialized before runApp&#39;);
-  } on Exception catch (e) {
-    logWarning(&#39;Notification init before runApp failed: $e&#39;);
-    &#47;&#47; Continue — the notification service will be unavailable on the first
-    &#47;&#47; frame, but widgets already handle `!initialized` gracefully.
+    if (removed &gt; 0) {
+      logInfo(&#39;Startup: pruned $removed stale cached products&#39;);
+    }
+  } on Exception catch (error, stackTrace) {
+    logError(&#39;Startup initialization failed&#39;, error, stackTrace);
   }
-
   runApp(
-    UncontrolledProviderScope(
-      container: appContainer,
-      child: const PantryApp(),
-    ),
-  );
-  logInfo(&#39;App started&#39;);
-
-  &#47;&#47; Post-first-frame tasks (do not block startup).
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    unawaited(appStartup.schedulePostInitTasks());
-  });
-
-  &#47;&#47; Notification permission request — needs the Activity to be visible.
-  &#47;&#47; This runs ~100ms after the first frame so the system dialog does not
-  &#47;&#47; overlap the initial UI setup.
-  unawaited(
-    Future&lt;void&gt;.delayed(
-      const Duration(milliseconds: 100),
-      appStartup.requestNotificationPermission,
-    ),
+    UncontrolledProviderScope(container: container, child: const PantryApp()),
   );
 }</code></pre>
 </section>
@@ -186,7 +117,7 @@ share the same <a href="../main/appContainer.html">appContainer</a>.</li>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

@@ -54,8 +54,8 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-<span class="name ">delete</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span></li>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">delete</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span></li>
 <li><span class="parameter" id="delete-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span></li>
 </ol>)
 
@@ -64,27 +64,15 @@
     </section>
     
 <section class="desc markdown">
-  <p>Deletes an inventory item by its ID.</p>
+  <p>Deletes the item with <code>id</code>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;int&gt; delete(Database db, int id) async {
-  logInfo(&#39;Deleting inventory item $id&#39;);
-  try {
-    final rows = await db.delete(
-      &#39;inventory&#39;,
-      where: &#39;id = ?&#39;,
-      whereArgs: [id],
-    );
-    logInfo(&#39;Deleted $rows row(s) for inventory item $id&#39;);
-    return rows;
-  } on Exception catch (e) {
-    logError(&#39;Failed to delete inventory item $id: $e&#39;);
-    rethrow;
-  }
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; delete(DatabaseExecutor db, int id) async {
+  await db.delete(&#39;inventory&#39;, where: &#39;id = ?&#39;, whereArgs: [id]);
 }</code></pre>
 </section>
 
@@ -113,7 +101,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

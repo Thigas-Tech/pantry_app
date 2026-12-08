@@ -53,45 +53,26 @@
 </h1></div>
 
     
-
-    
+      <section class="multi-line-signature">
         
-  <section id="getter">
-    <section class="multi-line-signature">
-      
-  <div>
-    <ol class="annotation-list">
-        <li>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;date_added&#39;)</li>
-    </ol>
-  </div>
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
-      get
-      <span class="name ">dateAdded</span>
-      <div class="features"><span class="feature">inherited</span></div>
+        <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?
+        <span class="name ">dateAdded</span>
+        <div class="features"><span class="feature">final</span></div>
 
-    </section>
-    
+      </section>
+      
 <section class="desc markdown">
-  <p>Epoch timestamp (milliseconds since Unix epoch) of when the item
-was first added.</p>
-<p>Set automatically when the user creates the item. Used by the
-database cleanup routine to purge old entries after 60 days.</p>
+  <p>Unix epoch milliseconds of when the item was added.</p>
 </section>
 
-    
+      
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String? get notes;&#47;&#47;&#47; Epoch timestamp (milliseconds since Unix epoch) of when the item
-&#47;&#47;&#47; was first added.
-&#47;&#47;&#47;
-&#47;&#47;&#47; Set automatically when the user creates the item. Used by the
-&#47;&#47;&#47; database cleanup routine to purge old entries after 60 days.
-@JsonKey(name: &#39;date_added&#39;) int? get dateAdded;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final int? dateAdded;</code></pre>
 </section>
 
-  </section>
 
-
+    
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
@@ -116,7 +97,7 @@ database cleanup routine to purge old entries after 60 days.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

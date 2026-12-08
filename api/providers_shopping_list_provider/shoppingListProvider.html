@@ -54,26 +54,25 @@
 
         <section class="multi-line-signature">
           
-  <div>
-    <ol class="annotation-list">
-        <li>@ProviderFor.new(shoppingList)</li>
-    </ol>
-  </div>
-          <a href="../providers_shopping_list_provider/ShoppingListProvider-class.html">ShoppingListProvider</a>
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/FutureProvider-class.html">FutureProvider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a></span>&gt;</span></span>&gt;</span>
           <span class="name ">shoppingListProvider</span>
           <div class="features"><span class="feature">final</span></div>
 
         </section>
         
 <section class="desc markdown">
-  <p>Provides all shopping list items, scoped to the active inventory.</p>
+  <p>Lists the shopping items of the active pantry.
+Invalidate after every mutation.</p>
 </section>
 
         
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@ProviderFor(shoppingList)
-final shoppingListProvider = ShoppingListProvider._();</code></pre>
+  <pre class="language-dart"><code class="language-dart">final shoppingListProvider = FutureProvider&lt;List&lt;ShoppingItem&gt;&gt;((ref) async {
+  final db = await ref.watch(databaseProvider.future);
+  final inventoryId = ref.watch(activeInventoryProvider);
+  return ref.watch(shoppingListDaoProvider).listByInventory(db, inventoryId);
+});</code></pre>
 </section>
 
 
@@ -101,7 +100,7 @@ final shoppingListProvider = ShoppingListProvider._();</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

@@ -54,31 +54,21 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">InventoryCard</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-item"><span>required</span> <span class="type-annotation"><a href="../../models_inventory_with_product/InventoryWithProduct-class.html">InventoryWithProduct</a></span> <span class="parameter-name">item</span>, </span></li>
-<li><span class="parameter" id="param-showCheckbox"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showCheckbox</span> = <span class="default-value">false</span>, </span></li>
-<li><span class="parameter" id="param-isSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isSelected</span> = <span class="default-value">false</span>, </span></li>
-<li><span class="parameter" id="param-onToggleSelection"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onToggleSelection</span>, </span></li>
-<li><span class="parameter" id="param-onLongPress"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onLongPress</span>, </span></li>
-<li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+      <span class="name ">InventoryCard</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-entry"><span>required</span> <span class="type-annotation"><a href="../../models_inventory_entry/InventoryEntry-class.html">InventoryEntry</a></span> <span class="parameter-name">entry</span>, </span></li>
+<li><span class="parameter" id="-param-onTap"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">onTap</span>, </span></li>
+<li><span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates an <a href="../../widgets_inventory_card/InventoryCard-class.html">InventoryCard</a> for the given <code>item</code>.</p>
+  <p>Creates the card for <code>entry</code>, calling <code>onTap</code> when pressed.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const InventoryCard({
-  required this.item,
-  this.showCheckbox = false,
-  this.isSelected = false,
-  this.onToggleSelection,
-  this.onLongPress,
-  super.key,
-});</code></pre>
+  <pre class="language-dart"><code class="language-dart">const InventoryCard({required this.entry, required this.onTap, super.key});</code></pre>
 </section>
 
 
@@ -106,7 +96,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

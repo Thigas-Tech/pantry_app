@@ -54,31 +54,21 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">AddToInventoryScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span></li>
-<li><span class="parameter" id="param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span>, </span></li>
-<li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
-<li><span class="parameter" id="param-existingItem"><span class="type-annotation"><a href="../../models_inventory_item/InventoryItem-class.html">InventoryItem</a>?</span> <span class="parameter-name">existingItem</span>, </span></li>
-<li><span class="parameter" id="param-suggestedExpiry"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">suggestedExpiry</span>, </span></li>
-<li><span class="parameter" id="param-product"><span class="type-annotation"><a href="../../models_product/Product-class.html">Product</a>?</span> <span class="parameter-name">product</span>, </span></li>
+      <span class="name ">AddToInventoryScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-product"><span>required</span> <span class="type-annotation"><a href="../../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span>, </span></li>
+<li><span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+<li><span class="parameter" id="-param-existing"><span class="type-annotation"><a href="../../models_inventory_item/InventoryItem-class.html">InventoryItem</a>?</span> <span class="parameter-name">existing</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates an <a href="../../screens_add_to_inventory_screen/AddToInventoryScreen-class.html">AddToInventoryScreen</a>.</p>
+  <p>Creates the screen for <code>product</code>, optionally editing <code>existing</code>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const AddToInventoryScreen({
-  required this.barcode,
-  required this.inventoryId,
-  super.key,
-  this.existingItem,
-  this.suggestedExpiry,
-  this.product,
-});</code></pre>
+  <pre class="language-dart"><code class="language-dart">const AddToInventoryScreen({required this.product, super.key, this.existing});</code></pre>
 </section>
 
 
@@ -106,7 +96,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

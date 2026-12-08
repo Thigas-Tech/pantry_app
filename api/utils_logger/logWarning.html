@@ -63,18 +63,14 @@
     </section>
     
 <section class="desc markdown">
-  <p>Logs a warning message (yellow).</p>
+  <p>Logs a warning message. See <a href="../utils_logger/logMessage.html">logMessage</a>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void logWarning(String message) {
-  final line = &#39;${_timestamp()} [WARN] $message&#39;;
-  debugPrint(&#39;${_timestamp()} $_yellow[WARN] $_reset$message&#39;);
-  _append(line);
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">void logWarning(String message) =&gt; logMessage(message, level: LogLevel.warning);</code></pre>
 </section>
 
 
@@ -101,7 +97,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

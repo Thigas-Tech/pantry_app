@@ -49,232 +49,130 @@
     data-below-sidebar="models_product&#47;Product-class-sidebar.html">
     <div>
 <h1><span class="kind-class">Product</span> class 
-    <a href="https://dart.dev/language/class-modifiers#abstract" class="feature feature-abstract" title="This type can not be directly constructed.">abstract</a>
  
 </h1></div>
 
     
 <section class="desc markdown">
-  <p>Represents a cached product from Open Food Facts.</p>
-<p>Each <a href="../models_product/Product-class.html">Product</a> corresponds to a row in the products table. Unlike
-<a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a>, which tracks a specific instance of a product in the
-user's pantry, this class holds <strong>static product information</strong> — data that
-rarely changes and is shared by all instances of the same barcode.</p>
-<h2 id="identity">Identity</h2>
-<p>The <code>barcode</code> field is the <strong>primary key</strong>. It is the unique identifier
-used to fetch the product from the Open Food Facts API and to join with
-the inventory table.</p>
-<h2 id="nutrition">Nutrition</h2>
-<p>All nutrition values (energy, protein, carbs, fat, fiber, salt) follow the
-Open Food Facts convention: they represent the amount <strong>per 100 g</strong> (or
-100 ml) of the product. The unit is always grams, except for energy which
-is kilocalories (kcal). These fields may be null if the data was not
-available from the API.</p>
-<h2 id="source-and-freshness">Source and freshness</h2>
-<ul>
-<li>Data is fetched from the Open Food Facts API via the official
-openfoodfacts Dart SDK and stored locally for offline use.</li>
-<li><code>lastSynced</code> records an epoch timestamp (milliseconds since Unix epoch)
-of when the product was last fetched. This can be used in the future to
-implement cache freshness checks (e.g. re-fetch if older than 30 days).</li>
-</ul>
-<h2 id="immutability">Immutability</h2>
-<p>This class uses the freezed package, making it <strong>immutable</strong>. Any
-modification must be done via the generated <code>copyWith</code> method, which
-returns a new instance.</p>
-<p>See also:</p>
-<ul>
-<li><a href="https://pub.dev/packages/openfoodfacts">openfoodfacts Dart SDK</a>
-— the official Open Food Facts API client used to fetch and submit
-product data.</li>
-<li><a href="https://pub.dev/packages/freezed">freezed</a>
-— the code-generation package that provides immutability, <code>copyWith</code>,
-==, <code>hashCode</code>, and JSON serialisation.</li>
-</ul>
+  <p>A product known to the app, either fetched from Open Food Facts or
+entered manually by the user.</p>
 </section>
 
 
-    <section>
-      <dl class="dl-horizontal">
-        
-
-        
-        
-
-
-        
-  <dt>Available extensions</dt>
-  <dd><ul class="comma-separated clazz-relationships">
-      <li><a href="../models_product/ProductMerge.html">ProductMerge</a></li>
-      <li><a href="../models_product/ProductPatterns.html">ProductPatterns</a></li>
-      <li><a href="../models_product/ProductToOff.html">ProductToOff</a></li>
-  </ul></dd>
-        
-  <dt>Annotations</dt>
-  <dd>
-    <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/freezed-constant.html">freezed</a></li>
-    </ul>
-  </dd>
-
-
-      </dl>
-    </section>
 
     
   <section class="summary offset-anchor" id="constructors">
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="Product.new" class="callable">
-          <span class="name"><a href="../models_product/Product/Product.html">Product</a></span><span class="signature">({<span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="param-offNutritionImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offNutritionImageUrl</span>, </span><span class="parameter" id="param-offIngredientsImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offIngredientsImageUrl</span>, </span><span class="parameter" id="param-offProductImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offProductImageUrl</span>, </span><span class="parameter" id="param-categoriesHierarchy"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">categoriesHierarchy</span>, </span><span class="parameter" id="param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="param-servingQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">servingQuantity</span>, </span><span class="parameter" id="param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="param-productQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">productQuantity</span>, </span><span class="parameter" id="param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="param-additionalNutrients"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&lt;ProductNutrient&gt;[])</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">additionalNutrients</span>, </span><span class="parameter" id="param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span>, </span><span class="parameter" id="param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="param-nutriscoreNotApplicableCategory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreNotApplicableCategory</span>, </span><span class="parameter" id="param-source"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&#39;api&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-languageCode"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&#39;en&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span>, </span><span class="parameter" id="param-nutritionImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutritionImagePath</span>, </span><span class="parameter" id="param-ingredientsImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredientsImagePath</span>, </span><span class="parameter" id="param-productImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">productImagePath</span>, </span><span class="parameter" id="param-submissionStatus"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(productSubmissionNotSubmitted)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submissionStatus</span></span>})</span>
+          <span class="name"><a href="../models_product/Product/Product.html">Product</a></span><span class="signature">({<span class="parameter" id="-param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="-param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="-param-source"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="-param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="-param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="-param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="-param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="-param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="-param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="-param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="-param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="-param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="-param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="-param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="-param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="-param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="-param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span></span>})</span>
         </dt>
         <dd>
-          Constructs a <a href="../models_product/Product-class.html">Product</a>.
+          Creates a product.
             <div class="constructor-modifier features">const</div>
-            <div class="constructor-modifier features">factory</div>
         </dd>
-        <dt id="Product.fromOffProduct" class="callable">
-          <span class="name"><a href="../models_product/Product/Product.fromOffProduct.html">Product.fromOffProduct</a></span><span class="signature">(<span class="parameter" id="fromOffProduct-param-offProduct"><span class="type-annotation"><a href="https://pub.dev/documentation/openfoodfacts/3.30.2/openfoodfacts/Product-class.html">Product</a></span> <span class="parameter-name">offProduct</span>, {</span><span class="parameter" id="fromOffProduct-param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span> = <span class="default-value">&#39;en&#39;</span></span>})</span>
+        <dt id="Product.fromMap" class="callable">
+          <span class="name"><a href="../models_product/Product/Product.fromMap.html">Product.fromMap</a></span><span class="signature">(<span class="parameter" id="fromMap-param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">map</span></span>)</span>
         </dt>
         <dd>
-          Creates a <a href="../models_product/Product-class.html">Product</a> from an SDK <a href="https://pub.dev/documentation/openfoodfacts/3.30.2/openfoodfacts/Product-class.html">off.Product</a>.
+          Creates a product from a SQLite row.
             <div class="constructor-modifier features">factory</div>
         </dd>
     </dl>
   </section>
     
   <section
-      class="summary offset-anchor inherited"
+      class="summary offset-anchor"
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="additionalNutrients" class="property inherited">
-  <span class="name"><a href="../models_product/Product/additionalNutrients.html">additionalNutrients</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span>
-  
-
-</dt>
-<dd class="inherited">
-  Additional nutrients beyond the six core fields, each carrying its
-own value and unit.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="barcode" class="property inherited">
+        <dt id="barcode" class="property">
   <span class="name"><a href="../models_product/Product/barcode.html">barcode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   
 
 </dt>
-<dd class="inherited">
-  The barcode (EAN-13, UPC, etc.) that uniquely identifies the product.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  The barcode (EAN/UPC) identifying the product. Manual products use a
+synthetic barcode prefixed with 'manual-'.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="brand" class="property inherited">
+        <dt id="brand" class="property">
   <span class="name"><a href="../models_product/Product/brand.html">brand</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The brand name(s), often comma-separated when multiple brands exist
-(e.g. "Ferrero", "Nestle, Nespresso").
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Brand or manufacturer, when known.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="carbsG" class="property inherited">
+        <dt id="carbsG" class="property">
   <span class="name"><a href="../models_product/Product/carbsG.html">carbsG</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Carbohydrate content in <strong>grams per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Carbohydrates per 100 g / 100 ml in grams.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="categoriesHierarchy" class="property inherited">
-  <span class="name"><a href="../models_product/Product/categoriesHierarchy.html">categoriesHierarchy</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  The OFF taxonomy hierarchy for this product, from broadest to
-most specific. Each entry is a language-prefixed tag
-(e.g. en:eggs, en:chicken-eggs).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="category" class="property inherited">
+        <dt id="category" class="property">
   <span class="name"><a href="../models_product/Product/category.html">category</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The product category as assigned by the Open Food Facts community.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Primary category label, when known.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="copyWith" class="property inherited">
-  <span class="name"><a href="../models_product/Product/copyWith.html">copyWith</a></span>
-  <span class="signature">&#8594; $ProductCopyWith<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>
-  
-
-</dt>
-<dd class="inherited">
-  Create a copy of Product
-with the given fields replaced by the non-null parameter values.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="energyKcal" class="property inherited">
+        <dt id="energyKcal" class="property">
   <span class="name"><a href="../models_product/Product/energyKcal.html">energyKcal</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Energy content in <strong>kilocalories per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Energy per 100 g / 100 ml in kilocalories.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="fatG" class="property inherited">
+        <dt id="fatG" class="property">
   <span class="name"><a href="../models_product/Product/fatG.html">fatG</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Fat content in <strong>grams per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Fat per 100 g / 100 ml in grams.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="fiberG" class="property inherited">
+        <dt id="fiberG" class="property">
   <span class="name"><a href="../models_product/Product/fiberG.html">fiberG</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Fiber content in <strong>grams per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Fiber per 100 g / 100 ml in grams.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
         <dt id="hashCode" class="property inherited">
-  <span class="name"><a href="../models_product/Product/hashCode.html">hashCode</a></span>
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
@@ -285,202 +183,88 @@ with the given fields replaced by the non-null parameter values.
 
 </dd>
 
-        <dt id="imageUrl" class="property inherited">
+        <dt id="imageUrl" class="property">
   <span class="name"><a href="../models_product/Product/imageUrl.html">imageUrl</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  A URL to the product's front image on the Open Food Facts CDN.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Remote image URL (Open Food Facts CDN), when known.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="ingredients" class="property inherited">
+        <dt id="ingredients" class="property">
   <span class="name"><a href="../models_product/Product/ingredients.html">ingredients</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The full ingredients list as plain text.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Ingredients list text, when known.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="ingredientsImagePath" class="property inherited">
-  <span class="name"><a href="../models_product/Product/ingredientsImagePath.html">ingredientsImagePath</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  Local file path to a photo of the ingredients list.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="languageCode" class="property inherited">
-  <span class="name"><a href="../models_product/Product/languageCode.html">languageCode</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd class="inherited">
-  The locale code of the language used when this product was fetched
-from Open Food Facts (e.g. 'en', 'fr', 'pt').
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="lastSynced" class="property inherited">
+        <dt id="lastSynced" class="property">
   <span class="name"><a href="../models_product/Product/lastSynced.html">lastSynced</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Epoch timestamp (milliseconds since Unix epoch) of when the product
-data was last fetched from the API or submitted by the user.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Unix epoch milliseconds of the last successful sync with Open Food
+Facts, or null when never synced.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="name" class="property inherited">
+        <dt id="name" class="property">
   <span class="name"><a href="../models_product/Product/name.html">name</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   
 
 </dt>
-<dd class="inherited">
-  The product name as returned by Open Food Facts.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Display name of the product.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="nutriscoreGrade" class="property inherited">
+        <dt id="nutriscoreGrade" class="property">
   <span class="name"><a href="../models_product/Product/nutriscoreGrade.html">nutriscoreGrade</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The Nutri-Score grade of the product ('a' through 'e'), or null
-if the data is unavailable. May also be 'not-applicable' when the
-Nutri-Score system does not apply to this product category (e.g. food
-additives).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Nutri-Score grade letter (a to e), when applicable.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="nutriscoreNotApplicableCategory" class="property inherited">
-  <span class="name"><a href="../models_product/Product/nutriscoreNotApplicableCategory.html">nutriscoreNotApplicableCategory</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  The product category that makes Nutri-Score not applicable, if any.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="nutritionImagePath" class="property inherited">
-  <span class="name"><a href="../models_product/Product/nutritionImagePath.html">nutritionImagePath</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  Local file path to a photo of the nutrition facts table.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="offIngredientsImageUrl" class="property inherited">
-  <span class="name"><a href="../models_product/Product/offIngredientsImageUrl.html">offIngredientsImageUrl</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  OFF CDN URL for the ingredients list image, if available.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="offNutritionImageUrl" class="property inherited">
-  <span class="name"><a href="../models_product/Product/offNutritionImageUrl.html">offNutritionImageUrl</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  OFF CDN URL for the nutrition facts table image, if available.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="offProductImageUrl" class="property inherited">
-  <span class="name"><a href="../models_product/Product/offProductImageUrl.html">offProductImageUrl</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  OFF CDN URL for the product front/packaging image, if available.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="productImagePath" class="property inherited">
-  <span class="name"><a href="../models_product/Product/productImagePath.html">productImagePath</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  Local file path to a photo of the product packaging / front.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="productQuantity" class="property inherited">
-  <span class="name"><a href="../models_product/Product/productQuantity.html">productQuantity</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  The normalized numeric quantity in g or ml (e.g. 500 for "500 ml",
-450 for "3 x 150 g").
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="proteinG" class="property inherited">
+        <dt id="proteinG" class="property">
   <span class="name"><a href="../models_product/Product/proteinG.html">proteinG</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Protein content in <strong>grams per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Protein per 100 g / 100 ml in grams.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="quantity" class="property inherited">
+        <dt id="quantity" class="property">
   <span class="name"><a href="../models_product/Product/quantity.html">quantity</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The display quantity as printed on the packaging (e.g. "500 ml",
-"3 x 150 g", "6 eggs").
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Package quantity as displayed on the label (for example '500 g').
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -496,65 +280,39 @@ additives).
 
 </dd>
 
-        <dt id="saltG" class="property inherited">
+        <dt id="saltG" class="property">
   <span class="name"><a href="../models_product/Product/saltG.html">saltG</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  Salt content in <strong>grams per 100 g</strong> (or 100 ml).
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Salt per 100 g / 100 ml in grams.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="servingQuantity" class="property inherited">
-  <span class="name"><a href="../models_product/Product/servingQuantity.html">servingQuantity</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
-  
-
-</dt>
-<dd class="inherited">
-  The normalized numeric serving quantity from the OFF API
-(e.g. 30.0 for a serving size of "30 g").
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="servingSize" class="property inherited">
+        <dt id="servingSize" class="property">
   <span class="name"><a href="../models_product/Product/servingSize.html">servingSize</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
   
 
 </dt>
-<dd class="inherited">
-  The suggested serving size, typically with a unit (e.g. "15 g",
-"1 cookie (28 g)").
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Serving size label (for example '30 g').
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
-        <dt id="source" class="property inherited">
+        <dt id="source" class="property">
   <span class="name"><a href="../models_product/Product/source.html">source</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   
 
 </dt>
-<dd class="inherited">
-  The origin of this product record.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="submissionStatus" class="property inherited">
-  <span class="name"><a href="../models_product/Product/submissionStatus.html">submissionStatus</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd class="inherited">
-  The submission status of this product to Open Food Facts.
-  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+<dd>
+  Where this product came from: 'api' (Open Food Facts) or 'manual'.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -563,146 +321,19 @@ additives).
 
     
   <section
-      class="summary offset-anchor inherited"
+      class="summary offset-anchor"
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="map" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/map.html">map</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="map-param-$default"><span class="type-annotation">TResult</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-value"><span class="type-annotation">_Product</span> <span class="parameter-name">value</span></span>)</span>)
-    <span class="returntype parameter">&#8594; TResult</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A <code>switch</code>-like method, using callbacks.
-  
-
-</dd>
-
-        <dt id="mapOrNull" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/mapOrNull.html">mapOrNull</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="mapOrNull-param-$default"><span class="type-annotation">TResult?</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-value"><span class="type-annotation">_Product</span> <span class="parameter-name">value</span></span>)?</span>)
-    <span class="returntype parameter">&#8594; TResult?</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A variant of <code>map</code> that fallback to returning <code>null</code>.
-  
-
-</dd>
-
-        <dt id="maybeMap" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/maybeMap.html">maybeMap</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="maybeMap-param-$default"><span class="type-annotation">TResult</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-value"><span class="type-annotation">_Product</span> <span class="parameter-name">value</span></span>)?, {</span><span class="parameter" id="maybeMap-param-orElse"><span>required</span> <span class="type-annotation">TResult</span> <span class="parameter-name">orElse</span>()</span>})
-    <span class="returntype parameter">&#8594; TResult</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A variant of <code>map</code> that fallback to returning <code>orElse</code>.
-  
-
-</dd>
-
-        <dt id="maybeWhen" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/maybeWhen.html">maybeWhen</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="maybeWhen-param-$default"><span class="type-annotation">TResult</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="param-offNutritionImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offNutritionImageUrl</span>, </span><span class="parameter" id="param-offIngredientsImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offIngredientsImageUrl</span>, </span><span class="parameter" id="param-offProductImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offProductImageUrl</span>, </span><span class="parameter" id="param-categoriesHierarchy"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">categoriesHierarchy</span>, </span><span class="parameter" id="param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="param-servingQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">servingQuantity</span>, </span><span class="parameter" id="param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="param-productQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">productQuantity</span>, </span><span class="parameter" id="param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="param-additionalNutrients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">additionalNutrients</span>, </span><span class="parameter" id="param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span>, </span><span class="parameter" id="param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="param-nutriscoreNotApplicableCategory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreNotApplicableCategory</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span>, </span><span class="parameter" id="param-nutritionImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutritionImagePath</span>, </span><span class="parameter" id="param-ingredientsImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredientsImagePath</span>, </span><span class="parameter" id="param-productImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">productImagePath</span>, </span><span class="parameter" id="param-submissionStatus"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submissionStatus</span></span>)?, {</span><span class="parameter" id="maybeWhen-param-orElse"><span>required</span> <span class="type-annotation">TResult</span> <span class="parameter-name">orElse</span>()</span>})
-    <span class="returntype parameter">&#8594; TResult</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A variant of <code>when</code> that fallback to an <code>orElse</code> callback.
-  
-
-</dd>
-
-        <dt id="mergeAdditionalNutrients" class="callable">
-  <span class="name"><a href="../models_product/ProductMerge/mergeAdditionalNutrients.html">mergeAdditionalNutrients</a></span><span class="signature">(<wbr><span class="parameter" id="mergeAdditionalNutrients-param-winner"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">winner</span>, </span><span class="parameter" id="mergeAdditionalNutrients-param-base"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">base</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductMerge.html">ProductMerge</a> extension</span>
-      </p>
-  Merges additional nutrient lists element-wise by nutrient tag.
-  
-
-</dd>
-
-        <dt id="mergeFromApi" class="callable">
-  <span class="name"><a href="../models_product/ProductMerge/mergeFromApi.html">mergeFromApi</a></span><span class="signature">(<wbr><span class="parameter" id="mergeFromApi-param-api"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">api</span></span>)
+        <dt id="copyWith" class="callable">
+  <span class="name"><a href="../models_product/Product/copyWith.html">copyWith</a></span><span class="signature">(<wbr>{<span class="parameter" id="copyWith-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="copyWith-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">name</span>, </span><span class="parameter" id="copyWith-param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="copyWith-param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="copyWith-param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="copyWith-param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="copyWith-param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="copyWith-param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="copyWith-param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="copyWith-param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="copyWith-param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="copyWith-param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="copyWith-param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="copyWith-param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="copyWith-param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="copyWith-param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">source</span>, </span><span class="parameter" id="copyWith-param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span></span>})
     <span class="returntype parameter">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
   </span>
   
 
 </dt>
 <dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductMerge.html">ProductMerge</a> extension</span>
-      </p>
-  Merges data from an API-fetched <code>api</code> product into this product,
-preserving local-only fields that the API does not return.
-  
-
-</dd>
-
-        <dt id="mergeFromManual" class="callable">
-  <span class="name"><a href="../models_product/ProductMerge/mergeFromManual.html">mergeFromManual</a></span><span class="signature">(<wbr><span class="parameter" id="mergeFromManual-param-manual"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">manual</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductMerge.html">ProductMerge</a> extension</span>
-      </p>
-  Merges data from a user-entered <code>manual</code> product into this cached
-product, preserving API-only fields that the manual form does not
-provide.
-  
-
-</dd>
-
-        <dt id="mergeLanguageOnly" class="callable">
-  <span class="name"><a href="../models_product/ProductMerge/mergeLanguageOnly.html">mergeLanguageOnly</a></span><span class="signature">(<wbr><span class="parameter" id="mergeLanguageOnly-param-api"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">api</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductMerge.html">ProductMerge</a> extension</span>
-      </p>
-  Updates only the stored language code from an API-fetched <code>api</code>
-product.
+  Returns a copy of this product with the given fields replaced.
   
 
 </dd>
@@ -720,25 +351,21 @@ product.
 
 </dd>
 
-        <dt id="toOffProduct" class="callable">
-  <span class="name"><a href="../models_product/ProductToOff/toOffProduct.html">toOffProduct</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/openfoodfacts/3.30.2/openfoodfacts/Product-class.html">Product</a></span>
+        <dt id="toMap" class="callable">
+  <span class="name"><a href="../models_product/Product/toMap.html">toMap</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductToOff.html">ProductToOff</a> extension</span>
-      </p>
-  Converts this product to an SDK <a href="https://pub.dev/documentation/openfoodfacts/3.30.2/openfoodfacts/Product-class.html">off.Product</a>.
+  Converts the product to a SQLite row.
   
 
 </dd>
 
         <dt id="toString" class="callable inherited">
-  <span class="name"><a href="../models_product/Product/toString.html">toString</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   </span>
   
@@ -747,40 +374,6 @@ product.
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="when" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/when.html">when</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="when-param-$default"><span class="type-annotation">TResult</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="param-offNutritionImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offNutritionImageUrl</span>, </span><span class="parameter" id="param-offIngredientsImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offIngredientsImageUrl</span>, </span><span class="parameter" id="param-offProductImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offProductImageUrl</span>, </span><span class="parameter" id="param-categoriesHierarchy"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">categoriesHierarchy</span>, </span><span class="parameter" id="param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="param-servingQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">servingQuantity</span>, </span><span class="parameter" id="param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="param-productQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">productQuantity</span>, </span><span class="parameter" id="param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="param-additionalNutrients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">additionalNutrients</span>, </span><span class="parameter" id="param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span>, </span><span class="parameter" id="param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="param-nutriscoreNotApplicableCategory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreNotApplicableCategory</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span>, </span><span class="parameter" id="param-nutritionImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutritionImagePath</span>, </span><span class="parameter" id="param-ingredientsImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredientsImagePath</span>, </span><span class="parameter" id="param-productImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">productImagePath</span>, </span><span class="parameter" id="param-submissionStatus"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submissionStatus</span></span>)</span>)
-    <span class="returntype parameter">&#8594; TResult</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A <code>switch</code>-like method, using callbacks.
-  
-
-</dd>
-
-        <dt id="whenOrNull" class="callable">
-  <span class="name"><a href="../models_product/ProductPatterns/whenOrNull.html">whenOrNull</a></span><span class="signature">&lt;<wbr><span class="type-parameter">TResult extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="whenOrNull-param-$default"><span class="type-annotation">TResult?</span> <span class="parameter-name">$default</span>(<span class="parameter" id="param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-brand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">brand</span>, </span><span class="parameter" id="param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span><span class="parameter" id="param-offNutritionImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offNutritionImageUrl</span>, </span><span class="parameter" id="param-offIngredientsImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offIngredientsImageUrl</span>, </span><span class="parameter" id="param-offProductImageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">offProductImageUrl</span>, </span><span class="parameter" id="param-categoriesHierarchy"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">categoriesHierarchy</span>, </span><span class="parameter" id="param-category"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">category</span>, </span><span class="parameter" id="param-ingredients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredients</span>, </span><span class="parameter" id="param-servingSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">servingSize</span>, </span><span class="parameter" id="param-servingQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">servingQuantity</span>, </span><span class="parameter" id="param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">quantity</span>, </span><span class="parameter" id="param-productQuantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">productQuantity</span>, </span><span class="parameter" id="param-energyKcal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">energyKcal</span>, </span><span class="parameter" id="param-proteinG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">proteinG</span>, </span><span class="parameter" id="param-carbsG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">carbsG</span>, </span><span class="parameter" id="param-fatG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fatG</span>, </span><span class="parameter" id="param-fiberG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">fiberG</span>, </span><span class="parameter" id="param-saltG"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">saltG</span>, </span><span class="parameter" id="param-additionalNutrients"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span> <span class="parameter-name">additionalNutrients</span>, </span><span class="parameter" id="param-lastSynced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">lastSynced</span>, </span><span class="parameter" id="param-nutriscoreGrade"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreGrade</span>, </span><span class="parameter" id="param-nutriscoreNotApplicableCategory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutriscoreNotApplicableCategory</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span>, </span><span class="parameter" id="param-nutritionImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">nutritionImagePath</span>, </span><span class="parameter" id="param-ingredientsImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">ingredientsImagePath</span>, </span><span class="parameter" id="param-productImagePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">productImagePath</span>, </span><span class="parameter" id="param-submissionStatus"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submissionStatus</span></span>)?</span>)
-    <span class="returntype parameter">&#8594; TResult?</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="../models_product/Product-class.html">Product</a>,
-        provided by the <a href="../models_product/ProductPatterns.html">ProductPatterns</a> extension</span>
-      </p>
-  A variant of <code>when</code> that fallback to returning <code>null</code>
-  
 
 </dd>
 
@@ -793,7 +386,7 @@ product.
     <h2>Operators</h2>
     <dl class="callables">
         <dt id="operator ==" class="callable inherited">
-  <span class="name"><a href="../models_product/Product/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   </span>
   
@@ -834,7 +427,7 @@ product.
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

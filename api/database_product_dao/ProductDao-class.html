@@ -54,9 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>Data-access layer for the products table.</p>
-<p>All methods receive a <a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a> instance so they can be used
-independently of <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> in tests.</p>
+  <p>CRUD operations for the products table (the local product cache).</p>
 </section>
 
 
@@ -69,7 +67,7 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
           <span class="name"><a href="../database_product_dao/ProductDao/ProductDao.html">ProductDao</a></span><span class="signature">()</span>
         </dt>
         <dd>
-          Creates a <a href="../database_product_dao/ProductDao-class.html">ProductDao</a>.
+          Creates the DAO.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -113,119 +111,28 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="all" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/all.html">all</a></span><span class="signature">(<wbr><span class="parameter" id="all-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
+        <dt id="delete" class="callable">
+  <span class="name"><a href="../database_product_dao/ProductDao/delete.html">delete</a></span><span class="signature">(<wbr><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="delete-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns all cached products.
+  Deletes a product from the cache.
   
 
 </dd>
 
-        <dt id="categoryDistribution" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/categoryDistribution.html">categoryDistribution</a></span><span class="signature">(<wbr><span class="parameter" id="categoryDistribution-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, {</span><span class="parameter" id="categoryDistribution-param-limit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">limit</span> = <span class="default-value">10</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
+        <dt id="getByBarcode" class="callable">
+  <span class="name"><a href="../database_product_dao/ProductDao/getByBarcode.html">getByBarcode</a></span><span class="signature">(<wbr><span class="parameter" id="getByBarcode-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="getByBarcode-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns the top N categories with product counts.
-  
-
-</dd>
-
-        <dt id="clear" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/clear.html">clear</a></span><span class="signature">(<wbr><span class="parameter" id="clear-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes all cached products from the table.
-  
-
-</dd>
-
-        <dt id="deleteBySource" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/deleteBySource.html">deleteBySource</a></span><span class="signature">(<wbr><span class="parameter" id="deleteBySource-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="deleteBySource-param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes products with the given <code>source</code> value.
-  
-
-</dd>
-
-        <dt id="fromMap" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/fromMap.html">fromMap</a></span><span class="signature">(<wbr><span class="parameter" id="fromMap-param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Converts a database row map into a <a href="../models_product/Product-class.html">Product</a>.
-  
-
-</dd>
-
-        <dt id="get" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/get.html">get</a></span><span class="signature">(<wbr><span class="parameter" id="get-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="get-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Looks up a single product by its barcode.
-  
-
-</dd>
-
-        <dt id="getByBarcodes" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/getByBarcodes.html">getByBarcodes</a></span><span class="signature">(<wbr><span class="parameter" id="getByBarcodes-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="getByBarcodes-param-barcodes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">barcodes</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Looks up all cached products whose barcode is in <code>barcodes</code>.
-  
-
-</dd>
-
-        <dt id="getBySource" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/getBySource.html">getBySource</a></span><span class="signature">(<wbr><span class="parameter" id="getBySource-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="getBySource-param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns products with the given <code>source</code> value.
-  
-
-</dd>
-
-        <dt id="insert" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/insert.html">insert</a></span><span class="signature">(<wbr><span class="parameter" id="insert-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="insert-param-product"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Inserts a product into the local cache (upsert).
+  Returns the cached product for <code>barcode</code>, or null when unknown.
   
 
 </dd>
@@ -243,93 +150,30 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
 
 </dd>
 
-        <dt id="nutriscoreDistribution" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/nutriscoreDistribution.html">nutriscoreDistribution</a></span><span class="signature">(<wbr><span class="parameter" id="nutriscoreDistribution-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>&gt;</span></span>
+        <dt id="pruneStaleCache" class="callable">
+  <span class="name"><a href="../database_product_dao/ProductDao/pruneStaleCache.html">pruneStaleCache</a></span><span class="signature">(<wbr><span class="parameter" id="pruneStaleCache-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="pruneStaleCache-param-olderThanMillis"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">olderThanMillis</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns counts of products grouped by Nutri-Score grade.
-  
-
-</dd>
-
-        <dt id="offPhotoCompleteness" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/offPhotoCompleteness.html">offPhotoCompleteness</a></span><span class="signature">(<wbr><span class="parameter" id="offPhotoCompleteness-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns counts of OFF photo URLs available for products.
-  
-
-</dd>
-
-        <dt id="photoCompleteness" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/photoCompleteness.html">photoCompleteness</a></span><span class="signature">(<wbr><span class="parameter" id="photoCompleteness-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns counts of local photos attached to products.
-  
-
-</dd>
-
-        <dt id="productsWithCategories" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/productsWithCategories.html">productsWithCategories</a></span><span class="signature">(<wbr><span class="parameter" id="productsWithCategories-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns all product rows with category and hierarchy for grouping.
+  Deletes cached API products that are not referenced by any inventory
+row and are older than <code>olderThanMillis</code>. Manual products are kept.
   
 
 </dd>
 
         <dt id="search" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/search.html">search</a></span><span class="signature">(<wbr><span class="parameter" id="search-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="search-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span>, {</span><span class="parameter" id="search-param-limit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">limit</span> = <span class="default-value">30</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
+  <span class="name"><a href="../database_product_dao/ProductDao/search.html">search</a></span><span class="signature">(<wbr><span class="parameter" id="search-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="search-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Searches the products table by name or barcode.
-  
-
-</dd>
-
-        <dt id="sourceDistribution" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/sourceDistribution.html">sourceDistribution</a></span><span class="signature">(<wbr><span class="parameter" id="sourceDistribution-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns counts of products grouped by source (api / manual).
-  
-
-</dd>
-
-        <dt id="toMap" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/toMap.html">toMap</a></span><span class="signature">(<wbr><span class="parameter" id="toMap-param-p"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">p</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Converts a <a href="../models_product/Product-class.html">Product</a> to a map for database insertion.
+  Returns cached products whose name or brand matches <code>query</code>
+(case-insensitive substring), ordered by name.
   
 
 </dd>
@@ -344,6 +188,19 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="upsert" class="callable">
+  <span class="name"><a href="../database_product_dao/ProductDao/upsert.html">upsert</a></span><span class="signature">(<wbr><span class="parameter" id="upsert-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="upsert-param-product"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Inserts or replaces a product in the cache.
+  
 
 </dd>
 
@@ -372,39 +229,6 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
   </section>
     
     
-  <section class="summary offset-anchor" id="static-methods">
-    <h2>Static Methods</h2>
-    <dl class="callables">
-        <dt id="decodeAdditionalNutrients" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/decodeAdditionalNutrients.html">decodeAdditionalNutrients</a></span><span class="signature">(<wbr><span class="parameter" id="decodeAdditionalNutrients-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">raw</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Decodes the additional_nutrients JSON column into a list of
-<a href="../models_product_nutrient/ProductNutrient-class.html">ProductNutrient</a> entries.
-  
-
-</dd>
-
-        <dt id="decodeCategoriesHierarchy" class="callable">
-  <span class="name"><a href="../database_product_dao/ProductDao/decodeCategoriesHierarchy.html">decodeCategoriesHierarchy</a></span><span class="signature">(<wbr><span class="parameter" id="decodeCategoriesHierarchy-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">raw</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>
-  </span>
-  
-
-</dt>
-<dd>
-  Decodes the categories_hierarchy JSON column into a list of category
-names.
-  
-
-</dd>
-
-    </dl>
-  </section>
     
 
   </div> <!-- /.main-content -->
@@ -430,7 +254,7 @@ names.
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

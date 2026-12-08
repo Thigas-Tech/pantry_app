@@ -54,31 +54,29 @@
 
     <section class="multi-line-signature">
       
-      <span class="name ">ProductRepository</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="param-_db"><span class="type-annotation"><a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></span> <span class="parameter-name">_db</span>, </span></li>
-<li><span class="parameter" id="param-_api"><span class="type-annotation"><a href="../../services_off_adapter/OffAdapter-class.html">OffAdapter</a></span> <span class="parameter-name">_api</span>, {</span></li>
-<li><span class="parameter" id="param-stalenessStore"><span>required</span> <span class="type-annotation"><a href="../../services_cache_staleness_store/CacheStalenessStore-class.html">CacheStalenessStore</a></span> <span class="parameter-name">stalenessStore</span>, </span></li>
-<li><span class="parameter" id="param-fallbackApi"><span class="type-annotation"><a href="../../services_off_adapter/OffAdapter-class.html">OffAdapter</a>?</span> <span class="parameter-name">fallbackApi</span>, </span></li>
+      <span class="name ">ProductRepository</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-databaseHelper"><span>required</span> <span class="type-annotation"><a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></span> <span class="parameter-name">databaseHelper</span>, </span></li>
+<li><span class="parameter" id="-param-offApiClient"><span>required</span> <span class="type-annotation"><a href="../../services_off_api_client/OffApiClient-class.html">OffApiClient</a></span> <span class="parameter-name">offApiClient</span>, </span></li>
+<li><span class="parameter" id="-param-staleAfterMillis"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">staleAfterMillis</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates a <a href="../../services_product_repository/ProductRepository-class.html">ProductRepository</a> with the given <a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> and
-primary API. An optional fallback API can be provided for future use.</p>
-<p>The <a href="../../services_cache_staleness_store/CacheStalenessStore-class.html">CacheStalenessStore</a> is the single source of truth for
-cache-staleness tracking, persisting the last inventory refresh in
-SharedPreferences.</p>
+  <p>Creates the repository.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">ProductRepository(
-  this._db,
-  this._api, {
-  required this._stalenessStore,
-  this._fallbackApi,
-});</code></pre>
+  <pre class="language-dart"><code class="language-dart">ProductRepository({
+  required DatabaseHelper databaseHelper,
+  required OffApiClient offApiClient,
+  int? staleAfterMillis,
+}) : _db = databaseHelper,
+     _off = offApiClient,
+     _productDao = const ProductDao(),
+     staleAfterMillis =
+         staleAfterMillis ?? const Duration(days: 60).inMilliseconds;</code></pre>
 </section>
 
 
@@ -106,7 +104,7 @@ SharedPreferences.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

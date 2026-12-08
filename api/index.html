@@ -44,189 +44,151 @@
       
 <section class="desc markdown">
   <h1 id="pantry-app">Pantry App</h1>
-<p>An offline-first Flutter application to manage your pantry inventory and track
-expiration dates. Scan barcodes, look up products via Open Food Facts, and
-never waste food again.</p>
-<p><a href="https://github.com/Thigas-Tech/pantry_app/actions/workflows/ci.yml"><img src="https://github.com/Thigas-Tech/pantry_app/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<a href="https://github.com/Thigas-Tech/pantry_app/actions/workflows/build.yml"><img src="https://github.com/Thigas-Tech/pantry_app/actions/workflows/build.yml/badge.svg" alt="Build"></a></p>
-<h2 id="features">Features</h2>
+<p>An offline-first Flutter application to manage your pantry inventory and
+track expiration dates. Scan barcodes, look up products via Open Food Facts,
+and never waste food again.</p>
+<p>Android-only. MIT license.</p>
+<h2 id="features-mvp">Features (MVP)</h2>
 <ul>
-<li><strong>Barcode scanning</strong> — camera-based via Google ML Kit (<code>mobile_scanner</code>) or manual text entry</li>
-<li><strong>Product lookup</strong> — fetches name, brand, nutrition, ingredients from Open Food Facts</li>
-<li><strong>Localized product data</strong> — OFF product names/categories/ingredients are fetched in your device's language (with a "Show in language" re-fetch chip on product details)</li>
-<li><strong>Local database</strong> — products are cached locally in SQLite; works without internet for known items</li>
-<li><strong>Device-only cache</strong> — no server-side cache; cached products older than two months are flushed and re-fetched on demand</li>
-<li><strong>Multiple pantries</strong> — create, rename, and delete named inventories (e.g. Home, Work)</li>
-<li><strong>Expiry tracking</strong> — items grouped into Expired / Expiring Soon / Good on the home screen</li>
-<li><strong>Local notifications</strong> — two reminders per item: one day before expiry and on expiry day</li>
-<li><strong>Custom units &amp; locations</strong> — pieces / g / kg / mg / mcg / ml / L + pantry / fridge / freezer, with custom options</li>
-<li><strong>Nutrition table</strong> — energy, protein, carbs, fat, fiber, salt per 100 g / 100 ml</li>
-<li><strong>Material You</strong> — dynamic colours from your device wallpaper, light/dark/system theme</li>
-<li><strong>Undo delete</strong> — restore an accidentally deleted inventory item with a snackbar action</li>
-<li><strong>Offline-first</strong> — connectivity detection skips API when offline, warns the user, and uses cached data</li>
-<li><strong>Pull-to-refresh</strong> — updates cached product data from Open Food Facts when online</li>
-<li><strong>Nutri-Score</strong> — A–E badges on the home screen and product detail, with average per pantry and grey dash for non-applicable products</li>
-<li><strong>Manual product entry</strong> — full form with nutrition table and camera capture when a barcode is unknown or you're offline</li>
-<li><strong>Shopping list</strong> — add items from cached products or free-text, mark as purchased, batch-move to pantry</li>
-<li><strong>Weekly recipe suggestions</strong> — optional weekly notification suggesting a recipe that matches your current inventory (via TheMealDB)</li>
-<li><strong>Barcode history</strong> — the last 50 scanned barcodes are kept locally on your device</li>
+<li><strong>Barcode scanning</strong> — camera-based via Google ML Kit (<code>mobile_scanner</code>)</li>
+<li><strong>Product lookup</strong> — name, brand, nutrition, Nutri-Score and image from the
+Open Food Facts v3 API (no auth needed for reads)</li>
+<li><strong>Offline-first</strong> — products are cached in local SQLite; known items work
+without internet; the API is skipped (with a warning) when offline</li>
+<li><strong>Multiple pantries</strong> — create, rename, delete and switch named pantries</li>
+<li><strong>Expiry tracking</strong> — items grouped into Expired / Expiring soon / Good</li>
+<li><strong>Local notifications</strong> — reminders one day before expiry and on expiry day</li>
+<li><strong>Shopping list</strong> — free-text items per pantry, mark purchased, clear or
+move purchased items into the pantry</li>
+<li><strong>Manual product entry</strong> — for unknown barcodes or offline use</li>
+<li><strong>Nutri-Score badges</strong> — A–E on cards and product detail</li>
+<li><strong>Localization</strong> — English and Portuguese (system locale by default)</li>
+<li><strong>Material You</strong> — dynamic colors from the wallpaper, light/dark/system theme</li>
 </ul>
-<h2 id="screenshots">Screenshots</h2>
-<p>Screenshots will be added here: Home, Scanner, Product Detail, Settings.</p>
-<h2 id="getting-started">Getting started</h2>
-<h3 id="prerequisites">Prerequisites</h3>
+<h2 id="dev-environment-nix">Dev environment (Nix)</h2>
+<p>Everything (Flutter, Dart, JDK 21, Android SDK with emulator, system images
+and NDK) is provided by the flake, pinned to <strong>NixOS 26.05</strong>:</p>
+<pre class="language-bash"><code class="language-bash">nix develop          # enter the dev shell
+bash tool/setup.sh   # activate git hooks + pub get (once per clone)
+</code></pre>
+<p>Useful commands inside the shell:</p>
+<pre class="language-bash"><code class="language-bash">flutter run                          # run on a connected device/emulator
+flutter test --concurrency=2 test/   # unit + widget tests
+flutter build apk --debug            # debug APK
+bash tool/e2e_emulator.sh            # integration tests on a headless emulator
+</code></pre>
+<h3 id="emulator-all-via-nix">Emulator (all via Nix)</h3>
+<p>The flake's Android SDK ships the emulator and <code>google_apis</code> x86_64 system
+images. <code>tool/e2e_emulator.sh</code> creates an AVD in a writable home, boots the
+emulator headless (<code>-no-window -gpu swiftshader_indirect</code>, works without KVM)
+and runs <code>flutter test integration_test -d emulator-5554</code>. See
+<code>.github/workflows/e2e.yml</code> for the CI version (weekly + on demand).</p>
+<h2 id="quality-gates">Quality gates</h2>
 <ul>
-<li>Flutter SDK (stable channel)</li>
-<li>Android SDK / Xcode (for iOS)</li>
-<li>A device or emulator with a camera for barcode scanning</li>
+<li><strong>Git hooks</strong> (<code>.githooks/</code>, activated by <code>tool/setup.sh</code>):
+<ul>
+<li><code>pre-commit</code>: <code>dart format --set-exit-if-changed</code> + <code>dart analyze --fatal-infos --fatal-warnings</code></li>
+<li><code>pre-push</code>: format + analyze + full <code>flutter test</code></li>
 </ul>
-<h3 id="setup">Setup</h3>
-<pre class="language-bash"><code class="language-bash">git clone https://github.com/your-org/pantry_app.git
-cd pantry_app
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
-</code></pre>
-<h3 id="configure-open-food-facts-credentials">Configure Open Food Facts credentials</h3>
-<p>Copy the environment template and fill in your credentials:</p>
-<pre class="language-bash"><code class="language-bash">cp .env.example .env
-</code></pre>
-<p>Then edit <code>.env</code>:</p>
-<pre class="language-env"><code class="language-env">OFF_USER_ID=your_off_user_id_here
-OFF_PASSWORD=your_off_password_here
-CONTACT_EMAIL=you@example.com
-USE_OFF_STAGING=false
-</code></pre>
-<p>Leave <code>OFF_USER_ID</code> and <code>OFF_PASSWORD</code> empty if you don't plan to submit products.
-The <code>.env</code> file is <strong>never</strong> committed to git — it is listed in <code>.gitignore</code>.</p>
-<h3 id="run">Run</h3>
-<pre class="language-bash"><code class="language-bash">flutter run
-</code></pre>
-<h3 id="build">Build</h3>
-<pre class="language-bash"><code class="language-bash"># Debug APK
-flutter build apk --debug
-
-# Release APK
-flutter build apk
-
-# Release App Bundle (Play Store)
-flutter build appbundle
-
-# Debug App Bundle
-flutter build appbundle --debug
-</code></pre>
+</li>
+<li><strong>Linter</strong>: <code>analysis_options.yaml</code> includes <code>very_good_analysis</code> plus an
+explicit maximal strict rule set (strict-cast, strict-inference,
+strict-raw-types, <code>require_trailing_commas</code>, <code>always_declare_return_types</code>,
+…). The Dart LSP (<code>dart analysis-server</code>, bundled with the SDK) reads the
+same file, so editor squiggles match CI.</li>
+<li><strong>Formatter</strong>: <code>dart format</code> with 80-char page width.</li>
+<li><strong>CI</strong> (<code>.github/workflows/ci.yml</code>) runs the same gates through
+<code>nix develop</code> on every PR: static testing, unit tests, widget tests and a
+debug APK build.</li>
+</ul>
 <h2 id="project-structure">Project structure</h2>
 <pre class="language-dart"><code>lib/
-  config.dart          # API credentials and flags
-  main.dart            # Entry point
-  database/
-    database_helper.dart   # Singleton, schema, migrations
-    migrations/            # One file per schema version bump
-    product_dao.dart       # Product table CRUD
-    inventory_dao.dart     # Inventory items CRUD + joins
-    inventories_dao.dart   # Named pantries CRUD
-    shopping_list_dao.dart # Shopping list CRUD (per-inventory)
-    store_dao.dart         # Saved store names CRUD
-    product_submission_queue_dao.dart  # OFF submission queue
-    recipe_dao.dart, recipe_history_dao.dart, recipe_ingredient_dao.dart  # Recipes
-    scan_history_dao.dart  # Recent scanned barcodes
-  l10n/                # App translations (ARB files, generated)
-  models/              # Freezed data models
-  providers/           # Riverpod state &amp; dependency injection
-  screens/             # UI pages
-  services/            # Business logic
-    product_repository.dart   # Offline-first product cache + API
-    off_adapter.dart          # Open Food Facts API wrapper
-    off_query.dart            # OFF request query builder
-    cache_staleness_store.dart  # Last-refresh timestamp (SharedPreferences)
-    notification_coordinator.dart  # Notification scheduling orchestrator
-    notification_service.dart  # Expiry reminder scheduling
-    image_cache_service.dart   # WebP image download &amp; cache
-    product_submission_service.dart  # OFF offline submission queue
-    product_image_service.dart, product_image_compressor.dart  # Product photos
-    product_photo_picker.dart, product_photo_cropper.dart      # Photo capture
-    recipe_service.dart, recipe_nutrition_service.dart, recipe_nutri_score_service.dart
-    recipe_api_client.dart, recipe_suggestion_service.dart  # Weekly recipe suggestions
-    shopping_list_service.dart  # Shopping list business logic
-    camera_service.dart, camera_image_processor.dart  # Camera capture
-    app_startup_service.dart, app_update_handler.dart  # App lifecycle
-  utils/               # Logger, snackbar helpers
-    unit_conversion.dart    # Unit normalization &amp; conversion
-    off_language.dart       # App locale -&gt; OFF language code mapping
-  widgets/             # Reusable components
-test/                  # Unit and widget tests
-</code></pre>
-<p>For a deep dive into the architecture, see <a href="https://github.com/Thigas-Tech/pantry_app/blob/main/docs/INDEX.md">docs/INDEX.md</a>.</p>
-<h2 id="contributing">Contributing</h2>
-<p>See <a href="https://github.com/Thigas-Tech/pantry_app/blob/main/docs/INDEX.md">docs/INDEX.md</a> for the full architecture overview.</p>
-<h3 id="quick-rules">Quick rules</h3>
-<ol>
-<li><strong>Doc comments</strong> — every public class, constructor, field, and method must have <code>///</code> docs</li>
-<li><strong>Tests</strong> — add tests for ALL new code using <code>mocktail</code></li>
-<li><strong>Localization</strong> — all user-visible strings go in <code>lib/l10n/app_en.arb</code></li>
-<li><strong>Code generation</strong> — after changing models or ARB files, run <code>build_runner</code> and <code>flutter gen-l10n</code></li>
-<li><strong>Zero lint issues</strong> — <code>dart analyze</code> must report zero issues before committing</li>
-<li><strong>All tests pass</strong> — <code>flutter test --concurrency=2</code> must pass before committing</li>
-</ol>
-<h3 id="running-checks">Running checks</h3>
-<pre class="language-bash"><code class="language-bash">dart analyze                         # Lint + static analysis
-flutter test --concurrency=2         # All tests
-flutter test --concurrency=2 --coverage  # With coverage
+  main.dart               # entry point
+  app.dart                # MaterialApp (theme, locale, shell)
+  database/               # DatabaseHelper (frozen v1 baseline) + DAOs
+  models/                 # Product, Pantry, InventoryItem, ShoppingItem, ...
+  services/               # ProductRepository (cache+OFF), OffApiClient,
+                          # NotificationService
+  providers/              # Riverpod providers
+  screens/                # PantryShell, Home, Scanner, ProductDetail, ...
+  widgets/                # InventoryCard, NutriScoreBadge, EmptyPantry
+  l10n/                   # app_en.arb / app_pt.arb (flutter gen-l10n)
+  utils/                  # logger, snackbar helper, date helpers
+test/unit, test/widget    # unit + widget tests
+integration_test/         # E2E on emulator (tool/e2e_emulator.sh)
+tool/                     # setup.sh, e2e_emulator.sh
+.githooks/                # pre-commit, pre-push
+flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK)
 </code></pre>
 <h2 id="tech-stack">Tech stack</h2>
-<p>| Category           | Technology                       |
-|---|---|---|
-| Framework          | Flutter (stable)                 |
-| Language           | Dart 3.12+                      |
-| State management   | Riverpod 3.x                    |
-| Local database     | SQLite (sqflite)                |
-| HTTP client        | http                             |
-| OFF SDK            | openfoodfacts                   |
-| Code generation    | freezed, json_serializable      |
-| Barcode scanning   | mobile_scanner (Google ML Kit)  |
-| Image capture      | camera + image_picker           |
-| Notifications      | flutter_local_notifications     |
-| Connectivity       | internet_connection_checker     |
-| Testing            | flutter_test + mocktail         |
-| Linting            | very_good_analysis, lint/strict |
-| Theming            | dynamic_color (Material You)    |</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>Flutter (stable, via nixos-26.05)</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Dart 3.12+</td>
+</tr>
+<tr>
+<td>State management</td>
+<td>Riverpod 3.x</td>
+</tr>
+<tr>
+<td>Local database</td>
+<td>SQLite (sqflite)</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>http (Open Food Facts v3)</td>
+</tr>
+<tr>
+<td>Barcode scanning</td>
+<td>mobile_scanner (ML Kit)</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>flutter_local_notifications + timezone</td>
+</tr>
+<tr>
+<td>Connectivity</td>
+<td>internet_connection_checker</td>
+</tr>
+<tr>
+<td>Theming</td>
+<td>dynamic_color (Material You)</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>flutter_test, integration_test, mocktail</td>
+</tr>
+<tr>
+<td>Lint/format</td>
+<td>very_good_analysis + strict rules</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Nix flake + GitHub Actions</td>
+</tr>
+</tbody>
+</table>
 <h2 id="license">License</h2>
 <p>MIT</p>
-<h2 id="api-documentation">API documentation</h2>
-<p><code>dart doc</code> generates HTML API reference from Dart source code using <code>///</code>
-doc comments. It ships with the Dart SDK — no extra install required.</p>
-<h3 id="generating">Generating</h3>
-<pre class="language-bash"><code class="language-bash">dart doc .                     # output → doc/api
-dart doc --dry-run .            # check for issues without writing files
-</code></pre>
-<h3 id="viewing-locally">Viewing locally</h3>
-<p>The HTML uses JavaScript for search; serve it through an HTTP server:</p>
-<pre class="language-bash"><code class="language-bash">dart pub global activate dhttpd
-dart pub global run dhttpd --path doc/api
-# Open http://localhost:8080
-</code></pre>
-<p>Opening the files directly in a browser will break search and the sidebar.</p>
-<h3 id="troubleshooting">Troubleshooting</h3>
-<ul>
-<li><strong>Search / sidebar broken</strong> — not served via HTTP, or <code>index.json</code> missing.</li>
-<li><strong>Missing API docs</strong> — <code>dart doc</code> only generates for <strong>public</strong> libraries and members.</li>
-<li><strong>Icons as text</strong> — browser failed to load Material Symbols font; proxy or use a local copy.</li>
-</ul>
 </section>
 
 
       <section class="summary">
           <h2>Libraries</h2>
         <dl>
-          <dt id="cache_config">
-  <span class="name"><a href="cache_config/">cache_config</a></span> 
-
-</dt>
-<dd>Device cache policy constants.
-</dd>
-
-          <dt id="config">
-  <span class="name"><a href="config/">config</a></span> 
+          <dt id="app">
+  <span class="name"><a href="app/">app</a></span> 
 
 </dt>
 <dd>
@@ -253,64 +215,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="all_migrations">
-  <span class="name"><a href="database_migrations_all_migrations/">database/migrations/all_migrations</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="migration">
-  <span class="name"><a href="database_migrations_migration/">database/migrations/migration</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="migration_runner">
-  <span class="name"><a href="database_migrations_migration_runner/">database/migrations/migration_runner</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="v1_baseline_schema">
-  <span class="name"><a href="database_migrations_v1_baseline_schema/">database/migrations/v1_baseline_schema</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="product_dao">
   <span class="name"><a href="database_product_dao/">database/product_dao</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_submission_queue_dao">
-  <span class="name"><a href="database_product_submission_queue_dao/">database/product_submission_queue_dao</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_dao">
-  <span class="name"><a href="database_recipe_dao/">database/recipe_dao</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_history_dao">
-  <span class="name"><a href="database_recipe_history_dao/">database/recipe_history_dao</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_ingredient_dao">
-  <span class="name"><a href="database_recipe_ingredient_dao/">database/recipe_ingredient_dao</a></span> 
 
 </dt>
 <dd>
@@ -325,13 +231,6 @@ dart pub global run dhttpd --path doc/api
 
           <dt id="shopping_list_dao">
   <span class="name"><a href="database_shopping_list_dao/">database/shopping_list_dao</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="price_calculator_formatter">
-  <span class="name"><a href="formatters_price_calculator_formatter/">formatters/price_calculator_formatter</a></span> 
 
 </dt>
 <dd>
@@ -358,13 +257,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="l10n_extensions">
-  <span class="name"><a href="l10n_l10n_extensions/">l10n/l10n_extensions</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="main">
   <span class="name"><a href="main/">main</a></span> 
 
@@ -372,15 +264,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="camera_capture_result">
-  <span class="name"><a href="models_camera_capture_result/">models/camera_capture_result</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="image_field">
-  <span class="name"><a href="models_image_field/">models/image_field</a></span> 
+          <dt id="inventory_entry">
+  <span class="name"><a href="models_inventory_entry/">models/inventory_entry</a></span> 
 
 </dt>
 <dd>
@@ -393,36 +278,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="inventory_product_option">
-  <span class="name"><a href="models_inventory_product_option/">models/inventory_product_option</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="inventory_summary">
-  <span class="name"><a href="models_inventory_summary/">models/inventory_summary</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="inventory_with_product">
-  <span class="name"><a href="models_inventory_with_product/">models/inventory_with_product</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="photo_permission">
-  <span class="name"><a href="models_photo_permission/">models/photo_permission</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="photo_pick_result">
-  <span class="name"><a href="models_photo_pick_result/">models/photo_pick_result</a></span> 
+          <dt id="pantry">
+  <span class="name"><a href="models_pantry/">models/pantry</a></span> 
 
 </dt>
 <dd>
@@ -435,71 +292,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="product_nutrient">
-  <span class="name"><a href="models_product_nutrient/">models/product_nutrient</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_slots">
-  <span class="name"><a href="models_product_photo_slots/">models/product_photo_slots</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe">
-  <span class="name"><a href="models_recipe/">models/recipe</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_history_entry">
-  <span class="name"><a href="models_recipe_history_entry/">models/recipe_history_entry</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_ingredient">
-  <span class="name"><a href="models_recipe_ingredient/">models/recipe_ingredient</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_nutrition">
-  <span class="name"><a href="models_recipe_nutrition/">models/recipe_nutrition</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_suggestion">
-  <span class="name"><a href="models_recipe_suggestion/">models/recipe_suggestion</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="scan_history_entry">
   <span class="name"><a href="models_scan_history_entry/">models/scan_history_entry</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_filter">
-  <span class="name"><a href="models_search_filter/">models/search_filter</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_result">
-  <span class="name"><a href="models_search_result/">models/search_result</a></span> 
 
 </dt>
 <dd>
@@ -512,50 +306,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="submission_progress">
-  <span class="name"><a href="models_submission_progress/">models/submission_progress</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="active_inventory_provider">
-  <span class="name"><a href="providers_active_inventory_provider/">providers/active_inventory_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="api_service_provider">
-  <span class="name"><a href="providers_api_service_provider/">providers/api_service_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="cache_refresh_coordinator_provider">
-  <span class="name"><a href="providers_cache_refresh_coordinator_provider/">providers/cache_refresh_coordinator_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="cache_staleness_store_provider">
-  <span class="name"><a href="providers_cache_staleness_store_provider/">providers/cache_staleness_store_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="connectivity_provider">
   <span class="name"><a href="providers_connectivity_provider/">providers/connectivity_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="current_locale_provider">
-  <span class="name"><a href="providers_current_locale_provider/">providers/current_locale_provider</a></span> 
 
 </dt>
 <dd>
@@ -568,27 +320,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="home_screen_controller">
-  <span class="name"><a href="providers_home_screen_controller/">providers/home_screen_controller</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="image_cache_provider">
-  <span class="name"><a href="providers_image_cache_provider/">providers/image_cache_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="inventory_for_barcode_provider">
-  <span class="name"><a href="providers_inventory_for_barcode_provider/">providers/inventory_for_barcode_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="inventory_provider">
   <span class="name"><a href="providers_inventory_provider/">providers/inventory_provider</a></span> 
 
@@ -596,29 +327,15 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="market_trip_item_provider">
-  <span class="name"><a href="providers_market_trip_item_provider/">providers/market_trip_item_provider</a></span> 
+          <dt id="notification_provider">
+  <span class="name"><a href="providers_notification_provider/">providers/notification_provider</a></span> 
 
 </dt>
 <dd>
 </dd>
 
-          <dt id="notification_coordinator_provider">
-  <span class="name"><a href="providers_notification_coordinator_provider/">providers/notification_coordinator_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="notification_service_provider">
-  <span class="name"><a href="providers_notification_service_provider/">providers/notification_service_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="onboarding_provider">
-  <span class="name"><a href="providers_onboarding_provider/">providers/onboarding_provider</a></span> 
+          <dt id="off_provider">
+  <span class="name"><a href="providers_off_provider/">providers/off_provider</a></span> 
 
 </dt>
 <dd>
@@ -631,78 +348,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="product_image_service_provider">
-  <span class="name"><a href="providers_product_image_service_provider/">providers/product_image_service_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_cropper_provider">
-  <span class="name"><a href="providers_product_photo_cropper_provider/">providers/product_photo_cropper_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_picker_provider">
-  <span class="name"><a href="providers_product_photo_picker_provider/">providers/product_photo_picker_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_repository_provider">
-  <span class="name"><a href="providers_product_repository_provider/">providers/product_repository_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_submission_provider">
-  <span class="name"><a href="providers_product_submission_provider/">providers/product_submission_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_provider">
-  <span class="name"><a href="providers_recipe_provider/">providers/recipe_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_service_provider">
-  <span class="name"><a href="providers_recipe_service_provider/">providers/recipe_service_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_suggestion_provider">
-  <span class="name"><a href="providers_recipe_suggestion_provider/">providers/recipe_suggestion_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="scan_history_provider">
   <span class="name"><a href="providers_scan_history_provider/">providers/scan_history_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="scanner_providers">
-  <span class="name"><a href="providers_scanner_providers/">providers/scanner_providers</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_panel_controller">
-  <span class="name"><a href="providers_search_panel_controller/">providers/search_panel_controller</a></span> 
 
 </dt>
 <dd>
@@ -722,27 +369,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="shopping_list_service_provider">
-  <span class="name"><a href="providers_shopping_list_service_provider/">providers/shopping_list_service_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="theme_provider">
-  <span class="name"><a href="providers_theme_provider/">providers/theme_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="ui_flags_provider">
-  <span class="name"><a href="providers_ui_flags_provider/">providers/ui_flags_provider</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="add_product_screen">
   <span class="name"><a href="screens_add_product_screen/">screens/add_product_screen</a></span> 
 
@@ -752,13 +378,6 @@ dart pub global run dhttpd --path doc/api
 
           <dt id="add_to_inventory_screen">
   <span class="name"><a href="screens_add_to_inventory_screen/">screens/add_to_inventory_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="camera_capture_screen">
-  <span class="name"><a href="screens_camera_capture_screen/">screens/camera_capture_screen</a></span> 
 
 </dt>
 <dd>
@@ -778,20 +397,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="market_trip_item_screen">
-  <span class="name"><a href="screens_market_trip_item_screen/">screens/market_trip_item_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="market_trip_screen">
-  <span class="name"><a href="screens_market_trip_screen/">screens/market_trip_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="pantry_shell">
   <span class="name"><a href="screens_pantry_shell/">screens/pantry_shell</a></span> 
 
@@ -806,50 +411,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="product_picker_screen">
-  <span class="name"><a href="screens_product_picker_screen/">screens/product_picker_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_detail_screen">
-  <span class="name"><a href="screens_recipe_detail_screen/">screens/recipe_detail_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_form_screen">
-  <span class="name"><a href="screens_recipe_form_screen/">screens/recipe_form_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_history_screen">
-  <span class="name"><a href="screens_recipe_history_screen/">screens/recipe_history_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_list_screen">
-  <span class="name"><a href="screens_recipe_list_screen/">screens/recipe_list_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="scanner_screen">
   <span class="name"><a href="screens_scanner_screen/">screens/scanner_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_screen">
-  <span class="name"><a href="screens_search_screen/">screens/search_screen</a></span> 
 
 </dt>
 <dd>
@@ -869,76 +432,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="app_startup_service">
-  <span class="name"><a href="services_app_startup_service/">services/app_startup_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="app_update_handler">
-  <span class="name"><a href="services_app_update_handler/">services/app_update_handler</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="cache_refresh_coordinator">
-  <span class="name"><a href="services_cache_refresh_coordinator/">services/cache_refresh_coordinator</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="cache_staleness_store">
-  <span class="name"><a href="services_cache_staleness_store/">services/cache_staleness_store</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="camera_image_processor">
-  <span class="name"><a href="services_camera_image_processor/">services/camera_image_processor</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="camera_service">
-  <span class="name"><a href="services_camera_service/">services/camera_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="exceptions">
-  <span class="name"><a href="services_exceptions/">services/exceptions</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="image_cache_service">
-  <span class="name"><a href="services_image_cache_service/">services/image_cache_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="notification_background_handler">
-  <span class="name"><a href="services_notification_background_handler/">services/notification_background_handler</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="notification_coordinator">
-  <span class="name"><a href="services_notification_coordinator/">services/notification_coordinator</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="notification_service">
   <span class="name"><a href="services_notification_service/">services/notification_service</a></span> 
 
@@ -946,50 +439,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="notification_service_interface">
-  <span class="name"><a href="services_notification_service_interface/">services/notification_service_interface</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="off_adapter">
-  <span class="name"><a href="services_off_adapter/">services/off_adapter</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="off_query">
-  <span class="name"><a href="services_off_query/">services/off_query</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_image_compressor">
-  <span class="name"><a href="services_product_image_compressor/">services/product_image_compressor</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_image_service">
-  <span class="name"><a href="services_product_image_service/">services/product_image_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_cropper">
-  <span class="name"><a href="services_product_photo_cropper/">services/product_photo_cropper</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_picker">
-  <span class="name"><a href="services_product_photo_picker/">services/product_photo_picker</a></span> 
+          <dt id="off_api_client">
+  <span class="name"><a href="services_off_api_client/">services/off_api_client</a></span> 
 
 </dt>
 <dd>
@@ -1002,106 +453,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="product_submission_service">
-  <span class="name"><a href="services_product_submission_service/">services/product_submission_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_api_client">
-  <span class="name"><a href="services_recipe_api_client/">services/recipe_api_client</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_nutri_score_service">
-  <span class="name"><a href="services_recipe_nutri_score_service/">services/recipe_nutri_score_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_nutrition_service">
-  <span class="name"><a href="services_recipe_nutrition_service/">services/recipe_nutrition_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_service">
-  <span class="name"><a href="services_recipe_service/">services/recipe_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_suggestion_service">
-  <span class="name"><a href="services_recipe_suggestion_service/">services/recipe_suggestion_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="shopping_list_service">
-  <span class="name"><a href="services_shopping_list_service/">services/shopping_list_service</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="bottom_sheet_helper">
-  <span class="name"><a href="utils_bottom_sheet_helper/">utils/bottom_sheet_helper</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="camera_permission_dialog">
-  <span class="name"><a href="utils_camera_permission_dialog/">utils/camera_permission_dialog</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="changelog_loader">
-  <span class="name"><a href="utils_changelog_loader/">utils/changelog_loader</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="date_helpers">
   <span class="name"><a href="utils_date_helpers/">utils/date_helpers</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="deferred_refresh">
-  <span class="name"><a href="utils_deferred_refresh/">utils/deferred_refresh</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="density_table">
-  <span class="name"><a href="utils_density_table/">utils/density_table</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="gallery_permission_dialog">
-  <span class="name"><a href="utils_gallery_permission_dialog/">utils/gallery_permission_dialog</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="inventory_grouping">
-  <span class="name"><a href="utils_inventory_grouping/">utils/inventory_grouping</a></span> 
 
 </dt>
 <dd>
@@ -1114,127 +467,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="navigator_key">
-  <span class="name"><a href="utils_navigator_key/">utils/navigator_key</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="nutrient_catalog">
-  <span class="name"><a href="utils_nutrient_catalog/">utils/nutrient_catalog</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="nutrient_conversion">
-  <span class="name"><a href="utils_nutrient_conversion/">utils/nutrient_conversion</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="nutriscore">
-  <span class="name"><a href="utils_nutriscore/">utils/nutriscore</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="off_language">
-  <span class="name"><a href="utils_off_language/">utils/off_language</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="off_units">
-  <span class="name"><a href="utils_off_units/">utils/off_units</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="progress_indicator_helper">
-  <span class="name"><a href="utils_progress_indicator_helper/">utils/progress_indicator_helper</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="quantity_parser">
-  <span class="name"><a href="utils_quantity_parser/">utils/quantity_parser</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="redaction">
-  <span class="name"><a href="utils_redaction/">utils/redaction</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="scan_cooldown">
-  <span class="name"><a href="utils_scan_cooldown/">utils/scan_cooldown</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_utils">
-  <span class="name"><a href="utils_search_utils/">utils/search_utils</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="snackbar_helper">
   <span class="name"><a href="utils_snackbar_helper/">utils/snackbar_helper</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="submission_error_label">
-  <span class="name"><a href="utils_submission_error_label/">utils/submission_error_label</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="submission_status_label">
-  <span class="name"><a href="utils_submission_status_label/">utils/submission_status_label</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="unit_conversion">
-  <span class="name"><a href="utils_unit_conversion/">utils/unit_conversion</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="unit_resolver">
-  <span class="name"><a href="utils_unit_resolver/">utils/unit_resolver</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="add_to_shopping_list_sheet">
-  <span class="name"><a href="widgets_add_to_shopping_list_sheet/">widgets/add_to_shopping_list_sheet</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="coming_soon_screen">
-  <span class="name"><a href="widgets_coming_soon_screen/">widgets/coming_soon_screen</a></span> 
 
 </dt>
 <dd>
@@ -1247,13 +481,6 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="error_view">
-  <span class="name"><a href="widgets_error_view/">widgets/error_view</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="inventory_card">
   <span class="name"><a href="widgets_inventory_card/">widgets/inventory_card</a></span> 
 
@@ -1261,162 +488,8 @@ dart pub global run dhttpd --path doc/api
 <dd>
 </dd>
 
-          <dt id="inventory_switcher_card">
-  <span class="name"><a href="widgets_inventory_switcher_card/">widgets/inventory_switcher_card</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="not_found_flow">
-  <span class="name"><a href="widgets_not_found_flow/">widgets/not_found_flow</a></span> 
-
-</dt>
-<dd>
-</dd>
-
           <dt id="nutriscore_badge">
   <span class="name"><a href="widgets_nutriscore_badge/">widgets/nutriscore_badge</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="nutrition_table">
-  <span class="name"><a href="widgets_nutrition_table/">widgets/nutrition_table</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="onboarding_flow">
-  <span class="name"><a href="widgets_onboarding_flow/">widgets/onboarding_flow</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="photo_crop_screen">
-  <span class="name"><a href="widgets_photo_crop_screen/">widgets/photo_crop_screen</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="photo_source_chooser">
-  <span class="name"><a href="widgets_photo_source_chooser/">widgets/photo_source_chooser</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_management">
-  <span class="name"><a href="widgets_product_photo_management/">widgets/product_photo_management</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_preview">
-  <span class="name"><a href="widgets_product_photo_preview/">widgets/product_photo_preview</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_photo_tile">
-  <span class="name"><a href="widgets_product_photo_tile/">widgets/product_photo_tile</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="product_submission_status">
-  <span class="name"><a href="widgets_product_submission_status/">widgets/product_submission_status</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="recipe_nutrition_table">
-  <span class="name"><a href="widgets_recipe_nutrition_table/">widgets/recipe_nutrition_table</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="scanner_camera_view">
-  <span class="name"><a href="widgets_scanner_camera_view/">widgets/scanner_camera_view</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="scanner_error_content">
-  <span class="name"><a href="widgets_scanner_error_content/">widgets/scanner_error_content</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="scanner_overlay_painter">
-  <span class="name"><a href="widgets_scanner_overlay_painter/">widgets/scanner_overlay_painter</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_panel">
-  <span class="name"><a href="widgets_search_panel/">widgets/search_panel</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_query_bar">
-  <span class="name"><a href="widgets_search_query_bar/">widgets/search_query_bar</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_results_list">
-  <span class="name"><a href="widgets_search_results_list/">widgets/search_results_list</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="search_source_selector">
-  <span class="name"><a href="widgets_search_source_selector/">widgets/search_source_selector</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="section_header">
-  <span class="name"><a href="widgets_section_header/">widgets/section_header</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="shopping_item_edit_sheet">
-  <span class="name"><a href="widgets_shopping_item_edit_sheet/">widgets/shopping_item_edit_sheet</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="shopping_item_tile">
-  <span class="name"><a href="widgets_shopping_item_tile/">widgets/shopping_item_tile</a></span> 
-
-</dt>
-<dd>
-</dd>
-
-          <dt id="whats_new_sheet">
-  <span class="name"><a href="widgets_whats_new_sheet/">widgets/whats_new_sheet</a></span> 
 
 </dt>
 <dd>
@@ -1439,178 +512,50 @@ dart pub global run dhttpd --path doc/api
     <h5 class="hidden-xs"><span class="package-name">pantry_app</span> <span class="package-kind">package</span></h5>
     <ol>
       <li class="section-title">Libraries</li>
-      <li><a href="cache_config/">cache_config</a></li>
-      <li><a href="config/">config</a></li>
+      <li><a href="app/">app</a></li>
       <li><a href="database_database_helper/">database/database_helper</a></li>
       <li><a href="database_inventories_dao/">database/inventories_dao</a></li>
       <li><a href="database_inventory_dao/">database/inventory_dao</a></li>
-      <li><a href="database_migrations_all_migrations/">database/migrations/all_migrations</a></li>
-      <li><a href="database_migrations_migration/">database/migrations/migration</a></li>
-      <li><a href="database_migrations_migration_runner/">database/migrations/migration_runner</a></li>
-      <li><a href="database_migrations_v1_baseline_schema/">database/migrations/v1_baseline_schema</a></li>
       <li><a href="database_product_dao/">database/product_dao</a></li>
-      <li><a href="database_product_submission_queue_dao/">database/product_submission_queue_dao</a></li>
-      <li><a href="database_recipe_dao/">database/recipe_dao</a></li>
-      <li><a href="database_recipe_history_dao/">database/recipe_history_dao</a></li>
-      <li><a href="database_recipe_ingredient_dao/">database/recipe_ingredient_dao</a></li>
       <li><a href="database_scan_history_dao/">database/scan_history_dao</a></li>
       <li><a href="database_shopping_list_dao/">database/shopping_list_dao</a></li>
-      <li><a href="formatters_price_calculator_formatter/">formatters/price_calculator_formatter</a></li>
       <li><a href="l10n_app_localizations/">l10n/app_localizations</a></li>
       <li><a href="l10n_app_localizations_en/">l10n/app_localizations_en</a></li>
       <li><a href="l10n_app_localizations_pt/">l10n/app_localizations_pt</a></li>
-      <li><a href="l10n_l10n_extensions/">l10n/l10n_extensions</a></li>
       <li><a href="main/">main</a></li>
-      <li><a href="models_camera_capture_result/">models/camera_capture_result</a></li>
-      <li><a href="models_image_field/">models/image_field</a></li>
+      <li><a href="models_inventory_entry/">models/inventory_entry</a></li>
       <li><a href="models_inventory_item/">models/inventory_item</a></li>
-      <li><a href="models_inventory_product_option/">models/inventory_product_option</a></li>
-      <li><a href="models_inventory_summary/">models/inventory_summary</a></li>
-      <li><a href="models_inventory_with_product/">models/inventory_with_product</a></li>
-      <li><a href="models_photo_permission/">models/photo_permission</a></li>
-      <li><a href="models_photo_pick_result/">models/photo_pick_result</a></li>
+      <li><a href="models_pantry/">models/pantry</a></li>
       <li><a href="models_product/">models/product</a></li>
-      <li><a href="models_product_nutrient/">models/product_nutrient</a></li>
-      <li><a href="models_product_photo_slots/">models/product_photo_slots</a></li>
-      <li><a href="models_recipe/">models/recipe</a></li>
-      <li><a href="models_recipe_history_entry/">models/recipe_history_entry</a></li>
-      <li><a href="models_recipe_ingredient/">models/recipe_ingredient</a></li>
-      <li><a href="models_recipe_nutrition/">models/recipe_nutrition</a></li>
-      <li><a href="models_recipe_suggestion/">models/recipe_suggestion</a></li>
       <li><a href="models_scan_history_entry/">models/scan_history_entry</a></li>
-      <li><a href="models_search_filter/">models/search_filter</a></li>
-      <li><a href="models_search_result/">models/search_result</a></li>
       <li><a href="models_shopping_item/">models/shopping_item</a></li>
-      <li><a href="models_submission_progress/">models/submission_progress</a></li>
-      <li><a href="providers_active_inventory_provider/">providers/active_inventory_provider</a></li>
-      <li><a href="providers_api_service_provider/">providers/api_service_provider</a></li>
-      <li><a href="providers_cache_refresh_coordinator_provider/">providers/cache_refresh_coordinator_provider</a></li>
-      <li><a href="providers_cache_staleness_store_provider/">providers/cache_staleness_store_provider</a></li>
       <li><a href="providers_connectivity_provider/">providers/connectivity_provider</a></li>
-      <li><a href="providers_current_locale_provider/">providers/current_locale_provider</a></li>
       <li><a href="providers_database_provider/">providers/database_provider</a></li>
-      <li><a href="providers_home_screen_controller/">providers/home_screen_controller</a></li>
-      <li><a href="providers_image_cache_provider/">providers/image_cache_provider</a></li>
-      <li><a href="providers_inventory_for_barcode_provider/">providers/inventory_for_barcode_provider</a></li>
       <li><a href="providers_inventory_provider/">providers/inventory_provider</a></li>
-      <li><a href="providers_market_trip_item_provider/">providers/market_trip_item_provider</a></li>
-      <li><a href="providers_notification_coordinator_provider/">providers/notification_coordinator_provider</a></li>
-      <li><a href="providers_notification_service_provider/">providers/notification_service_provider</a></li>
-      <li><a href="providers_onboarding_provider/">providers/onboarding_provider</a></li>
+      <li><a href="providers_notification_provider/">providers/notification_provider</a></li>
+      <li><a href="providers_off_provider/">providers/off_provider</a></li>
       <li><a href="providers_pantry_provider/">providers/pantry_provider</a></li>
-      <li><a href="providers_product_image_service_provider/">providers/product_image_service_provider</a></li>
-      <li><a href="providers_product_photo_cropper_provider/">providers/product_photo_cropper_provider</a></li>
-      <li><a href="providers_product_photo_picker_provider/">providers/product_photo_picker_provider</a></li>
-      <li><a href="providers_product_repository_provider/">providers/product_repository_provider</a></li>
-      <li><a href="providers_product_submission_provider/">providers/product_submission_provider</a></li>
-      <li><a href="providers_recipe_provider/">providers/recipe_provider</a></li>
-      <li><a href="providers_recipe_service_provider/">providers/recipe_service_provider</a></li>
-      <li><a href="providers_recipe_suggestion_provider/">providers/recipe_suggestion_provider</a></li>
       <li><a href="providers_scan_history_provider/">providers/scan_history_provider</a></li>
-      <li><a href="providers_scanner_providers/">providers/scanner_providers</a></li>
-      <li><a href="providers_search_panel_controller/">providers/search_panel_controller</a></li>
       <li><a href="providers_settings_provider/">providers/settings_provider</a></li>
       <li><a href="providers_shopping_list_provider/">providers/shopping_list_provider</a></li>
-      <li><a href="providers_shopping_list_service_provider/">providers/shopping_list_service_provider</a></li>
-      <li><a href="providers_theme_provider/">providers/theme_provider</a></li>
-      <li><a href="providers_ui_flags_provider/">providers/ui_flags_provider</a></li>
       <li><a href="screens_add_product_screen/">screens/add_product_screen</a></li>
       <li><a href="screens_add_to_inventory_screen/">screens/add_to_inventory_screen</a></li>
-      <li><a href="screens_camera_capture_screen/">screens/camera_capture_screen</a></li>
       <li><a href="screens_home_screen/">screens/home_screen</a></li>
       <li><a href="screens_manage_inventories_screen/">screens/manage_inventories_screen</a></li>
-      <li><a href="screens_market_trip_item_screen/">screens/market_trip_item_screen</a></li>
-      <li><a href="screens_market_trip_screen/">screens/market_trip_screen</a></li>
       <li><a href="screens_pantry_shell/">screens/pantry_shell</a></li>
       <li><a href="screens_product_detail_screen/">screens/product_detail_screen</a></li>
-      <li><a href="screens_product_picker_screen/">screens/product_picker_screen</a></li>
-      <li><a href="screens_recipe_detail_screen/">screens/recipe_detail_screen</a></li>
-      <li><a href="screens_recipe_form_screen/">screens/recipe_form_screen</a></li>
-      <li><a href="screens_recipe_history_screen/">screens/recipe_history_screen</a></li>
-      <li><a href="screens_recipe_list_screen/">screens/recipe_list_screen</a></li>
       <li><a href="screens_scanner_screen/">screens/scanner_screen</a></li>
-      <li><a href="screens_search_screen/">screens/search_screen</a></li>
       <li><a href="screens_settings_screen/">screens/settings_screen</a></li>
       <li><a href="screens_shopping_list_screen/">screens/shopping_list_screen</a></li>
-      <li><a href="services_app_startup_service/">services/app_startup_service</a></li>
-      <li><a href="services_app_update_handler/">services/app_update_handler</a></li>
-      <li><a href="services_cache_refresh_coordinator/">services/cache_refresh_coordinator</a></li>
-      <li><a href="services_cache_staleness_store/">services/cache_staleness_store</a></li>
-      <li><a href="services_camera_image_processor/">services/camera_image_processor</a></li>
-      <li><a href="services_camera_service/">services/camera_service</a></li>
-      <li><a href="services_exceptions/">services/exceptions</a></li>
-      <li><a href="services_image_cache_service/">services/image_cache_service</a></li>
-      <li><a href="services_notification_background_handler/">services/notification_background_handler</a></li>
-      <li><a href="services_notification_coordinator/">services/notification_coordinator</a></li>
       <li><a href="services_notification_service/">services/notification_service</a></li>
-      <li><a href="services_notification_service_interface/">services/notification_service_interface</a></li>
-      <li><a href="services_off_adapter/">services/off_adapter</a></li>
-      <li><a href="services_off_query/">services/off_query</a></li>
-      <li><a href="services_product_image_compressor/">services/product_image_compressor</a></li>
-      <li><a href="services_product_image_service/">services/product_image_service</a></li>
-      <li><a href="services_product_photo_cropper/">services/product_photo_cropper</a></li>
-      <li><a href="services_product_photo_picker/">services/product_photo_picker</a></li>
+      <li><a href="services_off_api_client/">services/off_api_client</a></li>
       <li><a href="services_product_repository/">services/product_repository</a></li>
-      <li><a href="services_product_submission_service/">services/product_submission_service</a></li>
-      <li><a href="services_recipe_api_client/">services/recipe_api_client</a></li>
-      <li><a href="services_recipe_nutri_score_service/">services/recipe_nutri_score_service</a></li>
-      <li><a href="services_recipe_nutrition_service/">services/recipe_nutrition_service</a></li>
-      <li><a href="services_recipe_service/">services/recipe_service</a></li>
-      <li><a href="services_recipe_suggestion_service/">services/recipe_suggestion_service</a></li>
-      <li><a href="services_shopping_list_service/">services/shopping_list_service</a></li>
-      <li><a href="utils_bottom_sheet_helper/">utils/bottom_sheet_helper</a></li>
-      <li><a href="utils_camera_permission_dialog/">utils/camera_permission_dialog</a></li>
-      <li><a href="utils_changelog_loader/">utils/changelog_loader</a></li>
       <li><a href="utils_date_helpers/">utils/date_helpers</a></li>
-      <li><a href="utils_deferred_refresh/">utils/deferred_refresh</a></li>
-      <li><a href="utils_density_table/">utils/density_table</a></li>
-      <li><a href="utils_gallery_permission_dialog/">utils/gallery_permission_dialog</a></li>
-      <li><a href="utils_inventory_grouping/">utils/inventory_grouping</a></li>
       <li><a href="utils_logger/">utils/logger</a></li>
-      <li><a href="utils_navigator_key/">utils/navigator_key</a></li>
-      <li><a href="utils_nutrient_catalog/">utils/nutrient_catalog</a></li>
-      <li><a href="utils_nutrient_conversion/">utils/nutrient_conversion</a></li>
-      <li><a href="utils_nutriscore/">utils/nutriscore</a></li>
-      <li><a href="utils_off_language/">utils/off_language</a></li>
-      <li><a href="utils_off_units/">utils/off_units</a></li>
-      <li><a href="utils_progress_indicator_helper/">utils/progress_indicator_helper</a></li>
-      <li><a href="utils_quantity_parser/">utils/quantity_parser</a></li>
-      <li><a href="utils_redaction/">utils/redaction</a></li>
-      <li><a href="utils_scan_cooldown/">utils/scan_cooldown</a></li>
-      <li><a href="utils_search_utils/">utils/search_utils</a></li>
       <li><a href="utils_snackbar_helper/">utils/snackbar_helper</a></li>
-      <li><a href="utils_submission_error_label/">utils/submission_error_label</a></li>
-      <li><a href="utils_submission_status_label/">utils/submission_status_label</a></li>
-      <li><a href="utils_unit_conversion/">utils/unit_conversion</a></li>
-      <li><a href="utils_unit_resolver/">utils/unit_resolver</a></li>
-      <li><a href="widgets_add_to_shopping_list_sheet/">widgets/add_to_shopping_list_sheet</a></li>
-      <li><a href="widgets_coming_soon_screen/">widgets/coming_soon_screen</a></li>
       <li><a href="widgets_empty_pantry/">widgets/empty_pantry</a></li>
-      <li><a href="widgets_error_view/">widgets/error_view</a></li>
       <li><a href="widgets_inventory_card/">widgets/inventory_card</a></li>
-      <li><a href="widgets_inventory_switcher_card/">widgets/inventory_switcher_card</a></li>
-      <li><a href="widgets_not_found_flow/">widgets/not_found_flow</a></li>
       <li><a href="widgets_nutriscore_badge/">widgets/nutriscore_badge</a></li>
-      <li><a href="widgets_nutrition_table/">widgets/nutrition_table</a></li>
-      <li><a href="widgets_onboarding_flow/">widgets/onboarding_flow</a></li>
-      <li><a href="widgets_photo_crop_screen/">widgets/photo_crop_screen</a></li>
-      <li><a href="widgets_photo_source_chooser/">widgets/photo_source_chooser</a></li>
-      <li><a href="widgets_product_photo_management/">widgets/product_photo_management</a></li>
-      <li><a href="widgets_product_photo_preview/">widgets/product_photo_preview</a></li>
-      <li><a href="widgets_product_photo_tile/">widgets/product_photo_tile</a></li>
-      <li><a href="widgets_product_submission_status/">widgets/product_submission_status</a></li>
-      <li><a href="widgets_recipe_nutrition_table/">widgets/recipe_nutrition_table</a></li>
-      <li><a href="widgets_scanner_camera_view/">widgets/scanner_camera_view</a></li>
-      <li><a href="widgets_scanner_error_content/">widgets/scanner_error_content</a></li>
-      <li><a href="widgets_scanner_overlay_painter/">widgets/scanner_overlay_painter</a></li>
-      <li><a href="widgets_search_panel/">widgets/search_panel</a></li>
-      <li><a href="widgets_search_query_bar/">widgets/search_query_bar</a></li>
-      <li><a href="widgets_search_results_list/">widgets/search_results_list</a></li>
-      <li><a href="widgets_search_source_selector/">widgets/search_source_selector</a></li>
-      <li><a href="widgets_section_header/">widgets/section_header</a></li>
-      <li><a href="widgets_shopping_item_edit_sheet/">widgets/shopping_item_edit_sheet</a></li>
-      <li><a href="widgets_shopping_item_tile/">widgets/shopping_item_tile</a></li>
-      <li><a href="widgets_whats_new_sheet/">widgets/whats_new_sheet</a></li>
 </ol>
 
   </div>
@@ -1620,7 +565,7 @@ dart pub global run dhttpd --path doc/api
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

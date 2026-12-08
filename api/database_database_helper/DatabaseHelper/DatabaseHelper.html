@@ -27,7 +27,7 @@
     <li><a href="../../index.html">pantry_app</a></li>
     <li><a href="../../database_database_helper/">database&#47;database_helper.dart</a></li>
     <li><a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></li>
-    <li class="self-crumb">DatabaseHelper.new factory constructor</li>
+    <li class="self-crumb">DatabaseHelper.new constructor</li>
   </ol>
   <div class="self-name">DatabaseHelper.new</div>
   <form class="search navbar-right" role="search">
@@ -54,18 +54,23 @@
 
     <section class="multi-line-signature">
       
-      <span class="name ">DatabaseHelper</span>(<wbr>)
+      <span class="name ">DatabaseHelper</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-databaseFactory"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseFactory-class.html">DatabaseFactory</a>?</span> <span class="parameter-name">databaseFactory</span>, </span></li>
+<li><span class="parameter" id="-param-inMemory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">inMemory</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Returns the single <a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> instance.</p>
+  <p>Creates the helper. Pass <code>databaseFactory</code> to inject a factory in tests
+(for example sqflite_common_ffi) and <code>inMemory</code> for a throwaway database.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">factory DatabaseHelper() =&gt; _instance;</code></pre>
+  <pre class="language-dart"><code class="language-dart">DatabaseHelper({DatabaseFactory? databaseFactory, bool inMemory = false})
+  : _databaseFactory = databaseFactory,
+    _inMemory = inMemory;</code></pre>
 </section>
 
 
@@ -81,7 +86,7 @@
     <li><a href="../../index.html">pantry_app</a></li>
     <li><a href="../../database_database_helper/">database_helper</a></li>
     <li><a href="../../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></li>
-    <li class="self-crumb">DatabaseHelper.new factory constructor</li>
+    <li class="self-crumb">DatabaseHelper.new constructor</li>
 </ol>
 
     <h5>DatabaseHelper class</h5>
@@ -93,7 +98,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

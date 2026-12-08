@@ -54,28 +54,10 @@
 
     
 <section class="desc markdown">
-  <p>The central data access point that implements the offline-first pattern.</p>
-<p><a href="../services_product_repository/ProductRepository-class.html">ProductRepository</a> coordinates between the local SQLite cache
-(<a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a>) and the remote API (<a href="../services_off_adapter/OffAdapter-class.html">OffAdapter</a>).</p>
-<h2 id="offline-first-strategy">Offline-first strategy</h2>
-<p>For every product lookup:</p>
-<ol>
-<li><strong>Check local cache</strong> – if the product exists in SQLite, return it
-immediately without any network call.</li>
-<li><strong>Call primary API</strong> – if not cached, fetch from the remote service
-and store the result locally for future offline use.</li>
-<li><strong>Error handling</strong> – if the API returns a <a href="../services_exceptions/ProductNotFoundException-class.html">ProductNotFoundException</a>,
-rethrow it so the UI can react (e.g., redirect to OFF app). If a
-network error occurs, throw <a href="../services_exceptions/FetchFailedException-class.html">FetchFailedException</a>.</li>
-</ol>
-<h2 id="inventory-management">Inventory management</h2>
-<p>The repository exposes CRUD methods for inventory items and for the
-named inventories (pantries) themselves. All item operations are scoped
-to a specific inventory via its <code>InventoryItem.inventoryId</code>.</p>
-<h2 id="fallback-api">Fallback API</h2>
-<p>The constructor accepts an optional fallback <a href="../services_off_adapter/OffAdapter-class.html">OffAdapter</a>. This is
-currently unused but could be re-enabled in the future if a second API
-is desired.</p>
+  <p>Offline-first product cache backed by SQLite and the Open Food Facts API.</p>
+<p>Lookups hit the local cache first; when the product is unknown (or stale)
+and the device is online, it is fetched from OFF and cached. Manual
+products are never overwritten by API data.</p>
 </section>
 
 
@@ -85,11 +67,10 @@ is desired.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ProductRepository.new" class="callable">
-          <span class="name"><a href="../services_product_repository/ProductRepository/ProductRepository.html">ProductRepository</a></span><span class="signature">(<span class="parameter" id="param-_db"><span class="type-annotation"><a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></span> <span class="parameter-name">_db</span>, </span><span class="parameter" id="param-_api"><span class="type-annotation"><a href="../services_off_adapter/OffAdapter-class.html">OffAdapter</a></span> <span class="parameter-name">_api</span>, {</span><span class="parameter" id="param-stalenessStore"><span>required</span> <span class="type-annotation"><a href="../services_cache_staleness_store/CacheStalenessStore-class.html">CacheStalenessStore</a></span> <span class="parameter-name">stalenessStore</span>, </span><span class="parameter" id="param-fallbackApi"><span class="type-annotation"><a href="../services_off_adapter/OffAdapter-class.html">OffAdapter</a>?</span> <span class="parameter-name">fallbackApi</span></span>})</span>
+          <span class="name"><a href="../services_product_repository/ProductRepository/ProductRepository.html">ProductRepository</a></span><span class="signature">({<span class="parameter" id="-param-databaseHelper"><span>required</span> <span class="type-annotation"><a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a></span> <span class="parameter-name">databaseHelper</span>, </span><span class="parameter" id="-param-offApiClient"><span>required</span> <span class="type-annotation"><a href="../services_off_api_client/OffApiClient-class.html">OffApiClient</a></span> <span class="parameter-name">offApiClient</span>, </span><span class="parameter" id="-param-staleAfterMillis"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">staleAfterMillis</span></span>})</span>
         </dt>
         <dd>
-          Creates a <a href="../services_product_repository/ProductRepository-class.html">ProductRepository</a> with the given <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> and
-primary API. An optional fallback API can be provided for future use.
+          Creates the repository.
         </dd>
     </dl>
   </section>
@@ -99,19 +80,6 @@ primary API. An optional fallback API can be provided for future use.
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="cacheOverdueDays" class="property">
-  <span class="name"><a href="../services_product_repository/ProductRepository/cacheOverdueDays.html">cacheOverdueDays</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  
-
-</dt>
-<dd>
-  The number of days after which the cached product data is considered
-stale and a background refresh should be scheduled.
-  <div class="features"><span class="feature">no setter</span></div>
-
-</dd>
-
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -136,6 +104,18 @@ stale and a background refresh should be scheduled.
 
 </dd>
 
+        <dt id="staleAfterMillis" class="property">
+  <span class="name"><a href="../services_product_repository/ProductRepository/staleAfterMillis.html">staleAfterMillis</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  How old a cached API product may be before it is considered stale.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
     </dl>
   </section>
 
@@ -145,231 +125,16 @@ stale and a background refresh should be scheduled.
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="addInventoryItem" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/addInventoryItem.html">addInventoryItem</a></span><span class="signature">(<wbr><span class="parameter" id="addInventoryItem-param-item"><span class="type-annotation"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a></span> <span class="parameter-name">item</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Inserts a new inventory item and returns its auto-generated ID.
-  
-
-</dd>
-
-        <dt id="addOrMergeInventoryItem" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/addOrMergeInventoryItem.html">addOrMergeInventoryItem</a></span><span class="signature">(<wbr><span class="parameter" id="addOrMergeInventoryItem-param-item"><span class="type-annotation"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a></span> <span class="parameter-name">item</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Inserts an inventory item, merging with an existing row that
-represents the same batch (same barcode, inventory, expiry, unit, and
-location). Returns the ID of the merged or newly inserted row.
-  
-
-</dd>
-
-        <dt id="cacheProduct" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/cacheProduct.html">cacheProduct</a></span><span class="signature">(<wbr><span class="parameter" id="cacheProduct-param-incoming"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">incoming</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Inserts a product directly into the local cache, merging with any
-existing cached product for the same barcode.
-  
-
-</dd>
-
-        <dt id="createInventory" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/createInventory.html">createInventory</a></span><span class="signature">(<wbr><span class="parameter" id="createInventory-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Creates a new inventory (pantry) with the given <code>name</code>.
-  
-
-</dd>
-
-        <dt id="deleteInventory" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/deleteInventory.html">deleteInventory</a></span><span class="signature">(<wbr><span class="parameter" id="deleteInventory-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes the inventory with the given <code>id</code> and all its items.
-  
-
-</dd>
-
-        <dt id="deleteInventoryItem" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/deleteInventoryItem.html">deleteInventoryItem</a></span><span class="signature">(<wbr><span class="parameter" id="deleteInventoryItem-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes an inventory item by its <code>id</code>.
-  
-
-</dd>
-
-        <dt id="deleteInventoryItems" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/deleteInventoryItems.html">deleteInventoryItems</a></span><span class="signature">(<wbr><span class="parameter" id="deleteInventoryItems-param-ids"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">ids</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Deletes multiple inventory items in one batch by their <code>ids</code>.
-  
-
-</dd>
-
-        <dt id="getInventories" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getInventories.html">getInventories</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns all inventories.
-  
-
-</dd>
-
-        <dt id="getInventoryCount" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getInventoryCount.html">getInventoryCount</a></span><span class="signature">(<wbr>{<span class="parameter" id="getInventoryCount-param-inventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inventoryId</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns the total number of inventory items for a given <code>inventoryId</code>
-or globally if null.
-  
-
-</dd>
-
-        <dt id="getInventoryForBarcode" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getInventoryForBarcode.html">getInventoryForBarcode</a></span><span class="signature">(<wbr><span class="parameter" id="getInventoryForBarcode-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span><span class="parameter" id="getInventoryForBarcode-param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns all inventory items for the given <code>barcode</code> inside <code>inventoryId</code>.
-  
-
-</dd>
-
-        <dt id="getInventoryWithProduct" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getInventoryWithProduct.html">getInventoryWithProduct</a></span><span class="signature">(<wbr>{<span class="parameter" id="getInventoryWithProduct-param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns joined inventory-with-product rows for a given <code>inventoryId</code>.
-  
-
-</dd>
-
-        <dt id="getLastRefreshTime" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getLastRefreshTime.html">getLastRefreshTime</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns the stored last-refresh timestamp, or null if no refresh has
-ever been recorded.
-  
-
-</dd>
-
         <dt id="getProduct" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getProduct.html">getProduct</a></span><span class="signature">(<wbr><span class="parameter" id="getProduct-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span><span class="parameter" id="getProduct-param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">languageCode</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>
+  <span class="name"><a href="../services_product_repository/ProductRepository/getProduct.html">getProduct</a></span><span class="signature">(<wbr><span class="parameter" id="getProduct-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span><span class="parameter" id="getProduct-param-online"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">online</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns a <a href="../models_product/Product-class.html">Product</a> for the given <code>barcode</code>, either from cache or from
-the remote API.
-  
-
-</dd>
-
-        <dt id="getProductFromCache" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getProductFromCache.html">getProductFromCache</a></span><span class="signature">(<wbr><span class="parameter" id="getProductFromCache-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Checks the local cache for a product with the given <code>barcode</code>.
-  
-
-</dd>
-
-        <dt id="getProductsForBarcodes" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/getProductsForBarcodes.html">getProductsForBarcodes</a></span><span class="signature">(<wbr><span class="parameter" id="getProductsForBarcodes-param-barcodes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">barcodes</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Resolves products for multiple <code>barcodes</code> with a single cached
-lookup, fetching only the misses from the remote API.
-  
-
-</dd>
-
-        <dt id="isCacheOverdue" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/isCacheOverdue.html">isCacheOverdue</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Returns true when the last refresh timestamp is missing or older than
-<a href="../services_product_repository/ProductRepository/cacheOverdueDays.html">cacheOverdueDays</a> days.
-  
-
-</dd>
-
-        <dt id="moveItemsToInventory" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/moveItemsToInventory.html">moveItemsToInventory</a></span><span class="signature">(<wbr><span class="parameter" id="moveItemsToInventory-param-itemIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">itemIds</span>, </span><span class="parameter" id="moveItemsToInventory-param-targetInventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">targetInventoryId</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Moves multiple inventory items to a different inventory (pantry).
+  Returns the product for <code>barcode</code>, using the cache when fresh and
+fetching from OFF when missing or stale and <code>online</code> is true.
   
 
 </dd>
@@ -387,68 +152,54 @@ lookup, fetching only the misses from the remote API.
 
 </dd>
 
-        <dt id="refreshInventoryProducts" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/refreshInventoryProducts.html">refreshInventoryProducts</a></span><span class="signature">(<wbr><span class="parameter" id="refreshInventoryProducts-param-inventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+        <dt id="pruneStaleCache" class="callable">
+  <span class="name"><a href="../services_product_repository/ProductRepository/pruneStaleCache.html">pruneStaleCache</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Re-fetches all products referenced by inventory items in <code>inventoryId</code>.
+  Removes cached API products that are stale and not in any pantry.
   
 
 </dd>
 
-        <dt id="refreshInventoryProductsBackground" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/refreshInventoryProductsBackground.html">refreshInventoryProductsBackground</a></span><span class="signature">(<wbr><span class="parameter" id="refreshInventoryProductsBackground-param-inventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
+        <dt id="saveProduct" class="callable">
+  <span class="name"><a href="../services_product_repository/ProductRepository/saveProduct.html">saveProduct</a></span><span class="signature">(<wbr><span class="parameter" id="saveProduct-param-product"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Fires-off <a href="../services_product_repository/ProductRepository/refreshInventoryProducts.html">refreshInventoryProducts</a> without awaiting the result.
+  Saves a product in the cache (manual entry or OFF refresh).
   
 
 </dd>
 
-        <dt id="refreshProductLanguage" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/refreshProductLanguage.html">refreshProductLanguage</a></span><span class="signature">(<wbr><span class="parameter" id="refreshProductLanguage-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span><span class="parameter" id="refreshProductLanguage-param-languageCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">languageCode</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>
+        <dt id="searchCache" class="callable">
+  <span class="name"><a href="../services_product_repository/ProductRepository/searchCache.html">searchCache</a></span><span class="signature">(<wbr><span class="parameter" id="searchCache-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Re-fetches a product in the requested language code, ignoring the
-local cache, and caches the merged result.
+  Searches the local cache by <code>query</code>.
   
 
 </dd>
 
-        <dt id="renameInventory" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/renameInventory.html">renameInventory</a></span><span class="signature">(<wbr><span class="parameter" id="renameInventory-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="renameInventory-param-newName"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">newName</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+        <dt id="searchRemote" class="callable">
+  <span class="name"><a href="../services_product_repository/ProductRepository/searchRemote.html">searchRemote</a></span><span class="signature">(<wbr><span class="parameter" id="searchRemote-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_product/Product-class.html">Product</a></span>&gt;</span></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Renames the inventory with the given <code>id</code>.
-  
-
-</dd>
-
-        <dt id="setLastRefreshTime" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/setLastRefreshTime.html">setLastRefreshTime</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Records the current time as the last successful product refresh.
+  Searches OFF by <code>query</code> (requires connectivity).
   
 
 </dd>
@@ -463,19 +214,6 @@ local cache, and caches the merged result.
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="updateInventoryItem" class="callable">
-  <span class="name"><a href="../services_product_repository/ProductRepository/updateInventoryItem.html">updateInventoryItem</a></span><span class="signature">(<wbr><span class="parameter" id="updateInventoryItem-param-item"><span class="type-annotation"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a></span> <span class="parameter-name">item</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Updates an existing inventory item.
-  
 
 </dd>
 
@@ -503,6 +241,23 @@ local cache, and caches the merged result.
     </dl>
   </section>
     
+  <section class="summary offset-anchor" id="static-properties">
+    <h2>Static Properties</h2>
+    <dl class="properties">
+        <dt id="twoMonthsMillis" class="property">
+  <span class="name"><a href="../services_product_repository/ProductRepository/twoMonthsMillis.html">twoMonthsMillis</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Products older than this are re-fetched from OFF when online.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+    </dl>
+  </section>
     
     
 
@@ -529,7 +284,7 @@ local cache, and caches the merged result.
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

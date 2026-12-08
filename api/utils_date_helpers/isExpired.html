@@ -55,7 +55,7 @@
     <section class="multi-line-signature">
         
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
-<span class="name ">isExpired</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="isExpired-param-dateString"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">dateString</span></span></li>
+<span class="name ">isExpired</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="isExpired-param-date"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">date</span></span></li>
 </ol>)
 
         
@@ -63,19 +63,17 @@
     </section>
     
 <section class="desc markdown">
-  <p>Whether <code>dateString</code> represents a date strictly before today (expired).</p>
+  <p>Whether <code>date</code> is before today (i.e. the item is expired).</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">bool isExpired(String? dateString) {
-  final date = parseExpiryDate(dateString);
+  <pre class="language-dart"><code class="language-dart">bool isExpired(DateTime? date) {
   if (date == null) return false;
-  final today = DateTime.now();
-  final todayStart = DateTime(today.year, today.month, today.day);
-  return date.isBefore(todayStart);
+  final today = _today();
+  return date.isBefore(today);
 }</code></pre>
 </section>
 
@@ -103,7 +101,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

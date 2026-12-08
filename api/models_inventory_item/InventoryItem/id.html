@@ -53,42 +53,26 @@
 </h1></div>
 
     
-
-    
+      <section class="multi-line-signature">
         
-  <section id="getter">
-    <section class="multi-line-signature">
-      
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
-      get
-      <span class="name ">id</span>
-      <div class="features"><span class="feature">inherited</span></div>
+        <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>
+        <span class="name ">id</span>
+        <div class="features"><span class="feature">final</span></div>
 
-    </section>
-    
+      </section>
+      
 <section class="desc markdown">
-  <p>The auto-generated primary key from the database.</p>
-<p>Set to null for items that have not yet been inserted. After
-<a href="../../database_database_helper/DatabaseHelper/insertInventoryItem.html">DatabaseHelper.insertInventoryItem</a> returns, the generated ID is
-available in the returned integer (the caller should update this field
-if needed).</p>
+  <p>Database id of the item.</p>
 </section>
 
-    
+      
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String get barcode;&#47;&#47;&#47; The auto-generated primary key from the database.
-&#47;&#47;&#47;
-&#47;&#47;&#47; Set to null for items that have not yet been inserted. After
-&#47;&#47;&#47; [DatabaseHelper.insertInventoryItem] returns, the generated ID is
-&#47;&#47;&#47; available in the returned integer (the caller should update this field
-&#47;&#47;&#47; if needed).
-int? get id;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final int id;</code></pre>
 </section>
 
-  </section>
 
-
+    
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
@@ -113,7 +97,7 @@ int? get id;</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

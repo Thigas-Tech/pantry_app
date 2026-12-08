@@ -53,40 +53,27 @@
 </h1></div>
 
     
-
-    
+      <section class="multi-line-signature">
         
-  <section id="getter">
-    <section class="multi-line-signature">
-      
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
-      get
-      <span class="name ">lastSynced</span>
-      <div class="features"><span class="feature">inherited</span></div>
+        <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?
+        <span class="name ">lastSynced</span>
+        <div class="features"><span class="feature">final</span></div>
 
-    </section>
-    
+      </section>
+      
 <section class="desc markdown">
-  <p>Epoch timestamp (milliseconds since Unix epoch) of when the product
-data was last fetched from the API or submitted by the user.</p>
-<p>Set automatically when the product is fetched from the API or
-submitted by the user.</p>
+  <p>Unix epoch milliseconds of the last successful sync with Open Food
+Facts, or null when never synced.</p>
 </section>
 
-    
+      
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">List&lt;ProductNutrient&gt; get additionalNutrients;&#47;&#47;&#47; Epoch timestamp (milliseconds since Unix epoch) of when the product
-&#47;&#47;&#47; data was last fetched from the API or submitted by the user.
-&#47;&#47;&#47;
-&#47;&#47;&#47; Set automatically when the product is fetched from the API or
-&#47;&#47;&#47; submitted by the user.
-int? get lastSynced;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final int? lastSynced;</code></pre>
 </section>
 
-  </section>
 
-
+    
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
@@ -111,7 +98,7 @@ int? get lastSynced;</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

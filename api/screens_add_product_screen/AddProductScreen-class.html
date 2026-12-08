@@ -54,10 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>A form screen for manually entering product details.</p>
-<p>Used when a barcode is not found in Open Food Facts, allowing the user
-to enter name, brand, category, nutrition, ingredients, and capture
-photos of the nutrition table, ingredients list, and product packaging.</p>
+  <p>Manual product entry form for unknown barcodes or offline use.</p>
 </section>
 
 
@@ -71,7 +68,7 @@ photos of the nutrition table, ingredients list, and product packaging.</p>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
       <li>AddProductScreen</li>
     </ul>
   </dd>
@@ -92,32 +89,20 @@ photos of the nutrition table, ingredients list, and product packaging.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="AddProductScreen.new" class="callable">
-          <span class="name"><a href="../screens_add_product_screen/AddProductScreen/AddProductScreen.html">AddProductScreen</a></span><span class="signature">({<span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-submitToOff"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">submitToOff</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_add_product_screen/AddProductScreen/AddProductScreen.html">AddProductScreen</a></span><span class="signature">({<span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Creates an <a href="../screens_add_product_screen/AddProductScreen-class.html">AddProductScreen</a> for the given <code>barcode</code>.
+          Creates the manual entry screen.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
   </section>
     
   <section
-      class="summary offset-anchor"
+      class="summary offset-anchor inherited"
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="barcode" class="property">
-  <span class="name"><a href="../screens_add_product_screen/AddProductScreen/barcode.html">barcode</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd>
-  The barcode that was scanned/entered.
-  <div class="features"><span class="feature">final</span></div>
-
-</dd>
-
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -154,18 +139,6 @@ photos of the nutrition table, ingredients list, and product packaging.</p>
 
 </dd>
 
-        <dt id="submitToOff" class="property">
-  <span class="name"><a href="../screens_add_product_screen/AddProductScreen/submitToOff.html">submitToOff</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
-  
-
-</dt>
-<dd>
-  Whether the submit-to-Open-Food-Facts action is the primary button.
-  <div class="features"><span class="feature">final</span></div>
-
-</dd>
-
     </dl>
   </section>
 
@@ -176,7 +149,7 @@ photos of the nutrition table, ingredients list, and product packaging.</p>
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
@@ -190,7 +163,7 @@ photos of the nutrition table, ingredients list, and product packaging.</p>
 
         <dt id="createState" class="callable">
   <span class="name"><a href="../screens_add_product_screen/AddProductScreen/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_add_product_screen/AddProductScreen-class.html">AddProductScreen</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_add_product_screen/AddProductScreen-class.html">AddProductScreen</a></span>&gt;</span></span>
   </span>
   
 
@@ -357,7 +330,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

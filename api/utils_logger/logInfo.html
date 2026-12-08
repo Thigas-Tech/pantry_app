@@ -63,21 +63,14 @@
     </section>
     
 <section class="desc markdown">
-  <p>Logs an informational message (blue).</p>
-<p>Only printed when <code>_verbose</code> is true (debug builds).</p>
+  <p>Logs an informational message. See <a href="../utils_logger/logMessage.html">logMessage</a>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void logInfo(String message) {
-  if (_verbose) {
-    final line = &#39;${_timestamp()} [INFO] $message&#39;;
-    debugPrint(&#39;${_timestamp()} $_blue[INFO] $_reset$message&#39;);
-    _append(line);
-  }
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">void logInfo(String message) =&gt; logMessage(message);</code></pre>
 </section>
 
 
@@ -104,7 +97,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

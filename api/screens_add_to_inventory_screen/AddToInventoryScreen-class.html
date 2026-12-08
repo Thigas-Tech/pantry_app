@@ -54,10 +54,8 @@
 
     
 <section class="desc markdown">
-  <p>A form screen for creating or editing an inventory item.</p>
-<p>Supports custom units and locations via a dialog prompt. When a <a href="../screens_add_to_inventory_screen/AddToInventoryScreen/product.html">product</a>
-is provided and no <a href="../screens_add_to_inventory_screen/AddToInventoryScreen/existingItem.html">existingItem</a> is set (create mode), the quantity and
-unit fields are pre-filled from the product's Open Food Facts data.</p>
+  <p>Form to add a product to the active pantry (quantity, unit, expiry,
+location) or to edit an existing item.</p>
 </section>
 
 
@@ -71,6 +69,7 @@ unit fields are pre-filled from the product's Open Food Facts data.</p>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
       <li>AddToInventoryScreen</li>
     </ul>
   </dd>
@@ -91,10 +90,10 @@ unit fields are pre-filled from the product's Open Food Facts data.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="AddToInventoryScreen.new" class="callable">
-          <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/AddToInventoryScreen.html">AddToInventoryScreen</a></span><span class="signature">({<span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-existingItem"><span class="type-annotation"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a>?</span> <span class="parameter-name">existingItem</span>, </span><span class="parameter" id="param-suggestedExpiry"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">suggestedExpiry</span>, </span><span class="parameter" id="param-product"><span class="type-annotation"><a href="../models_product/Product-class.html">Product</a>?</span> <span class="parameter-name">product</span></span>})</span>
+          <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/AddToInventoryScreen.html">AddToInventoryScreen</a></span><span class="signature">({<span class="parameter" id="-param-product"><span>required</span> <span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span>, </span><span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="-param-existing"><span class="type-annotation"><a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a>?</span> <span class="parameter-name">existing</span></span>})</span>
         </dt>
         <dd>
-          Creates an <a href="../screens_add_to_inventory_screen/AddToInventoryScreen-class.html">AddToInventoryScreen</a>.
+          Creates the screen for <code>product</code>, optionally editing <code>existing</code>.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -105,26 +104,14 @@ unit fields are pre-filled from the product's Open Food Facts data.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="barcode" class="property">
-  <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/barcode.html">barcode</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd>
-  The product barcode this inventory item belongs to.
-  <div class="features"><span class="feature">final</span></div>
-
-</dd>
-
-        <dt id="existingItem" class="property">
-  <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/existingItem.html">existingItem</a></span>
+        <dt id="existing" class="property">
+  <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/existing.html">existing</a></span>
   <span class="signature">&#8594; <a href="../models_inventory_item/InventoryItem-class.html">InventoryItem</a>?</span>
   
 
 </dt>
 <dd>
-  If provided, the form is in edit mode and pre-filled with this item.
+  The existing item when editing.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -138,18 +125,6 @@ unit fields are pre-filled from the product's Open Food Facts data.</p>
 <dd class="inherited">
   The hash code for this object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="inventoryId" class="property">
-  <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/inventoryId.html">inventoryId</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  
-
-</dt>
-<dd>
-  The ID of the inventory to add the item to (create mode).
-  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -167,13 +142,12 @@ unit fields are pre-filled from the product's Open Food Facts data.</p>
 
         <dt id="product" class="property">
   <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/product.html">product</a></span>
-  <span class="signature">&#8594; <a href="../models_product/Product-class.html">Product</a>?</span>
+  <span class="signature">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
   
 
 </dt>
 <dd>
-  The OFF product with quantity data used to pre-fill the amount and
-unit fields in create mode (when <a href="../screens_add_to_inventory_screen/AddToInventoryScreen/existingItem.html">existingItem</a> is null).
+  The product being added.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -190,18 +164,6 @@ unit fields in create mode (when <a href="../screens_add_to_inventory_screen/Add
 
 </dd>
 
-        <dt id="suggestedExpiry" class="property">
-  <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/suggestedExpiry.html">suggestedExpiry</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-  
-
-</dt>
-<dd>
-  A suggested expiry date in ISO 8601 format (YYYY-MM-DD).
-  <div class="features"><span class="feature">final</span></div>
-
-</dd>
-
     </dl>
   </section>
 
@@ -212,8 +174,8 @@ unit fields in create mode (when <a href="../screens_add_to_inventory_screen/Add
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
 
@@ -226,7 +188,7 @@ unit fields in create mode (when <a href="../screens_add_to_inventory_screen/Add
 
         <dt id="createState" class="callable">
   <span class="name"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen-class.html">AddToInventoryScreen</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_add_to_inventory_screen/AddToInventoryScreen-class.html">AddToInventoryScreen</a></span>&gt;</span></span>
   </span>
   
 
@@ -393,7 +355,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

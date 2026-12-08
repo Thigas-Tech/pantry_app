@@ -54,39 +54,8 @@
 
     
 <section class="desc markdown">
-  <p>Displays full product details and the associated inventory entries
-for the currently active pantry.</p>
-<p>This screen is reached after scanning a known barcode or tapping an
-inventory card on the home screen. It shows:</p>
-<ul>
-<li>Product image (if available), animated with a <a href="https://api.flutter.dev/flutter/widgets/Hero-class.html">Hero</a> transition.</li>
-<li>All nutritional information (per 100 g / 100 ml) presented in a styled
-<a href="https://api.flutter.dev/flutter/widgets/Table-class.html">Table</a> with alternating row colours.</li>
-<li>The ingredients list, collapsed by default.</li>
-<li>A list of existing inventory items for this product, scoped to the
-active pantry (managed via <a href="../providers_active_inventory_provider/activeInventoryProvider.html">activeInventoryProvider</a>).</li>
-<li>An "Add to Inventory" button that opens the <a href="../screens_add_to_inventory_screen/AddToInventoryScreen-class.html">AddToInventoryScreen</a>
-and creates the item inside the active pantry.</li>
-<li>A button in the app bar that opens the product’s page on Open Food Facts.</li>
-</ul>
-<h2 id="state">State</h2>
-<p>The screen is a <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a> because it manages inventory
-operations and the image service lifecycle. The inventory list is
-provided by <a href="../providers_inventory_for_barcode_provider/inventoryForBarcodeProvider.html">inventoryForBarcodeProvider</a>; after adding, editing, or
-deleting an item the provider family is invalidated so the list
-refreshes.</p>
-<h2 id="expiry-suggestions">Expiry suggestions</h2>
-<p>When adding a new item, the screen looks at the product’s <code>Product.category</code>
-and suggests a default expiry date:</p>
-<ul>
-<li><strong>Dairy</strong> → today + 7 days.</li>
-<li><strong>Bread</strong> → today + 3 days.</li>
-<li>Other categories → no suggestion (user picks manually).</li>
-</ul>
-<h2 id="notifications">Notifications</h2>
-<p>After an item is created or updated,
-expiry reminders are scheduled. When an item is
-deleted, the corresponding reminders are cancelled.</p>
+  <p>Product detail screen. Shows product info and allows adding the product
+to the active pantry or to the shopping list.</p>
 </section>
 
 
@@ -100,7 +69,8 @@ deleted, the corresponding reminders are cancelled.</p>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget-class.html">ConsumerWidget</a></li>
       <li>ProductDetailScreen</li>
     </ul>
   </dd>
@@ -121,10 +91,17 @@ deleted, the corresponding reminders are cancelled.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ProductDetailScreen.new" class="callable">
-          <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/ProductDetailScreen.html">ProductDetailScreen</a></span><span class="signature">({<span class="parameter" id="param-product"><span>required</span> <span class="type-annotation"><a href="../models_product/Product-class.html">Product</a></span> <span class="parameter-name">product</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/ProductDetailScreen.html">ProductDetailScreen</a></span><span class="signature">({<span class="parameter" id="-param-entry"><span>required</span> <span class="type-annotation"><a href="../models_inventory_entry/InventoryEntry-class.html">InventoryEntry</a>?</span> <span class="parameter-name">entry</span>, </span><span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Creates a <a href="../screens_product_detail_screen/ProductDetailScreen-class.html">ProductDetailScreen</a> for the given <code>product</code>.
+          Creates the screen from a joined inventory entry.
+            <div class="constructor-modifier features">const</div>
+        </dd>
+        <dt id="ProductDetailScreen.fromProduct" class="callable">
+          <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/ProductDetailScreen.fromProduct.html">ProductDetailScreen.fromProduct</a></span><span class="signature">({<span class="parameter" id="fromProduct-param-product"><span>required</span> <span class="type-annotation"><a href="../models_product/Product-class.html">Product</a>?</span> <span class="parameter-name">product</span>, </span><span class="parameter" id="fromProduct-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+        </dt>
+        <dd>
+          Creates the screen from a bare product (for example after a scan).
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -135,6 +112,18 @@ deleted, the corresponding reminders are cancelled.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="entry" class="property">
+  <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/entry.html">entry</a></span>
+  <span class="signature">&#8594; <a href="../models_inventory_entry/InventoryEntry-class.html">InventoryEntry</a>?</span>
+  
+
+</dt>
+<dd>
+  The joined entry, when opened from the home list.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -161,12 +150,12 @@ deleted, the corresponding reminders are cancelled.</p>
 
         <dt id="product" class="property">
   <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/product.html">product</a></span>
-  <span class="signature">&#8594; <a href="../models_product/Product-class.html">Product</a></span>
+  <span class="signature">&#8594; <a href="../models_product/Product-class.html">Product</a>?</span>
   
 
 </dt>
 <dd>
-  The product to display details for.
+  The bare product, when opened from the scanner.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -192,8 +181,21 @@ deleted, the corresponding reminders are cancelled.</p>
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
+        <dt id="build" class="callable">
+  <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/build.html">build</a></span><span class="signature">(<wbr><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="build-param-ref"><span class="type-annotation"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/WidgetRef-class.html">WidgetRef</a></span> <span class="parameter-name">ref</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Describes the part of the user interface represented by this widget.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
@@ -205,16 +207,16 @@ deleted, the corresponding reminders are cancelled.</p>
 
 </dd>
 
-        <dt id="createState" class="callable">
-  <span class="name"><a href="../screens_product_detail_screen/ProductDetailScreen/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_product_detail_screen/ProductDetailScreen-class.html">ProductDetailScreen</a></span>&gt;</span></span>
+        <dt id="createState" class="callable inherited">
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerWidget/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; _ConsumerState</span>
   </span>
   
 
 </dt>
-<dd>
+<dd class="inherited">
   Creates the mutable state for this widget at a given location in the tree.
-  <div class="features"><span class="feature">override</span></div>
+  <div class="features"><span class="feature">inherited</span></div>
 
 </dd>
 
@@ -374,7 +376,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

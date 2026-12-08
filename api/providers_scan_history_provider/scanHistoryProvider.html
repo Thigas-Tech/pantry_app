@@ -54,29 +54,23 @@
 
         <section class="multi-line-signature">
           
-  <div>
-    <ol class="annotation-list">
-        <li>@ProviderFor.new(ScanHistory)</li>
-    </ol>
-  </div>
-          <a href="../providers_scan_history_provider/ScanHistoryProvider-class.html">ScanHistoryProvider</a>
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/FutureProvider-class.html">FutureProvider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a></span>&gt;</span></span>&gt;</span>
           <span class="name ">scanHistoryProvider</span>
           <div class="features"><span class="feature">final</span></div>
 
         </section>
         
 <section class="desc markdown">
-  <p>Notifier that exposes the recent-scan history and its mutations.</p>
-<p>The history is a bounded list of the latest successful scans (capped by
-<a href="../database_scan_history_dao/ScanHistoryDao/defaultKeepCount-constant.html">ScanHistoryDao.defaultKeepCount</a>). Recording is delegated here so that
-the scanner and the UI share a single refresh path.</p>
+  <p>Lists the most recently scanned barcodes. Invalidate after each scan.</p>
 </section>
 
         
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@ProviderFor(ScanHistory)
-final scanHistoryProvider = ScanHistoryProvider._();</code></pre>
+  <pre class="language-dart"><code class="language-dart">final scanHistoryProvider = FutureProvider&lt;List&lt;ScanHistoryEntry&gt;&gt;((ref) async {
+  final db = await ref.watch(databaseProvider.future);
+  return ref.watch(scanHistoryDaoProvider).listRecent(db);
+});</code></pre>
 </section>
 
 
@@ -104,7 +98,7 @@ final scanHistoryProvider = ScanHistoryProvider._();</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

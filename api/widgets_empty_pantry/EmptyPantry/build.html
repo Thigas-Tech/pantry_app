@@ -110,26 +110,28 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
   final l10n = AppLocalizations.of(context)!;
-
   return Center(
     child: Padding(
       padding: const EdgeInsets.all(32),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.kitchen, size: 80, color: Colors.grey.shade400),
-          const SizedBox(height: 24),
+          Icon(
+            Icons.inventory_2_outlined,
+            size: 72,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(height: 16),
           Text(
             l10n.emptyPantryTitle,
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: Theme.of(context).textTheme.titleLarge,
+            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          Text(l10n.emptyPantrySubtitle),
-          const SizedBox(height: 24),
-          ElevatedButton.icon(
-            onPressed: onScan,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.scanFirstProduct),
+          Text(
+            l10n.emptyPantrySubtitle,
+            style: Theme.of(context).textTheme.bodyMedium,
+            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -163,7 +165,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

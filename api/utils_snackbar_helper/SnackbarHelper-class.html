@@ -54,17 +54,8 @@
 
     
 <section class="desc markdown">
-  <p>A thin wrapper around <a href="https://api.flutter.dev/flutter/material/ScaffoldMessenger-class.html">ScaffoldMessenger</a> that shows styled snackbars.</p>
-<p>Every method displays a floating snackbar with rounded corners, a leading
-icon that matches the severity level, and a <strong>short auto-dismiss duration</strong>.
-Info, warning, and error snackbars disappear after 3 seconds <strong>without any
-user interaction</strong>. The undo snackbar stays for 5 seconds to give the user
-time to tap the undo action, and then dismisses automatically.</p>
-<p>To ensure snackbars survive route transitions (e.g., when shown right
-before popping a page), assign a <a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html">GlobalKey&lt;ScaffoldMessengerState&gt;</a> to
-<a href="../utils_snackbar_helper/SnackbarHelper/messengerKey.html">messengerKey</a> and pass the same key to
-<a href="https://api.flutter.dev/flutter/material/MaterialApp/scaffoldMessengerKey.html">MaterialApp.scaffoldMessengerKey</a>. The helper will then use the root
-messenger rather than the current route's messenger.</p>
+  <p>Centralized snackbar helper: every user-facing feedback goes through here
+so styling and duration stay consistent.</p>
 </section>
 
 
@@ -159,27 +150,23 @@ messenger rather than the current route's messenger.</p>
     </dl>
   </section>
     
-  <section class="summary offset-anchor" id="static-properties">
-    <h2>Static Properties</h2>
-    <dl class="properties">
-        <dt id="messengerKey" class="property">
-  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/messengerKey.html">messengerKey</a></span>
-  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html">GlobalKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/material/ScaffoldMessengerState-class.html">ScaffoldMessengerState</a></span>&gt;</span>?</span>
-  
-
-</dt>
-<dd>
-  A global key for the root scaffold messenger.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
-
-</dd>
-
-    </dl>
-  </section>
     
   <section class="summary offset-anchor" id="static-methods">
     <h2>Static Methods</h2>
     <dl class="callables">
+        <dt id="show" class="callable">
+  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/show.html">show</a></span><span class="signature">(<wbr><span class="parameter" id="show-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="show-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows a plain informational snackbar.
+  
+
+</dd>
+
         <dt id="showError" class="callable">
   <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/showError.html">showError</a></span><span class="signature">(<wbr><span class="parameter" id="showError-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showError-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -188,47 +175,22 @@ messenger rather than the current route's messenger.</p>
 
 </dt>
 <dd>
-  Shows an error snackbar (red) that auto-dismisses after 3 seconds.
+  Shows an error snackbar.
   
 
 </dd>
 
-        <dt id="showInfo" class="callable">
-  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/showInfo.html">showInfo</a></span><span class="signature">(<wbr><span class="parameter" id="showInfo-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showInfo-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
+        <dt id="showWithAction" class="callable">
+  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/showWithAction.html">showWithAction</a></span><span class="signature">(<wbr><span class="parameter" id="showWithAction-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showWithAction-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, {</span><span class="parameter" id="showWithAction-param-actionLabel"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">actionLabel</span>, </span><span class="parameter" id="showWithAction-param-onAction"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">onAction</span>, </span><span class="parameter" id="showWithAction-param-duration"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">duration</span> = <span class="default-value">const Duration(seconds: 4)</span></span>})
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
 
 </dt>
 <dd>
-  Shows an informational snackbar (blue) that auto-dismisses after 3 seconds
-  
-
-</dd>
-
-        <dt id="showUndo" class="callable">
-  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/showUndo.html">showUndo</a></span><span class="signature">(<wbr><span class="parameter" id="showUndo-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showUndo-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showUndo-param-onUndo"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">onUndo</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
-  
-
-</dt>
-<dd>
-  Shows an info snackbar with an <strong>undo</strong> action, auto-dismissing after
-5 seconds.
-  
-
-</dd>
-
-        <dt id="showWarning" class="callable">
-  <span class="name"><a href="../utils_snackbar_helper/SnackbarHelper/showWarning.html">showWarning</a></span><span class="signature">(<wbr><span class="parameter" id="showWarning-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showWarning-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
-  
-
-</dt>
-<dd>
-  Shows a warning snackbar (amber) that auto-dismisses after 3 seconds.
+  Shows a snackbar with an action (for example Undo after a destructive
+action). The snackbar stays visible until the action is pressed or the
+duration elapses.
   
 
 </dd>
@@ -260,7 +222,7 @@ messenger rather than the current route's messenger.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

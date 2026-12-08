@@ -55,7 +55,7 @@
     <section class="multi-line-signature">
         
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span>
-<span class="name ">parseExpiryDate</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="parseExpiryDate-param-dateString"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">dateString</span></span></li>
+<span class="name ">parseExpiryDate</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="parseExpiryDate-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">raw</span></span></li>
 </ol>)
 
         
@@ -63,17 +63,19 @@
     </section>
     
 <section class="desc markdown">
-  <p>Parses an ISO-8601 date string (e.g. '2026-07-15') to a <a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>.</p>
-<p>Returns null if the string is null, empty, or cannot be parsed.</p>
+  <p>Parses an ISO-8601 date string (yyyy-MM-dd) into a <a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a> at midnight
+local time, or null when the string is empty or malformed.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">DateTime? parseExpiryDate(String? dateString) {
-  if (dateString == null || dateString.isEmpty) return null;
-  return DateTime.tryParse(dateString);
+  <pre class="language-dart"><code class="language-dart">DateTime? parseExpiryDate(String? raw) {
+  if (raw == null || raw.isEmpty) return null;
+  final parsed = DateTime.tryParse(raw);
+  if (parsed == null) return null;
+  return DateTime(parsed.year, parsed.month, parsed.day);
 }</code></pre>
 </section>
 
@@ -101,7 +103,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

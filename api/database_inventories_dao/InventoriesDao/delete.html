@@ -54,8 +54,8 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-<span class="name ">delete</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span></li>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">delete</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span></li>
 <li><span class="parameter" id="delete-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span></li>
 </ol>)
 
@@ -64,71 +64,21 @@
     </section>
     
 <section class="desc markdown">
-  <p>Deletes the inventory with the given <code>id</code> and all its items.</p>
-<p>Also deletes the inventory's recipes, their ingredients, and their
-history, mirroring item-delete semantics. Shopping list items for
-that inventory are kept but lose their inventory reference, matching
-the ON DELETE SET NULL intent of the shopping_list FK.</p>
-<p>Price rows are intentionally NOT deleted — they are barcode observations
-that remain useful if the product is re-added to another pantry. Foreign
-key enforcement is temporarily disabled so the no-action
-prices.inventory_id FK does not block the parent delete (mirrors
-clearCachedProducts). All deletions run inside a single transaction.</p>
+  <p>Deletes a pantry and all of its inventory and shopping list rows.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; delete(Database db, int id) async {
-  await db.execute(&#39;PRAGMA foreign_keys = OFF&#39;);
-  try {
-    await db.transaction((txn) async {
-      final recipeRows = await txn.query(
-        &#39;recipes&#39;,
-        columns: [&#39;id&#39;],
-        where: &#39;inventory_id = ?&#39;,
-        whereArgs: [id],
-      );
-      final recipeIds = recipeRows
-          .map((r) =&gt; r[&#39;id&#39;] as int?)
-          .whereType&lt;int&gt;()
-          .toList();
-      if (recipeIds.isNotEmpty) {
-        final placeholders = recipeIds.map((_) =&gt; &#39;?&#39;).join(&#39;,&#39;);
-        await txn.delete(
-          &#39;recipe_history&#39;,
-          where: &#39;recipe_id IN ($placeholders)&#39;,
-          whereArgs: recipeIds,
-        );
-        await txn.delete(
-          &#39;recipe_ingredients&#39;,
-          where: &#39;recipe_id IN ($placeholders)&#39;,
-          whereArgs: recipeIds,
-        );
-        await txn.delete(
-          &#39;recipes&#39;,
-          where: &#39;inventory_id = ?&#39;,
-          whereArgs: [id],
-        );
-      }
-
-      await txn.update(
-        &#39;shopping_list&#39;,
-        {&#39;inventory_id&#39;: null},
-        where: &#39;inventory_id = ?&#39;,
-        whereArgs: [id],
-      );
-      await txn.delete(
-        &#39;inventory&#39;,
-        where: &#39;inventory_id = ?&#39;,
-        whereArgs: [id],
-      );
-      await txn.delete(&#39;inventories&#39;, where: &#39;id = ?&#39;, whereArgs: [id]);
-    });
-  } finally {
-    await db.execute(&#39;PRAGMA foreign_keys = ON&#39;);
-  }
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; delete(DatabaseExecutor db, int id) async {
+  await db.delete(&#39;inventory&#39;, where: &#39;inventory_id = ?&#39;, whereArgs: [id]);
+  await db.delete(
+    &#39;shopping_list&#39;,
+    where: &#39;inventory_id = ?&#39;,
+    whereArgs: [id],
+  );
+  await db.delete(&#39;inventories&#39;, where: &#39;id = ?&#39;, whereArgs: [id]);
 }</code></pre>
 </section>
 
@@ -157,7 +107,7 @@ clearCachedProducts). All deletions run inside a single transaction.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

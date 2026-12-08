@@ -59,7 +59,7 @@
   <section id="getter">
     <section class="multi-line-signature">
       
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span>&gt;</span></span>
+      <span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/Database-class.html">Database</a></span>&gt;</span></span>
       get
       <span class="name ">database</span>
       
@@ -67,15 +67,17 @@
     </section>
     
 <section class="desc markdown">
-  <p>The lazily-opened database instance, with in-flight dedup so several
-concurrent first accesses share a single open.</p>
+  <p>The open database, creating it on first access.</p>
 </section>
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;Database&gt; get database {
-  return _databaseFuture ??= _initDatabase();
+  <pre class="language-dart"><code class="language-dart">Future&lt;Database&gt; get database async {
+  final db = _database;
+  if (db != null &amp;&amp; db.isOpen) return db;
+  _database = await _initDatabase();
+  return _database!;
 }</code></pre>
 </section>
 
@@ -106,7 +108,7 @@ concurrent first accesses share a single open.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

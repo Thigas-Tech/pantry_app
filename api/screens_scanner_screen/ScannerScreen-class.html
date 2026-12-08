@@ -54,14 +54,8 @@
 
     
 <section class="desc markdown">
-  <p>A unified input screen for barcodes.</p>
-<p>Offers two modes:</p>
-<ul>
-<li>Camera scanner via <a href="../widgets_scanner_camera_view/ScannerCameraView-class.html">ScannerCameraView</a> for barcodes.</li>
-<li>Manual barcode text entry.</li>
-</ul>
-<p>Automatically navigates to <a href="../screens_product_detail_screen/ProductDetailScreen-class.html">ProductDetailScreen</a> when a barcode is
-successfully resolved via <a href="../providers_scanner_providers/scannerCameraProvider.html">scannerCameraProvider</a>.</p>
+  <p>Full-screen barcode scanner. On a successful scan it looks the product
+up (cache first, then OFF when online) and opens its detail screen.</p>
 </section>
 
 
@@ -75,7 +69,7 @@ successfully resolved via <a href="../providers_scanner_providers/scannerCameraP
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
       <li>ScannerScreen</li>
     </ul>
   </dd>
@@ -96,10 +90,10 @@ successfully resolved via <a href="../providers_scanner_providers/scannerCameraP
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ScannerScreen.new" class="callable">
-          <span class="name"><a href="../screens_scanner_screen/ScannerScreen/ScannerScreen.html">ScannerScreen</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_scanner_screen/ScannerScreen/ScannerScreen.html">ScannerScreen</a></span><span class="signature">({<span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Creates a <a href="../screens_scanner_screen/ScannerScreen-class.html">ScannerScreen</a> widget.
+          Creates the scanner screen.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -156,7 +150,7 @@ successfully resolved via <a href="../providers_scanner_providers/scannerCameraP
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
@@ -170,7 +164,7 @@ successfully resolved via <a href="../providers_scanner_providers/scannerCameraP
 
         <dt id="createState" class="callable">
   <span class="name"><a href="../screens_scanner_screen/ScannerScreen/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_scanner_screen/ScannerScreen-class.html">ScannerScreen</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_scanner_screen/ScannerScreen-class.html">ScannerScreen</a></span>&gt;</span></span>
   </span>
   
 
@@ -337,7 +331,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

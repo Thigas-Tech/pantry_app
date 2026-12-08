@@ -53,51 +53,26 @@
 </h1></div>
 
     
-
-    
+      <section class="multi-line-signature">
         
-  <section id="getter">
-    <section class="multi-line-signature">
-      
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-      get
-      <span class="name ">source</span>
-      <div class="features"><span class="feature">inherited</span></div>
+        <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>
+        <span class="name ">source</span>
+        <div class="features"><span class="feature">final</span></div>
 
-    </section>
-    
+      </section>
+      
 <section class="desc markdown">
-  <p>The origin of this product record.</p>
-<ul>
-<li>'api' — fetched from Open Food Facts (can be safely flushed and
-re-fetched).</li>
-<li>'manual' — entered by the user via the add-product screen
-(must never be deleted by a cache flush).</li>
-</ul>
-<p>Defaults to 'api' because most products come from the OFF
-integration. The add-product screen overrides it to
-'manual'.</p>
+  <p>Where this product came from: 'api' (Open Food Facts) or 'manual'.</p>
 </section>
 
-    
+      
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String? get nutriscoreNotApplicableCategory;&#47;&#47;&#47; The origin of this product record.
-&#47;&#47;&#47;
-&#47;&#47;&#47; - &#39;api&#39; — fetched from Open Food Facts (can be safely flushed and
-&#47;&#47;&#47;   re-fetched).
-&#47;&#47;&#47; - &#39;manual&#39; — entered by the user via the add-product screen
-&#47;&#47;&#47;   (must never be deleted by a cache flush).
-&#47;&#47;&#47;
-&#47;&#47;&#47; Defaults to &#39;api&#39; because most products come from the OFF
-&#47;&#47;&#47; integration. The add-product screen overrides it to
-&#47;&#47;&#47; &#39;manual&#39;.
-String get source;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final String source;</code></pre>
 </section>
 
-  </section>
 
-
+    
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
@@ -122,7 +97,7 @@ String get source;</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

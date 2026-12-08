@@ -54,37 +54,23 @@
 
         <section class="multi-line-signature">
           
-  <div>
-    <ol class="annotation-list">
-        <li>@ProviderFor.new(database)</li>
-    </ol>
-  </div>
-          <a href="../providers_database_provider/DatabaseProvider-class.html">DatabaseProvider</a>
+          <a href="https://pub.dev/documentation/riverpod/3.1.0/riverpod/FutureProvider-class.html">FutureProvider</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/Database-class.html">Database</a></span>&gt;</span>
           <span class="name ">databaseProvider</span>
           <div class="features"><span class="feature">final</span></div>
 
         </section>
         
 <section class="desc markdown">
-  <p>Provides the singleton <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> instance to the widget tree.</p>
-<p>Because <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> is already a singleton (factory constructor),
-this provider simply returns that same instance. It is registered as a
-plain <a href="https://pub.dev/documentation/riverpod/3.3.2/riverpod/Provider-class.html">Provider</a> (not a FutureProvider) because the database is lazily
-initialised on first access and does not require asynchronous setup
-before the UI can render.</p>
-<h2 id="usage">Usage</h2>
-<ul>
-<li>ref.watch(databaseProvider) in widgets that need access to the
-database (usually via repository providers).</li>
-<li>ref.read(databaseProvider) in async callbacks.</li>
-</ul>
+  <p>Provides the open <a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/Database-class.html">Database</a>. Reads invalidate this to reload data.</p>
 </section>
 
         
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@ProviderFor(database)
-final databaseProvider = DatabaseProvider._();</code></pre>
+  <pre class="language-dart"><code class="language-dart">final databaseProvider = FutureProvider&lt;Database&gt;((ref) async {
+  final helper = ref.watch(databaseHelperProvider);
+  return helper.database;
+});</code></pre>
 </section>
 
 
@@ -112,7 +98,7 @@ final databaseProvider = DatabaseProvider._();</code></pre>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

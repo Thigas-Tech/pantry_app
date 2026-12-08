@@ -54,41 +54,20 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ScanHistoryEntry</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span></li>
-<li><span class="parameter" id="param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span></li>
-<li><span class="parameter" id="param-scannedAt"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">scannedAt</span>, </span></li>
-<li><span class="parameter" id="param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">id</span>, </span></li>
-<li><span class="parameter" id="param-imageUrl"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">imageUrl</span>, </span></li>
+      <span class="name ">ScanHistoryEntry</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span></li>
+<li><span class="parameter" id="-param-scannedAt"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">scannedAt</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates a <a href="../../models_scan_history_entry/ScanHistoryEntry-class.html">ScanHistoryEntry</a>.</p>
-<p><code>barcode</code>, <code>name</code>, and <code>scannedAt</code> are required. <code>imageUrl</code> defaults to
-null for products without an image. <code>id</code> is the auto-generated primary
-key from the scan_history table and is null before insertion.</p>
+  <p>Creates a scan history entry.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const factory ScanHistoryEntry({
-  &#47;&#47;&#47; The scanned product&#39;s barcode or PLU code.
-  required String barcode,
-
-  &#47;&#47;&#47; The product name known at scan time.
-  required String name,
-
-  &#47;&#47;&#47; Epoch millis timestamp of when the scan happened.
-  required int scannedAt,
-
-  &#47;&#47;&#47; Auto-increment primary key from the scan_history table.
-  int? id,
-
-  &#47;&#47;&#47; Optional product image URL for display in recent-scans lists.
-  String? imageUrl,
-}) = _ScanHistoryEntry;</code></pre>
+  <pre class="language-dart"><code class="language-dart">const ScanHistoryEntry({required this.barcode, required this.scannedAt});</code></pre>
 </section>
 
 
@@ -116,7 +95,7 @@ key from the scan_history table and is null before insertion.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

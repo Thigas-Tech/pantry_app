@@ -54,18 +54,8 @@
 
     
 <section class="desc markdown">
-  <p>The root shell that holds the <a href="https://api.flutter.dev/flutter/material/NavigationBar-class.html">NavigationBar</a> and switches between
-the main app screens.</p>
-<p>Tabs:</p>
-<ul>
-<li><strong>Home</strong> — inventory dashboard with grouping by expiry status.</li>
-<li><strong>Recipes</strong> — saved recipes.</li>
-<li><strong>Stats</strong> — statistics (coming soon).</li>
-<li><strong>List</strong> — shopping list of items to buy.</li>
-<li><strong>Settings</strong> — application preferences.</li>
-</ul>
-<p>Uses a <a href="https://api.flutter.dev/flutter/widgets/PageView-class.html">PageView</a> so that users can swipe horizontally between tabs.
-Each tab uses <a href="https://api.flutter.dev/flutter/widgets/AutomaticKeepAliveClientMixin-mixin.html">AutomaticKeepAliveClientMixin</a> to preserve its state.</p>
+  <p>The main navigation shell with a bottom navigation bar:
+Pantry, Scan, Shopping and Settings.</p>
 </section>
 
 
@@ -79,7 +69,7 @@ Each tab uses <a href="https://api.flutter.dev/flutter/widgets/AutomaticKeepAliv
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
-        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
+        <li><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget-class.html">ConsumerStatefulWidget</a></li>
       <li>PantryShell</li>
     </ul>
   </dd>
@@ -100,10 +90,10 @@ Each tab uses <a href="https://api.flutter.dev/flutter/widgets/AutomaticKeepAliv
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="PantryShell.new" class="callable">
-          <span class="name"><a href="../screens_pantry_shell/PantryShell/PantryShell.html">PantryShell</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../screens_pantry_shell/PantryShell/PantryShell.html">PantryShell</a></span><span class="signature">({<span class="parameter" id="-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Creates a <a href="../screens_pantry_shell/PantryShell-class.html">PantryShell</a> widget.
+          Creates the shell.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -160,7 +150,7 @@ Each tab uses <a href="https://api.flutter.dev/flutter/widgets/AutomaticKeepAliv
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerStatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; ConsumerStatefulElement</span>
   </span>
   
@@ -174,7 +164,7 @@ Each tab uses <a href="https://api.flutter.dev/flutter/widgets/AutomaticKeepAliv
 
         <dt id="createState" class="callable">
   <span class="name"><a href="../screens_pantry_shell/PantryShell/createState.html">createState</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.3.2/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_pantry_shell/PantryShell-class.html">PantryShell</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ConsumerState-class.html">ConsumerState</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../screens_pantry_shell/PantryShell-class.html">PantryShell</a></span>&gt;</span></span>
   </span>
   
 
@@ -341,7 +331,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

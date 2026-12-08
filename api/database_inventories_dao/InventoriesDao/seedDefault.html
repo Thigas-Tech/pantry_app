@@ -54,8 +54,8 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-<span class="name ">seedDefault</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="seedDefault-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span></li>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">seedDefault</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="seedDefault-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span></li>
 </ol>)
 
       
@@ -63,19 +63,23 @@
     </section>
     
 <section class="desc markdown">
-  <p>Seeds the default "Home" inventory.</p>
+  <p>Seeds the default 'Home' pantry when the table is empty.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;int&gt; seedDefault(DatabaseExecutor db) {
-  logInfo(&#39;Creating default &quot;Home&quot; inventory&#39;);
-  return db.insert(&#39;inventories&#39;, {
-    &#39;name&#39;: &#39;Home&#39;,
-    &#39;created_at&#39;: DateTime.now().millisecondsSinceEpoch,
-  });
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; seedDefault(DatabaseExecutor db) async {
+  final count = Sqflite.firstIntValue(
+    await db.rawQuery(&#39;SELECT COUNT(*) FROM inventories&#39;),
+  )!;
+  if (count == 0) {
+    await db.insert(&#39;inventories&#39;, {
+      &#39;name&#39;: &#39;Home&#39;,
+      &#39;created_at&#39;: DateTime.now().millisecondsSinceEpoch,
+    });
+  }
 }</code></pre>
 </section>
 
@@ -104,7 +108,7 @@
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

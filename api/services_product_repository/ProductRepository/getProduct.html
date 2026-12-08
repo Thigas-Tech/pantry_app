@@ -54,9 +54,9 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../models_product/Product-class.html">Product</a></span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../models_product/Product-class.html">Product</a>?</span>&gt;</span></span>
 <span class="name ">getProduct</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="getProduct-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, {</span></li>
-<li><span class="parameter" id="getProduct-param-languageCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">languageCode</span>, </span></li>
+<li><span class="parameter" id="getProduct-param-online"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">online</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
 
       
@@ -64,27 +64,38 @@
     </section>
     
 <section class="desc markdown">
-  <p>Returns a <a href="../../models_product/Product-class.html">Product</a> for the given <code>barcode</code>, either from cache or from
-the remote API.</p>
-<p>Concurrent calls for the same <code>barcode</code> share one in-flight lookup
-instead of issuing duplicate network requests.</p>
-<p>Throws <a href="../../services_exceptions/ProductNotFoundException-class.html">ProductNotFoundException</a> if the barcode is unknown to all
-sources. Throws <a href="../../services_exceptions/FetchFailedException-class.html">FetchFailedException</a> on network errors when no
-cache exists.</p>
+  <p>Returns the product for <code>barcode</code>, using the cache when fresh and
+fetching from OFF when missing or stale and <code>online</code> is true.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;Product&gt; getProduct(String barcode, {String? languageCode}) {
-  final inFlight = _getProductInFlight[barcode];
-  if (inFlight != null) return inFlight;
-  final future = _getProductImpl(barcode, languageCode);
-  _getProductInFlight[barcode] = future;
-  return future.whenComplete(() {
-    final _ = _getProductInFlight.remove(barcode);
-  });
+  <pre class="language-dart"><code class="language-dart">Future&lt;Product?&gt; getProduct(String barcode, {bool online = true}) async {
+  final db = await _db.database;
+  final cached = await _productDao.getByBarcode(db, barcode);
+  final now = DateTime.now().millisecondsSinceEpoch;
+  final fresh =
+      cached != null &amp;&amp;
+      (cached.source == &#39;manual&#39; ||
+          (cached.lastSynced != null &amp;&amp;
+              now - cached.lastSynced! &lt; staleAfterMillis));
+  if (fresh) {
+    logInfo(&#39;Product cache hit for $barcode&#39;);
+    return cached;
+  }
+  if (!online) {
+    logInfo(&#39;Offline: returning cached product for $barcode (may be stale)&#39;);
+    return cached;
+  }
+  logInfo(&#39;Fetching product $barcode from Open Food Facts&#39;);
+  final remote = await _off.fetchProduct(barcode);
+  if (remote != null) {
+    await _productDao.upsert(db, remote);
+    return remote;
+  }
+  return cached;
 }</code></pre>
 </section>
 
@@ -113,7 +124,7 @@ cache exists.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

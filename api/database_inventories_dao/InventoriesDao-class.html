@@ -54,9 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>Data-access layer for the inventories table (named pantries).</p>
-<p>All methods receive a <a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a> instance so they can be used
-independently of <a href="../database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> in tests.</p>
+  <p>CRUD operations for the inventories table (named pantries).</p>
 </section>
 
 
@@ -69,7 +67,7 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
           <span class="name"><a href="../database_inventories_dao/InventoriesDao/InventoriesDao.html">InventoriesDao</a></span><span class="signature">()</span>
         </dt>
         <dd>
-          Creates an <a href="../database_inventories_dao/InventoriesDao-class.html">InventoriesDao</a>.
+          Creates the DAO.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -114,40 +112,53 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="create" class="callable">
-  <span class="name"><a href="../database_inventories_dao/InventoriesDao/create.html">create</a></span><span class="signature">(<wbr><span class="parameter" id="create-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="create-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/create.html">create</a></span><span class="signature">(<wbr><span class="parameter" id="create-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="create-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Creates a new inventory (pantry) with the given <code>name</code>.
+  Creates a pantry and returns its id.
   
 
 </dd>
 
         <dt id="delete" class="callable">
-  <span class="name"><a href="../database_inventories_dao/InventoriesDao/delete.html">delete</a></span><span class="signature">(<wbr><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="delete-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/delete.html">delete</a></span><span class="signature">(<wbr><span class="parameter" id="delete-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="delete-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Deletes the inventory with the given <code>id</code> and all its items.
+  Deletes a pantry and all of its inventory and shopping list rows.
   
 
 </dd>
 
-        <dt id="list" class="callable">
-  <span class="name"><a href="../database_inventories_dao/InventoriesDao/list.html">list</a></span><span class="signature">(<wbr><span class="parameter" id="list-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
+        <dt id="getById" class="callable">
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/getById.html">getById</a></span><span class="signature">(<wbr><span class="parameter" id="getById-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="getById-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_pantry/Pantry-class.html">Pantry</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns all inventories with their item count, ordered by creation time.
+  Returns the pantry with <code>id</code>, or null when it does not exist.
+  
+
+</dd>
+
+        <dt id="listAll" class="callable">
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/listAll.html">listAll</a></span><span class="signature">(<wbr><span class="parameter" id="listAll-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../models_pantry/Pantry-class.html">Pantry</a></span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns all pantries ordered by creation.
   
 
 </dd>
@@ -166,27 +177,27 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
 </dd>
 
         <dt id="rename" class="callable">
-  <span class="name"><a href="../database_inventories_dao/InventoriesDao/rename.html">rename</a></span><span class="signature">(<wbr><span class="parameter" id="rename-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/Database-class.html">Database</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="rename-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="rename-param-newName"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">newName</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/rename.html">rename</a></span><span class="signature">(<wbr><span class="parameter" id="rename-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span>, </span><span class="parameter" id="rename-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="rename-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Renames the inventory with the given <code>id</code>.
+  Renames a pantry.
   
 
 </dd>
 
         <dt id="seedDefault" class="callable">
-  <span class="name"><a href="../database_inventories_dao/InventoriesDao/seedDefault.html">seedDefault</a></span><span class="signature">(<wbr><span class="parameter" id="seedDefault-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.11/sqlite_api/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  <span class="name"><a href="../database_inventories_dao/InventoriesDao/seedDefault.html">seedDefault</a></span><span class="signature">(<wbr><span class="parameter" id="seedDefault-param-db"><span class="type-annotation"><a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/DatabaseExecutor-class.html">DatabaseExecutor</a></span> <span class="parameter-name">db</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/flutter_test/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Seeds the default "Home" inventory.
+  Seeds the default 'Home' pantry when the table is empty.
   
 
 </dd>
@@ -254,7 +265,7 @@ independently of <a href="../database_database_helper/DatabaseHelper-class.html"
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

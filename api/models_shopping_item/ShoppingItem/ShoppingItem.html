@@ -54,68 +54,35 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ShoppingItem</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span></li>
-<li><span class="parameter" id="param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">barcode</span>, </span></li>
-<li><span class="parameter" id="param-quantity"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(1.0)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">quantity</span>, </span></li>
-<li><span class="parameter" id="param-unit"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(&#39;pieces&#39;)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">unit</span>, </span></li>
-<li><span class="parameter" id="param-isPurchased"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(false)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isPurchased</span>, </span></li>
-<li><span class="parameter" id="param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">id</span>, </span></li>
-<li><span class="parameter" id="param-inventoryId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inventoryId</span>, </span></li>
-<li><span class="parameter" id="param-dateAdded"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">dateAdded</span>, </span></li>
-<li><span class="parameter" id="param-datePurchased"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">datePurchased</span>, </span></li>
-<li><span class="parameter" id="param-expiryDate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">expiryDate</span>, </span></li>
-<li><span class="parameter" id="param-sortOrder"><span>@<a href="https://pub.dev/documentation/freezed_annotation/3.1.0/freezed_annotation/Default/Default.html">Default</a>(0)</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">sortOrder</span>, </span></li>
+      <span class="name ">ShoppingItem</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="-param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">id</span>, </span></li>
+<li><span class="parameter" id="-param-inventoryId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">inventoryId</span>, </span></li>
+<li><span class="parameter" id="-param-label"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span>, </span></li>
+<li><span class="parameter" id="-param-barcode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">barcode</span>, </span></li>
+<li><span class="parameter" id="-param-quantity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">quantity</span> = <span class="default-value">1</span>, </span></li>
+<li><span class="parameter" id="-param-unit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">unit</span> = <span class="default-value">&#39;pieces&#39;</span>, </span></li>
+<li><span class="parameter" id="-param-purchased"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">purchased</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="-param-sortOrder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">sortOrder</span> = <span class="default-value">0</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Creates a <a href="../../models_shopping_item/ShoppingItem-class.html">ShoppingItem</a>.</p>
-<p>Only <code>name</code> is required; <code>barcode</code> is set when linking to an
-existing product.</p>
+  <p>Creates a shopping item.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const factory ShoppingItem({
-  &#47;&#47;&#47; Free-form product name or the linked product&#39;s name.
-  required String name,
-
-  &#47;&#47;&#47; The linked product barcode, or null for free-text items.
-  String? barcode,
-
-  &#47;&#47;&#47; Desired quantity to purchase. Defaults to 1.0.
-  @Default(1.0) double quantity,
-
-  &#47;&#47;&#47; Unit for [quantity] (e.g. &#39;pieces&#39;, &#39;g&#39;, &#39;ml&#39;).
-  @Default(&#39;pieces&#39;) String unit,
-
-  &#47;&#47;&#47; Whether this item has been purchased.
-  @Default(false) bool isPurchased,
-
-  &#47;&#47;&#47; Auto-increment primary key.
-  int? id,
-
-  &#47;&#47;&#47; Target pantry for move-to-inventory, or null if not set.
-  int? inventoryId,
-
-  &#47;&#47;&#47; Epoch timestamp (milliseconds since Unix epoch) of when the item
-  &#47;&#47;&#47; was added to the shopping list.
-  int? dateAdded,
-
-  &#47;&#47;&#47; Epoch timestamp (milliseconds since Unix epoch) of when the item
-  &#47;&#47;&#47; was marked as purchased.
-  int? datePurchased,
-
-  &#47;&#47;&#47; Optional expiry date in ISO 8601 format (YYYY-MM-DD), mirroring
-  &#47;&#47;&#47; [InventoryItem.expiryDate]. Captured for market trip items so it can
-  &#47;&#47;&#47; be carried into the pantry when the trip is finished.
-  String? expiryDate,
-
-  &#47;&#47;&#47; Manual ordering position for pending items. Defaults to 0.
-  @Default(0) double sortOrder,
-}) = _ShoppingItem;</code></pre>
+  <pre class="language-dart"><code class="language-dart">const ShoppingItem({
+  required this.id,
+  required this.inventoryId,
+  required this.label,
+  this.barcode,
+  this.quantity = 1,
+  this.unit = &#39;pieces&#39;,
+  this.purchased = false,
+  this.sortOrder = 0,
+});</code></pre>
 </section>
 
 
@@ -143,7 +110,7 @@ existing product.</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>

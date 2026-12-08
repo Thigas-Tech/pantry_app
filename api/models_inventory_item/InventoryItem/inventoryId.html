@@ -53,43 +53,26 @@
 </h1></div>
 
     
-
-    
+      <section class="multi-line-signature">
         
-  <section id="getter">
-    <section class="multi-line-signature">
-      
-  <div>
-    <ol class="annotation-list">
-        <li>@<a href="https://pub.dev/documentation/json_annotation/4.12.0/json_annotation/JsonKey/JsonKey.html">JsonKey</a>(name: &#39;inventory_id&#39;)</li>
-    </ol>
-  </div>
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-      get
-      <span class="name ">inventoryId</span>
-      <div class="features"><span class="feature">inherited</span></div>
+        <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>
+        <span class="name ">inventoryId</span>
+        <div class="features"><span class="feature">final</span></div>
 
-    </section>
-    
+      </section>
+      
 <section class="desc markdown">
-  <p>The ID of the inventory (pantry) this item belongs to.</p>
-<p>This is a foreign key referencing the inventories table.
-Defaults to 1 (the default "Home" inventory).</p>
+  <p>Id of the pantry this item belongs to.</p>
 </section>
 
-    
+      
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@JsonKey(name: &#39;date_added&#39;) int? get dateAdded;&#47;&#47;&#47; The ID of the inventory (pantry) this item belongs to.
-&#47;&#47;&#47;
-&#47;&#47;&#47; This is a foreign key referencing the inventories table.
-&#47;&#47;&#47; Defaults to 1 (the default &quot;Home&quot; inventory).
-@JsonKey(name: &#39;inventory_id&#39;) int get inventoryId;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final int inventoryId;</code></pre>
 </section>
 
-  </section>
 
-
+    
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
@@ -114,7 +97,7 @@ Defaults to 1 (the default "Home" inventory).</p>
 <footer>
   <span class="no-break">
     pantry_app
-      0.0.20+16
+      1.0.0+1
   </span>
   
 </footer>
