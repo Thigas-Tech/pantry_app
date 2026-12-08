@@ -55,7 +55,13 @@ jobs:
         run: |
           nix develop .#ci --command sh -c '
             flutter pub get --no-example
-            DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart"); dart format --output=none --set-exit-if-changed $DART_FILES
+            # Regenerate l10n (fails on malformed ARB) and fail CI if any
+            # message is untranslated in a non-template locale.
+            flutter gen-l10n
+            if [ "$(cat lib/l10n/untranslated.json)" != "{}" ]; then
+              echo "Untranslated messages found:"; cat lib/l10n/untranslated.json; exit 1
+            fi
+            DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart" ! -name "untranslated.json"); dart format --output=none --set-exit-if-changed $DART_FILES
             dart analyze --fatal-infos --fatal-warnings lib/ test/ integration_test/
             dart run custom_lint
           '

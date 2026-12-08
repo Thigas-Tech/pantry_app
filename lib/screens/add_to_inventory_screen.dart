@@ -59,7 +59,7 @@ class _AddToInventoryScreenState extends ConsumerState<AddToInventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -151,7 +151,7 @@ class _AddToInventoryScreenState extends ConsumerState<AddToInventoryScreen> {
   }
 
   Future<void> _save() async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final quantity = double.tryParse(_quantityController.text.trim());
     if (quantity == null || quantity <= 0) {
       SnackbarHelper.showError(context, l10n.quantity);
@@ -199,7 +199,7 @@ class _AddToInventoryScreenState extends ConsumerState<AddToInventoryScreen> {
       await ref.read(notificationServiceProvider).cancelForItem(item.id);
       return;
     }
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     await ref
         .read(notificationServiceProvider)
         .scheduleExpiryReminders(
