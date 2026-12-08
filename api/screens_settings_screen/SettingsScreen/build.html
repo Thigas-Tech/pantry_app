@@ -191,6 +191,19 @@ Widget build(BuildContext context, WidgetRef ref) {
             ),
           ),
         ),
+        ListTile(
+          leading: const Icon(Icons.new_releases_outlined),
+          title: Text(l10n.whatsNewTitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () async {
+            final entries = await ref.read(
+              allChangelogEntriesProvider.future,
+            );
+            if (context.mounted &amp;&amp; entries.isNotEmpty) {
+              await WhatsNewSheet.show(context, entries: entries);
+            }
+          },
+        ),
       ],
     ),
   );
