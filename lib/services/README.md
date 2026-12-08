@@ -12,6 +12,7 @@ Services that talk to the outside world or to the OS: HTTP, local database acces
 - `changelog_service.dart` — loads localized what's-new entries and tracks the last seen version.
 - `log_file_writer.dart` — rotating on-disk log file (JSON lines, 512 KB x 3).
 - `diagnostics_service.dart` — builds the redacted, allowlist-only diagnostics bundle for feedback reports.
+- `feedback_service.dart` — delivers feedback as pre-filled GitHub issue URLs (mailto fallback, offline queue with backoff).
 
 ## What does NOT belong here
 

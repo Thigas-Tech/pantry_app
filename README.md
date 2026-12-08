@@ -36,6 +36,9 @@ Android-only. MIT license.
   in-memory ring buffer + breadcrumbs, rotating log file on disk (512 KB x 3),
   global crash capture (`FlutterError.onError` + `PlatformDispatcher.onError`),
   and an allowlist-only diagnostics bundle for opt-in feedback reports
+- **In-app feedback** — bug reports / feature requests delivered as
+  pre-filled public GitHub issues (no tokens, `mailto:` fallback), offline
+  queue with backoff, LGPD opt-in diagnostics, privacy policy in-repo
 - **Material You** — dynamic colors from the wallpaper, light/dark/system theme
 
 ## Dev environment (Nix)

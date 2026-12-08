@@ -345,4 +345,82 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get whatsNewDismiss => 'Entendi';
+
+  @override
+  String get sendFeedback => 'Enviar feedback';
+
+  @override
+  String get feedbackType => 'Tipo';
+
+  @override
+  String get feedbackTypeBug => 'Bug';
+
+  @override
+  String get feedbackTypeFeature => 'Pedido de recurso';
+
+  @override
+  String get feedbackTypeOther => 'Outro';
+
+  @override
+  String get feedbackTitleLabel => 'Título';
+
+  @override
+  String get feedbackDescriptionLabel => 'Descrição';
+
+  @override
+  String get feedbackTitleTooShort =>
+      'O título precisa de pelo menos 5 caracteres';
+
+  @override
+  String get feedbackDescriptionTooShort =>
+      'A descrição precisa de pelo menos 10 caracteres';
+
+  @override
+  String get feedbackIncludeDiagnostics => 'Incluir diagnósticos';
+
+  @override
+  String get feedbackIncludeDiagnosticsSubtitle =>
+      'Versão do app, versão do Android, modelo do dispositivo e logs recentes. Você pode revisar e remover antes de enviar.';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'Os relatos são enviados como issues públicas no GitHub. Revise o conteúdo pré-preenchido e remova qualquer dado pessoal antes de enviar.';
+
+  @override
+  String get feedbackSend => 'Enviar';
+
+  @override
+  String get feedbackSending => 'Enviando...';
+
+  @override
+  String get feedbackDelivered =>
+      'Abrindo o GitHub para você revisar e enviar...';
+
+  @override
+  String get feedbackQueuedOffline =>
+      'Sem internet: salvo e será enviado automaticamente';
+
+  @override
+  String get feedbackQueuedFailed =>
+      'Não foi possível abrir agora: salvo e vai tentar de novo automaticamente';
+
+  @override
+  String get feedbackError => 'Algo deu errado ao enviar o feedback';
+
+  @override
+  String pendingFeedback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count relatos pendentes',
+      one: '1 relato pendente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retryNow => 'Tentar agora';
+
+  @override
+  String get privacyPolicy => 'Política de privacidade';
 }

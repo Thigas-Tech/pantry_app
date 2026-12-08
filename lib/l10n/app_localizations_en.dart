@@ -343,4 +343,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewDismiss => 'Got it';
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get feedbackType => 'Type';
+
+  @override
+  String get feedbackTypeBug => 'Bug';
+
+  @override
+  String get feedbackTypeFeature => 'Feature request';
+
+  @override
+  String get feedbackTypeOther => 'Other';
+
+  @override
+  String get feedbackTitleLabel => 'Title';
+
+  @override
+  String get feedbackDescriptionLabel => 'Description';
+
+  @override
+  String get feedbackTitleTooShort => 'Title needs at least 5 characters';
+
+  @override
+  String get feedbackDescriptionTooShort =>
+      'Description needs at least 10 characters';
+
+  @override
+  String get feedbackIncludeDiagnostics => 'Include diagnostics';
+
+  @override
+  String get feedbackIncludeDiagnosticsSubtitle =>
+      'App version, Android version, device model and recent logs. You can review and remove them before submitting.';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'Reports are sent as public GitHub issues. Review the pre-filled content and remove anything personal before submitting.';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSending => 'Sending...';
+
+  @override
+  String get feedbackDelivered =>
+      'Opening GitHub so you can review and submit...';
+
+  @override
+  String get feedbackQueuedOffline =>
+      'No internet: saved and will be sent automatically';
+
+  @override
+  String get feedbackQueuedFailed =>
+      'Could not open now: saved and will retry automatically';
+
+  @override
+  String get feedbackError => 'Something went wrong while sending the feedback';
+
+  @override
+  String pendingFeedback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending reports',
+      one: '1 pending report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get retryNow => 'Try again now';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
 }

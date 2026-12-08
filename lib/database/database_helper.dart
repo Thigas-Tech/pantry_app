@@ -21,7 +21,7 @@ class DatabaseHelper {
        _databasePath = databasePath;
 
   static const String _databaseName = 'pantry_app.db';
-  static const int _databaseVersion = 3;
+  static const int _databaseVersion = 4;
 
   final DatabaseFactory? _databaseFactory;
   final bool _inMemory;
@@ -189,6 +189,23 @@ class DatabaseHelper {
         'CREATE INDEX idx_price_entries_store ON price_entries(store_id)',
       );
       logInfo('Migrated schema to version 3 (stores, price_entries)');
+    }
+    if (oldVersion < 4) {
+      // v4: offline outbox for in-app feedback reports.
+      await db.execute('''
+        CREATE TABLE feedback_queue (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          type TEXT NOT NULL,
+          title TEXT NOT NULL,
+          description TEXT NOT NULL,
+          diagnostics TEXT,
+          status TEXT NOT NULL DEFAULT 'pending',
+          attempts INTEGER NOT NULL DEFAULT 0,
+          last_attempt_at INTEGER NOT NULL DEFAULT 0,
+          created_at INTEGER NOT NULL
+        )
+      ''');
+      logInfo('Migrated schema to version 4 (feedback_queue)');
     }
   }
 

@@ -757,6 +757,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get whatsNewDismiss;
+
+  /// No description provided for @sendFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get sendFeedback;
+
+  /// No description provided for @feedbackType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get feedbackType;
+
+  /// No description provided for @feedbackTypeBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug'**
+  String get feedbackTypeBug;
+
+  /// No description provided for @feedbackTypeFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature request'**
+  String get feedbackTypeFeature;
+
+  /// No description provided for @feedbackTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feedbackTypeOther;
+
+  /// No description provided for @feedbackTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get feedbackTitleLabel;
+
+  /// No description provided for @feedbackDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get feedbackDescriptionLabel;
+
+  /// No description provided for @feedbackTitleTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Title needs at least 5 characters'**
+  String get feedbackTitleTooShort;
+
+  /// No description provided for @feedbackDescriptionTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Description needs at least 10 characters'**
+  String get feedbackDescriptionTooShort;
+
+  /// No description provided for @feedbackIncludeDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Include diagnostics'**
+  String get feedbackIncludeDiagnostics;
+
+  /// No description provided for @feedbackIncludeDiagnosticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App version, Android version, device model and recent logs. You can review and remove them before submitting.'**
+  String get feedbackIncludeDiagnosticsSubtitle;
+
+  /// No description provided for @feedbackPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are sent as public GitHub issues. Review the pre-filled content and remove anything personal before submitting.'**
+  String get feedbackPrivacyNote;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending...'**
+  String get feedbackSending;
+
+  /// No description provided for @feedbackDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening GitHub so you can review and submit...'**
+  String get feedbackDelivered;
+
+  /// No description provided for @feedbackQueuedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet: saved and will be sent automatically'**
+  String get feedbackQueuedOffline;
+
+  /// No description provided for @feedbackQueuedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open now: saved and will retry automatically'**
+  String get feedbackQueuedFailed;
+
+  /// No description provided for @feedbackError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while sending the feedback'**
+  String get feedbackError;
+
+  /// No description provided for @pendingFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pending report} other{{count} pending reports}}'**
+  String pendingFeedback(int count);
+
+  /// No description provided for @retryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again now'**
+  String get retryNow;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
 }
 
 class _AppLocalizationsDelegate

@@ -109,5 +109,31 @@
   "enterStore": "Digite o nome da loja",
   "enterPrice": "Digite o preço",
   "whatsNewTitle": "Novidades",
-  "whatsNewDismiss": "Entendi"
+  "whatsNewDismiss": "Entendi",
+  "sendFeedback": "Enviar feedback",
+  "feedbackType": "Tipo",
+  "feedbackTypeBug": "Bug",
+  "feedbackTypeFeature": "Pedido de recurso",
+  "feedbackTypeOther": "Outro",
+  "feedbackTitleLabel": "Título",
+  "feedbackDescriptionLabel": "Descrição",
+  "feedbackTitleTooShort": "O título precisa de pelo menos 5 caracteres",
+  "feedbackDescriptionTooShort": "A descrição precisa de pelo menos 10 caracteres",
+  "feedbackIncludeDiagnostics": "Incluir diagnósticos",
+  "feedbackIncludeDiagnosticsSubtitle": "Versão do app, versão do Android, modelo do dispositivo e logs recentes. Você pode revisar e remover antes de enviar.",
+  "feedbackPrivacyNote": "Os relatos são enviados como issues públicas no GitHub. Revise o conteúdo pré-preenchido e remova qualquer dado pessoal antes de enviar.",
+  "feedbackSend": "Enviar",
+  "feedbackSending": "Enviando...",
+  "feedbackDelivered": "Abrindo o GitHub para você revisar e enviar...",
+  "feedbackQueuedOffline": "Sem internet: salvo e será enviado automaticamente",
+  "feedbackQueuedFailed": "Não foi possível abrir agora: salvo e vai tentar de novo automaticamente",
+  "feedbackError": "Algo deu errado ao enviar o feedback",
+  "pendingFeedback": "{count, plural, =1{1 relato pendente} other{{count} relatos pendentes}}",
+  "@pendingFeedback": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "retryNow": "Tentar agora",
+  "privacyPolicy": "Política de privacidade"
 }

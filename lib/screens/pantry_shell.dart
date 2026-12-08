@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/changelog_provider.dart';
+import 'package:pantry_app/providers/connectivity_provider.dart';
+import 'package:pantry_app/providers/feedback_provider.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/home_screen.dart';
 import 'package:pantry_app/screens/metrics_screen.dart';
@@ -27,8 +31,17 @@ class _PantryShellState extends ConsumerState<PantryShell> {
   @override
   void initState() {
     super.initState();
-    // Show the "what's new" sheet once per app version, after the first frame.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowChangelog());
+    // Show the "what's new" sheet once per app version, after the first frame,
+    // and flush the offline feedback queue on startup.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybeShowChangelog();
+      unawaited(_flushFeedbackQueue());
+    });
+  }
+
+  Future<void> _flushFeedbackQueue() async {
+    if (!mounted) return;
+    await ref.read(flushFeedbackQueueProvider)();
   }
 
   Future<void> _maybeShowChangelog() async {
@@ -42,6 +55,10 @@ class _PantryShellState extends ConsumerState<PantryShell> {
 
   @override
   Widget build(BuildContext context) {
+    // Flush the offline feedback queue whenever connectivity comes back.
+    ref.listen(connectivityProvider, (previous, next) {
+      if (next.value ?? false) unawaited(_flushFeedbackQueue());
+    });
     final l10n = AppLocalizations.of(context);
     final badge = ref.watch(shoppingBadgeProvider).value ?? 0;
     return Scaffold(
