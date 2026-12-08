@@ -244,6 +244,35 @@ Widget build(BuildContext context, WidgetRef ref) {
           trailing: const Icon(Icons.open_in_new),
           onTap: () =&gt; launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
         ),
+        ListTile(
+          leading: const Icon(Icons.delete_forever_outlined),
+          title: Text(l10n.clearFiscalData),
+          onTap: () async {
+            final confirm = await showDialog&lt;bool&gt;(
+              context: context,
+              builder: (dialogContext) =&gt; AlertDialog(
+                title: Text(l10n.clearFiscalData),
+                content: Text(l10n.clearFiscalDataConfirm),
+                actions: [
+                  TextButton(
+                    onPressed: () =&gt; Navigator.of(dialogContext).pop(false),
+                    child: Text(l10n.cancel),
+                  ),
+                  FilledButton(
+                    onPressed: () =&gt; Navigator.of(dialogContext).pop(true),
+                    child: Text(l10n.delete),
+                  ),
+                ],
+              ),
+            );
+            if (confirm != true || !context.mounted) return;
+            final db = await ref.read(databaseProvider.future);
+            await const ReceiptDao().clearAllFiscalData(db);
+            if (context.mounted) {
+              SnackbarHelper.show(context, l10n.fiscalDataCleared);
+            }
+          },
+        ),
       ],
     ),
   );
