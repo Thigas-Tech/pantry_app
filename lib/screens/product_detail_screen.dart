@@ -6,6 +6,7 @@ import 'package:pantry_app/models/product.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/add_to_inventory_screen.dart';
 import 'package:pantry_app/utils/snackbar_helper.dart';
+import 'package:pantry_app/widgets/cached_product_image.dart';
 import 'package:pantry_app/widgets/nutriscore_badge.dart';
 
 /// Product detail screen. Shows product info and allows adding the product
@@ -42,13 +43,11 @@ class ProductDetailScreen extends ConsumerWidget {
               if (p.imageUrl != null)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    p.imageUrl!,
+                  child: CachedProductImage(
+                    barcode: p.barcode,
+                    url: p.imageUrl!,
                     width: 80,
                     height: 80,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
-                        const Icon(Icons.image_not_supported, size: 80),
                   ),
                 )
               else
