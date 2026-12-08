@@ -37,33 +37,15 @@ Future<void> main() async {
       final container = ProviderContainer();
       // Persist every structured log entry to the rotating log file.
       setLogEntrySink(container.read(logFileWriterProvider).write);
-      try {
-        await container.read(notificationServiceProvider).initialize();
-        final db = await container.read(databaseProvider.future);
-        final removed = await const ProductDao().pruneStaleCache(
-          db,
-          _twoMonthsMillis(),
-        );
-        if (removed > 0) {
-          logInfo(
-            'Startup: pruned $removed stale cached products',
-            tag: 'lifecycle',
-          );
-        }
-      } on Exception catch (error, stackTrace) {
-        logError(
-          'Startup initialization failed',
-          tag: 'lifecycle',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
       runApp(
         UncontrolledProviderScope(
           container: container,
           child: const PantryApp(),
         ),
       );
+      // Cold-start: run the blocking startup work (notifications, stale
+      // cache prune) AFTER the first frame instead of before runApp.
+      unawaited(_postFrameStartup(container));
     },
     (error, stack) {
       logFatal('Error in root zone', error: error, stackTrace: stack);
@@ -74,3 +56,30 @@ Future<void> main() async {
 int _twoMonthsMillis() =>
     DateTime.now().millisecondsSinceEpoch -
     const Duration(days: 60).inMilliseconds;
+
+/// Startup work that must not delay the first frame: notification setup and
+/// stale product-cache pruning. Runs after [runApp]; failures are logged,
+/// never fatal.
+Future<void> _postFrameStartup(ProviderContainer container) async {
+  try {
+    await container.read(notificationServiceProvider).initialize();
+    final db = await container.read(databaseProvider.future);
+    final removed = await const ProductDao().pruneStaleCache(
+      db,
+      _twoMonthsMillis(),
+    );
+    if (removed > 0) {
+      logInfo(
+        'Startup: pruned $removed stale cached products',
+        tag: 'lifecycle',
+      );
+    }
+  } on Exception catch (error, stackTrace) {
+    logError(
+      'Startup initialization failed',
+      tag: 'lifecycle',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+}
