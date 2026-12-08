@@ -4,7 +4,7 @@ Database helper and DAOs. Schema migrations are versioned in `database_helper.da
 
 ## What belongs here
 
-- `database_helper.dart`, `inventories_dao.dart`, `inventory_dao.dart`, `product_dao.dart`, `scan_history_dao.dart`, `shopping_list_dao.dart`.
+- `database_helper.dart`, `inventories_dao.dart`, `inventory_dao.dart`, `product_dao.dart`, `scan_history_dao.dart`, `shopping_list_dao.dart`, `store_dao.dart`, `price_entry_dao.dart`.
 
 ## What does NOT belong here
 

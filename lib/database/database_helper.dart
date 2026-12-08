@@ -21,7 +21,7 @@ class DatabaseHelper {
        _databasePath = databasePath;
 
   static const String _databaseName = 'pantry_app.db';
-  static const int _databaseVersion = 2;
+  static const int _databaseVersion = 3;
 
   final DatabaseFactory? _databaseFactory;
   final bool _inMemory;
@@ -152,6 +152,43 @@ class DatabaseHelper {
       await db.execute('ALTER TABLE products ADD COLUMN etag TEXT');
       await db.execute('ALTER TABLE products ADD COLUMN payload BLOB');
       logInfo('Migrated schema to version 2 (products.etag, products.payload)');
+    }
+    if (oldVersion < 3) {
+      // v3: stores + price history. The barcode column of price_entries
+      // intentionally has no FK to products: prices outlive cache flushes.
+      await db.execute('''
+        CREATE TABLE stores (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+          cnpj TEXT
+        )
+      ''');
+      await db.execute('''
+        CREATE TABLE price_entries (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          barcode TEXT NOT NULL,
+          store_id INTEGER NOT NULL REFERENCES stores(id),
+          store_name TEXT NOT NULL,
+          price REAL NOT NULL,
+          currency TEXT NOT NULL DEFAULT 'BRL',
+          purchased_at INTEGER NOT NULL,
+          quantity REAL,
+          unit TEXT,
+          discount REAL,
+          receipt_image_path TEXT,
+          inventory_id INTEGER REFERENCES inventories(id),
+          sync_status TEXT NOT NULL DEFAULT 'local_only',
+          remote_id TEXT
+        )
+      ''');
+      await db.execute(
+        'CREATE INDEX idx_price_entries_barcode '
+        'ON price_entries(barcode, purchased_at)',
+      );
+      await db.execute(
+        'CREATE INDEX idx_price_entries_store ON price_entries(store_id)',
+      );
+      logInfo('Migrated schema to version 3 (stores, price_entries)');
     }
   }
 

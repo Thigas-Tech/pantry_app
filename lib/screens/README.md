@@ -4,7 +4,7 @@ One file per screen, named `*_screen.dart`. Screens are registered as routes and
 
 ## What belongs here
 
-- `home_screen.dart`, `pantry_shell.dart`, `scanner_screen.dart`, `product_detail_screen.dart`, `add_product_screen.dart`, `add_to_inventory_screen.dart`, `manage_inventories_screen.dart`, `shopping_list_screen.dart`, `settings_screen.dart`.
+- `home_screen.dart`, `pantry_shell.dart`, `scanner_screen.dart`, `product_detail_screen.dart`, `add_product_screen.dart`, `add_to_inventory_screen.dart`, `manage_inventories_screen.dart`, `shopping_list_screen.dart`, `settings_screen.dart`, `metrics_screen.dart`, `price_history_screen.dart`.
 - Page-level composition and navigation only.
 
 ## What does NOT belong here
