@@ -60,3 +60,4 @@ test/screens/failures/
 
 # FVM Version Cache
 .fvm/
+lib/l10n/untranslated.json

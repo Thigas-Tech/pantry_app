@@ -33,7 +33,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.addProductManually)),
       body: Form(
@@ -79,7 +79,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final barcode = _barcodeController.text.trim();
     final product = Product(
       barcode: barcode,

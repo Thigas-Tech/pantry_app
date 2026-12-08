@@ -17,7 +17,7 @@ class InventoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final expiry = parseExpiryDate(entry.item.expiryDate);
     final expired = isExpired(expiry);
     final soon = isExpiringSoon(expiry);
