@@ -276,6 +276,32 @@ Widget build(BuildContext context, WidgetRef ref) {
               ..invalidate(adsBootProvider);
           },
         ),
+        if (ref.watch(backupAvailableProvider)) ...[
+          ListTile(
+            leading: const Icon(Icons.backup_outlined),
+            title: Text(l10n.exportBackup),
+            onTap: () async {
+              final result = await ref.read(exportBackupProvider.future);
+              if (context.mounted &amp;&amp; result is BackupExported) {
+                SnackbarHelper.show(context, l10n.backupExported);
+              }
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.restore_page_outlined),
+            title: Text(l10n.importBackup),
+            onTap: () async {
+              final result = await ref.read(importBackupProvider.future);
+              if (!context.mounted) return;
+              SnackbarHelper.show(
+                context,
+                result is BackupImported
+                    ? l10n.backupImported
+                    : l10n.backupFailed,
+              );
+            },
+          ),
+        ],
         ListTile(
           leading: const Icon(Icons.delete_forever_outlined),
           title: Text(l10n.clearFiscalData),
