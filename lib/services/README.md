@@ -8,6 +8,7 @@ Services that talk to the outside world or to the OS: HTTP, local database acces
 - `product_repository.dart` — coordinates OFF API + local cache.
 - `product_image_cache.dart` — product images cached locally as WebP.
 - `notification_service.dart` — local notifications for expiring items.
+- `price_service.dart` — per-store price history recording and aggregations.
 
 ## What does NOT belong here
 

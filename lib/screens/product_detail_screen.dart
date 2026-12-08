@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/models/inventory_entry.dart';
 import 'package:pantry_app/models/product.dart';
+import 'package:pantry_app/providers/price_provider.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/add_to_inventory_screen.dart';
+import 'package:pantry_app/screens/price_history_screen.dart';
 import 'package:pantry_app/utils/snackbar_helper.dart';
+import 'package:pantry_app/widgets/add_price_sheet.dart';
 import 'package:pantry_app/widgets/cached_product_image.dart';
 import 'package:pantry_app/widgets/nutriscore_badge.dart';
 
@@ -110,6 +114,54 @@ class ProductDetailScreen extends ConsumerWidget {
               if (context.mounted) {
                 SnackbarHelper.show(context, l10n.addedToShoppingList);
               }
+            },
+          ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.priceHistory,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              TextButton.icon(
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addPrice),
+                onPressed: () => AddPriceSheet.show(context, p.barcode),
+              ),
+            ],
+          ),
+          Builder(
+            builder: (context) {
+              final latest = ref.watch(latestPricesProvider(p.barcode)).value;
+              if (latest == null) {
+                return const SizedBox.shrink();
+              }
+              if (latest.isEmpty) {
+                return Text(l10n.noHistoryForProduct);
+              }
+              final currency = NumberFormat.simpleCurrency(locale: 'pt_BR');
+              return Column(
+                children: [
+                  for (final e in latest.take(3))
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.storefront),
+                      title: Text(e.storeName),
+                      trailing: Text(currency.format(e.price)),
+                    ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PriceHistoryScreen(barcode: p.barcode),
+                      ),
+                    ),
+                    child: Text(l10n.priceHistory),
+                  ),
+                ],
+              );
             },
           ),
         ],

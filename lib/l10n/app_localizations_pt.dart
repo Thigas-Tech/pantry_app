@@ -277,4 +277,66 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get alreadyInPantry => 'Já está nesta despensa';
+
+  @override
+  String get dataTab => 'Dados';
+
+  @override
+  String get metricsTitle => 'Dados de gastos';
+
+  @override
+  String get monthlySpending => 'Gasto mensal';
+
+  @override
+  String get spendingPerStore => 'Gasto por loja';
+
+  @override
+  String get totalSpent => 'Total gasto';
+
+  @override
+  String get noPriceData => 'Ainda não há dados de preço';
+
+  @override
+  String get noPriceDataHint =>
+      'Registre preços em um produto para ver gráficos aqui.';
+
+  @override
+  String get priceHistory => 'Histórico de preços';
+
+  @override
+  String get addPrice => 'Adicionar preço';
+
+  @override
+  String get store => 'Loja';
+
+  @override
+  String get price => 'Preço';
+
+  @override
+  String get purchaseDate => 'Data da compra';
+
+  @override
+  String get packageQuantity => 'Quantidade da embalagem';
+
+  @override
+  String get pricePerUnit => 'Preço por unidade';
+
+  @override
+  String get cheapestStore => 'Loja mais barata';
+
+  @override
+  String get priceRecorded => 'Preço registrado';
+
+  @override
+  String get priceChartTitle => 'Preço ao longo do tempo por loja';
+
+  @override
+  String get noHistoryForProduct =>
+      'Ainda não há histórico de preços deste produto.';
+
+  @override
+  String get enterStore => 'Digite o nome da loja';
+
+  @override
+  String get enterPrice => 'Digite o preço';
 }

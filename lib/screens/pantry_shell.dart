@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/home_screen.dart';
+import 'package:pantry_app/screens/metrics_screen.dart';
 import 'package:pantry_app/screens/scanner_screen.dart';
 import 'package:pantry_app/screens/settings_screen.dart';
 import 'package:pantry_app/screens/shopping_list_screen.dart';
@@ -31,6 +32,7 @@ class _PantryShellState extends ConsumerState<PantryShell> {
           HomeScreen(),
           ScannerScreen(),
           ShoppingListScreen(),
+          MetricsScreen(),
           SettingsScreen(),
         ],
       ),
@@ -62,6 +64,11 @@ class _PantryShellState extends ConsumerState<PantryShell> {
                   )
                 : const Icon(Icons.shopping_cart),
             label: l10n.shoppingTab,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.bar_chart_outlined),
+            selectedIcon: const Icon(Icons.bar_chart),
+            label: l10n.dataTab,
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),
