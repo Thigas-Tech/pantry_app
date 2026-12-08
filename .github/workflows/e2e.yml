@@ -2,18 +2,12 @@ name: E2E (Android emulator)
 
 # Integration tests on a headless Android emulator, fully provisioned by Nix:
 # the flake dev shell ships the emulator binary and a google_apis x86_64
-# system image. Runs weekly and on demand; unit/widget tests live in ci.yml.
+# system image. Runs weekly and on demand (not on PRs, to keep required checks fast and small); unit/widget tests live in ci.yml.
 
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
-  pull_request:
-    branches:
-      - main
-    paths:
-      - "integration_test/**"
-      - "lib/**"
 
 permissions:
   contents: read
@@ -41,4 +35,4 @@ jobs:
           ls -l /dev/kvm || echo "no /dev/kvm — emulator will use software rendering"
       - name: Run integration tests on headless emulator
         run: |
-          nix develop --command bash tool/e2e_emulator.sh
+          nix develop .#e2e --command bash tool/e2e_emulator.sh

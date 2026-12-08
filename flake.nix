@@ -25,16 +25,51 @@
             };
           })
         );
-      mkDevShell =
+      # Light Android SDK for CI runners (small disk): no emulator and no
+      # system images, just what Gradle needs to build the APK.
+      mkAndroidsdkCi =
         pkgs:
+        (pkgs.androidenv.composeAndroidPackages {
+          platformVersions = [ "36" ];
+          buildToolsVersions = [
+            "35.0.0"
+            "37.0.0"
+          ];
+          includeEmulator = false;
+          includeSystemImages = false;
+          includeNDK = true;
+          ndkVersions = [ "29.0.14206865" ];
+          includeCmake = true;
+          cmakeVersions = [ "3.22.1" ];
+        }).androidsdk;
+      # Android SDK for the weekly emulator e2e: emulator plus a single
+      # x86_64 google_apis image to keep the runner disk small.
+      mkAndroidsdkEmu =
+        pkgs:
+        (pkgs.androidenv.composeAndroidPackages {
+          platformVersions = [ "33" ];
+          buildToolsVersions = [
+            "35.0.0"
+            "37.0.0"
+          ];
+          includeEmulator = true;
+          includeSystemImages = true;
+          systemImageTypes = [ "google_apis" ];
+          abiVersions = [ "x86_64" ];
+          includeNDK = true;
+          ndkVersions = [ "29.0.14206865" ];
+          includeCmake = true;
+          cmakeVersions = [ "3.22.1" ];
+        }).androidsdk;
+      mkDevShell =
+        pkgs: androidsdk:
         pkgs.mkShell {
           packages = with pkgs; [
             # Flutter ships its own bundled Dart SDK (bin/dart included).
             flutter
             # JDK 17+ is required by the Android Gradle Plugin.
             jdk21
-            # Composed Android SDK: platform-tools, build-tools, platforms,
-            # cmdline-tools, emulator, system images and NDK.
+            # Composed Android SDK passed in by the caller.
             androidsdk
             # adb / fastboot / avdmanager helpers outside the SDK tree.
             android-tools
@@ -52,8 +87,8 @@
             # actual SDK root (platforms, build-tools, ndk, system-images).
             # The shellHook points these at writable overlays under
             # $HOME/.cache/pantry-app (license hashes / gradle writes).
-            ANDROID_HOME = "${pkgs.androidsdk}/libexec/android-sdk";
-            ANDROID_SDK_ROOT = "${pkgs.androidsdk}/libexec/android-sdk";
+            ANDROID_HOME = "${androidsdk}/libexec/android-sdk";
+            ANDROID_SDK_ROOT = "${androidsdk}/libexec/android-sdk";
             JAVA_HOME = "${pkgs.jdk21}";
             FLUTTER_ROOT = "${pkgs.flutter}";
           };
@@ -158,7 +193,12 @@
     in
     {
       devShells = forAllSystems (pkgs: {
-        default = mkDevShell pkgs;
+        # Full SDK (emulator + all needed system images) for local dev.
+        default = mkDevShell pkgs pkgs.androidsdk;
+        # Light SDK for CI build/test jobs (no emulator, no system images).
+        ci = mkDevShell pkgs (mkAndroidsdkCi pkgs);
+        # SDK for the weekly emulator e2e job (one x86_64 image only).
+        e2e = mkDevShell pkgs (mkAndroidsdkEmu pkgs);
       });
 
       # Exposed as packages so CI can substitute them directly and cache them:

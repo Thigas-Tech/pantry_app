@@ -35,7 +35,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v12
       - name: Format check + static analysis (via nix develop)
         run: |
-          nix develop --command sh -c '
+          nix develop .#ci --command sh -c '
             flutter pub get --no-example
             DART_FILES=$(find lib test integration_test -name "*.dart" ! -name "app_localizations*.dart"); dart format --output=none --set-exit-if-changed $DART_FILES
             dart analyze --fatal-infos --fatal-warnings lib/ test/ integration_test/
@@ -50,7 +50,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v12
       - name: Unit tests (via nix develop)
         run: |
-          nix develop --command sh -c '
+          nix develop .#ci --command sh -c '
             flutter pub get --no-example
             flutter test --no-pub --concurrency=2 test/unit
           '
@@ -63,7 +63,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v12
       - name: Widget tests (via nix develop)
         run: |
-          nix develop --command sh -c '
+          nix develop .#ci --command sh -c '
             flutter pub get --no-example
             flutter test --no-pub --concurrency=2 test/widget
           '
@@ -76,7 +76,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v12
       - name: Build debug APK (via nix develop)
         run: |
-          nix develop --command sh -c '
+          nix develop .#ci --command sh -c '
             flutter pub get --no-example
             flutter build apk --debug
           '
