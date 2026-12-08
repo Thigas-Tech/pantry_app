@@ -32,6 +32,10 @@ Android-only. MIT license.
 - **Nutri-Score badges** — A–E on cards and product detail
 - **Localization** — English and Portuguese, with a CI gate that fails on
   untranslated strings (`flutter gen-l10n` + `untranslated.json`)
+- **Structured logging & diagnostics** — redacted logs (never PII/secrets),
+  in-memory ring buffer + breadcrumbs, rotating log file on disk (512 KB x 3),
+  global crash capture (`FlutterError.onError` + `PlatformDispatcher.onError`),
+  and an allowlist-only diagnostics bundle for opt-in feedback reports
 - **Material You** — dynamic colors from the wallpaper, light/dark/system theme
 
 ## Dev environment (Nix)

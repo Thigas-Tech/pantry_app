@@ -57,7 +57,12 @@ class ChangelogService {
           .toList();
     } on Object catch (error, stackTrace) {
       // rootBundle throws FlutterError on missing assets, hence catch (Object).
-      logError('Failed to load changelog asset $path', error, stackTrace);
+      logError(
+        'Failed to load changelog asset $path',
+        tag: 'changelog',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return const [];
     }
   }

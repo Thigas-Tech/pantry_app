@@ -31,8 +31,9 @@ class NotificationService {
     } on Exception catch (error, stackTrace) {
       logError(
         'Could not resolve local timezone, falling back to UTC',
-        error,
-        stackTrace,
+        tag: 'notifications',
+        error: error,
+        stackTrace: stackTrace,
       );
       tz.setLocalLocation(tz.UTC);
     }

@@ -1,23 +1,61 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/diagnostics_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/screens/pantry_shell.dart';
+import 'package:pantry_app/utils/logger.dart';
 
 /// Root widget of the Pantry App: theme (Material You capable), locale and
 /// the navigation shell.
-class PantryApp extends ConsumerWidget {
+///
+/// Also wires diagnostics: a [NavigatorObserver] recording route names as
+/// breadcrumbs and an [AppLifecycleListener] recording lifecycle transitions
+/// and flushing the log file when the app goes to the background.
+class PantryApp extends ConsumerStatefulWidget {
   /// Creates the root widget.
   const PantryApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PantryApp> createState() => _PantryAppState();
+}
+
+class _PantryAppState extends ConsumerState<PantryApp> {
+  AppLifecycleListener? _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(
+      onStateChange: (state) {
+        addBreadcrumb('lifecycle:${state.name}');
+        if (state == AppLifecycleState.paused ||
+            state == AppLifecycleState.hidden ||
+            state == AppLifecycleState.detached) {
+          // Guarantee pending log lines reach the disk in the background.
+          unawaited(ref.read(logFileWriterProvider).flush());
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
     const seed = Color(0xFF6750A4);
     return MaterialApp(
       title: 'Pantry App',
       debugShowCheckedModeBanner: false,
+      navigatorObservers: [_LoggingNavigatorObserver()],
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
         useMaterial3: true,
@@ -43,5 +81,29 @@ class PantryApp extends ConsumerWidget {
       },
       home: const PantryShell(),
     );
+  }
+}
+
+/// Records navigation events as breadcrumbs.
+///
+/// Only route *names* are recorded — never route arguments, which may carry
+/// user data.
+class _LoggingNavigatorObserver extends NavigatorObserver {
+  String _name(Route<dynamic> route) =>
+      route.settings.name ?? route.runtimeType.toString();
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    addBreadcrumb('nav:push ${_name(route)}');
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    addBreadcrumb('nav:pop ${_name(route)}');
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    if (newRoute != null) addBreadcrumb('nav:replace ${_name(newRoute)}');
   }
 }
