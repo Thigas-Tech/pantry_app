@@ -6,6 +6,7 @@ Immutable-ish data models mapped 1:1 to database tables or API responses: `Pantr
 
 - `fromMap`/`toMap` (SQLite) and `fromJson`/`toJson` (OFF API) conversions.
 - `Store` and `PriceEntry` back the per-store price history (schema v3).
+- `ChangelogEntry` is parsed from `assets/changelog/whats_new_*.json`.
 
 ## What does NOT belong here
 

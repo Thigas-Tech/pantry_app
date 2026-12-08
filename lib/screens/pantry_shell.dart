@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/shopping_list_provider.dart';
 import 'package:pantry_app/screens/home_screen.dart';
 import 'package:pantry_app/screens/metrics_screen.dart';
 import 'package:pantry_app/screens/scanner_screen.dart';
 import 'package:pantry_app/screens/settings_screen.dart';
 import 'package:pantry_app/screens/shopping_list_screen.dart';
+import 'package:pantry_app/widgets/whats_new_sheet.dart';
 
 /// The main navigation shell with a bottom navigation bar:
 /// Pantry, Scan, Shopping and Settings.
@@ -20,6 +22,23 @@ class PantryShell extends ConsumerStatefulWidget {
 
 class _PantryShellState extends ConsumerState<PantryShell> {
   int _index = 0;
+  bool _changelogChecked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Show the "what's new" sheet once per app version, after the first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowChangelog());
+  }
+
+  Future<void> _maybeShowChangelog() async {
+    if (_changelogChecked || !mounted) return;
+    _changelogChecked = true;
+    final entries = await ref.read(unseenChangelogProvider.future);
+    if (entries.isNotEmpty && mounted) {
+      await WhatsNewSheet.show(context, entries: entries);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
+import 'package:pantry_app/providers/changelog_provider.dart';
 import 'package:pantry_app/providers/notification_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/screens/manage_inventories_screen.dart';
+import 'package:pantry_app/widgets/whats_new_sheet.dart';
 
 /// Settings screen: theme, language, notifications and pantry management.
 class SettingsScreen extends ConsumerWidget {
@@ -92,6 +94,19 @@ class SettingsScreen extends ConsumerWidget {
                 builder: (_) => const ManageInventoriesScreen(),
               ),
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.new_releases_outlined),
+            title: Text(l10n.whatsNewTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final entries = await ref.read(
+                allChangelogEntriesProvider.future,
+              );
+              if (context.mounted && entries.isNotEmpty) {
+                await WhatsNewSheet.show(context, entries: entries);
+              }
+            },
           ),
         ],
       ),

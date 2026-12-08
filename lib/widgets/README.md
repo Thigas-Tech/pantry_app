@@ -7,6 +7,7 @@ Small, presentational widgets shared by two or more screens. Named `*.dart` afte
 - Cards, badges, empty states (`inventory_card.dart`, `nutriscore_badge.dart`, `empty_pantry.dart`).
 - `cached_product_image.dart` — product image with local WebP disk cache.
 - `add_price_sheet.dart` — bottom sheet to record a price at a store.
+- `whats_new_sheet.dart` — changelog bottom sheet shown once per app version.
 
 ## What does NOT belong here
 

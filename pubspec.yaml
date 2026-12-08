@@ -29,6 +29,7 @@ dependencies:
   openfoodfacts: ^3.7.0
   fixnum: ^1.1.0
   fl_chart: ^0.70.0
+  package_info_plus: ^8.0.0
 
 dev_dependencies:
   flutter_test:
@@ -47,4 +48,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/changelog/
   generate: true
