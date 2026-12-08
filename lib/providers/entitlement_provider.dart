@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pantry_app/config.dart';
 import 'package:pantry_app/models/pro_entitlement.dart';
+import 'package:pantry_app/providers/pantry_provider.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
 import 'package:pantry_app/services/purchase_gateway.dart';
 import 'package:pantry_app/utils/logger.dart';
@@ -121,3 +122,19 @@ final isProProvider = Provider<bool>(
 final proProductIdsProvider = Provider<List<String>>(
   (ref) => AppConfig.proProductIds,
 );
+
+/// How many pantries the free tier may create.
+const freePantryLimit = 2;
+
+/// Whether the user may create another pantry: Pro is unlimited; free is
+/// limited to [freePantryLimit]. Existing pantries are never removed
+/// (grandfathered users keep all of theirs).
+final canCreatePantryProvider = Provider<bool>((ref) {
+  if (ref.watch(isProProvider)) return true;
+  return ref
+      .watch(pantriesProvider)
+      .maybeWhen(
+        data: (pantries) => pantries.length < freePantryLimit,
+        orElse: () => true,
+      );
+});

@@ -525,4 +525,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsRestorePurchases => 'Restaurar compras';
+
+  @override
+  String get pantryLimitReached => 'Limite de despensas atingido';
+
+  @override
+  String pantryLimitReachedBody(int count) {
+    return 'A versão gratuita inclui até $count despensas. Desbloqueie despensas ilimitadas com o Pantry Pro.';
+  }
+
+  @override
+  String get viewPro => 'Ver Pantry Pro';
 }

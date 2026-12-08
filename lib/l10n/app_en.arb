@@ -176,5 +176,13 @@
   "proRestoreDone": "Purchases restored",
   "proRestoreUnavailable": "Store unavailable for restore",
   "settingsPro": "Pantry Pro",
-  "settingsRestorePurchases": "Restore purchases"
+  "settingsRestorePurchases": "Restore purchases",
+  "pantryLimitReached": "Pantry limit reached",
+  "pantryLimitReachedBody": "The free version includes up to {count} pantries. Unlock unlimited pantries with Pantry Pro.",
+  "viewPro": "View Pantry Pro",
+  "@pantryLimitReachedBody": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

@@ -522,4 +522,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRestorePurchases => 'Restore purchases';
+
+  @override
+  String get pantryLimitReached => 'Pantry limit reached';
+
+  @override
+  String pantryLimitReachedBody(int count) {
+    return 'The free version includes up to $count pantries. Unlock unlimited pantries with Pantry Pro.';
+  }
+
+  @override
+  String get viewPro => 'View Pantry Pro';
 }
