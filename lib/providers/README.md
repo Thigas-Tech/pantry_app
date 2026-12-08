@@ -1,0 +1,12 @@
+# lib/providers/ — Riverpod state management
+
+Riverpod providers/notifiers that expose app state to screens and coordinate services/DAOs. One concern per file.
+
+## What belongs here
+
+- `pantry_provider.dart`, `inventory_provider.dart`, `shopping_list_provider.dart`, `scan_history_provider.dart`, `off_provider.dart`, `connectivity_provider.dart`, `database_provider.dart`, `notification_provider.dart`, `settings_provider.dart`.
+
+## What does NOT belong here
+
+- UI (go to `lib/screens/` / `lib/widgets/`).
+- Raw SQL or HTTP (go to `lib/database/` / `lib/services/`).
