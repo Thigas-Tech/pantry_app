@@ -61,3 +61,6 @@ test/screens/failures/
 # FVM Version Cache
 .fvm/
 lib/l10n/untranslated.json
+
+# Gradle build outputs (a problems-report.html was accidentally committed once)
+/android/build/

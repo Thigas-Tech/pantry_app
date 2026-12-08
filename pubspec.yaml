@@ -33,6 +33,15 @@ dependencies:
   device_info_plus: ^11.0.0
   url_launcher: ^6.3.1
   xml: ^7.0.0
+  in_app_purchase: ^3.3.1
+
+# in_app_purchase 3.3.1 depends on in_app_purchase_android ^0.5.0; on this
+# toolchain (Dart 3.11.5 / Flutter 3.41.9) that resolves to 0.5.0, the last
+# version requiring only Dart ^3.10 (0.5.0+1..0.5.5 need Dart 3.12). 0.5.0
+# bundles Play Billing Library 8.0.0, which satisfies Google Play's PBL 8+
+# publishing gate. Pin it so the resolution is deliberate.
+dependency_overrides:
+  in_app_purchase_android: 0.5.0
 
 dev_dependencies:
   flutter_test:

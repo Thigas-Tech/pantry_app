@@ -157,7 +157,7 @@
               rm -f "$androidCache/cmdline-tools"
               cp -rL "$ANDROID_SDK_ROOT/cmdline-tools" "$androidCache/cmdline-tools"
               chmod -R u+w "$androidCache/cmdline-tools"
-              for comp in build-tools platforms system-images cmake; do
+              for comp in build-tools platforms system-images cmake ndk; do
                 rm -f "$androidCache/$comp"
                 mkdir -p "$androidCache/$comp"
                 for item in "$ANDROID_SDK_ROOT/$comp"/*; do

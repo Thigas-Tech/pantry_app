@@ -29,11 +29,15 @@ in PRs.
   GitHub issues, offline queue, LGPD opt-in diagnostics.
 - `price-metrics-plan.md` (+ proofread) — per-store price history + metrics
   (implemented in #458).
+- `monetization-plan.md` + `monetization-plan-proofread.md` — AdMob/UMP/IAP
+  monetization: APPROVE WITH CHANGES (11 blocking changes: exact pins
+  `in_app_purchase ^3.3.1` + `in_app_purchase_android 0.5.0` for PBL 8,
+  `google_mobile_ads ^9.2.0`, `user_messaging_platform ^1.3.0`, no new CI
+  secrets, local entitlement + restore, Android-only, UMP consent first).
 - `receipt-reader-plan.md` (+ proofread) — NFC-e receipt QR reader with
   per-store product aliases.
 - `changelog-plan.md` (+ proofread) — what's-new sheet per app version
   (implemented in #461).
-- `monetization-plan.md` — monetization strategy research.
 - `perf-optimization-plan.md` (+ proofread), `l10n-plan-proofread.md`,
   `lint-analysis.md`, `emulator-e2e-nix.md`, `skills-mcps-plugins.md`,
   `feedback-plan-old.md` (+ proofread) — earlier research.
