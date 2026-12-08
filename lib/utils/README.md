@@ -1,6 +1,6 @@
 # lib/utils/ — small stateless helpers
 
-Pure helpers with no state: `date_helpers.dart`, `logger.dart`, `snackbar_helper.dart`.
+Pure helpers with no state: `date_helpers.dart`, `logger.dart` (structured redacted logging + in-memory ring buffer/breadcrumbs), `log_redactor.dart` (PII/secret redaction applied to every log line), `snackbar_helper.dart`.
 
 ## What belongs here
 

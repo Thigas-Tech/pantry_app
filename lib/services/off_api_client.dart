@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -89,22 +90,37 @@ class OffApiClient {
         'lc': language,
       },
     );
+    final stopwatch = Stopwatch()..start();
     try {
       final response = await _client.get(uri, headers: _headers(etag: etag));
+      // Breadcrumb with method/path/status/duration only — never the body,
+      // query parameters or auth headers. Barcodes identify products, not
+      // people, so they are safe to record.
+      addBreadcrumb(
+        'http:GET /api/v3/product/$barcode -> ${response.statusCode} '
+        'in ${stopwatch.elapsedMilliseconds}ms',
+      );
       final responseEtag = response.headers['etag'];
       if (response.statusCode == 304) {
-        logInfo('OFF 304 Not Modified for $barcode (etag $responseEtag)');
+        logInfo(
+          'OFF 304 Not Modified for $barcode (etag $responseEtag)',
+          tag: 'network',
+        );
         return OffFetchResult(notModified: true, etag: responseEtag ?? etag);
       }
       if (response.statusCode == 429) {
         final retryAfter = response.headers['retry-after'];
         logWarning(
           'OFF rate limited for $barcode (429, Retry-After: $retryAfter)',
+          tag: 'network',
         );
         return const OffFetchResult(rateLimited: true);
       }
       if (response.statusCode != 200) {
-        logWarning('OFF lookup for $barcode returned ${response.statusCode}');
+        logWarning(
+          'OFF lookup for $barcode returned ${response.statusCode}',
+          tag: 'network',
+        );
         return const OffFetchResult();
       }
       final body = jsonDecode(_decodeBody(response)) as Map<String, dynamic>;
@@ -116,7 +132,12 @@ class OffApiClient {
         etag: responseEtag,
       );
     } on Exception catch (error, stackTrace) {
-      logError('OFF lookup for $barcode failed', error, stackTrace);
+      logError(
+        'OFF lookup for $barcode failed',
+        tag: 'network',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return const OffFetchResult();
     }
   }
@@ -143,12 +164,20 @@ class OffApiClient {
         'lc': language,
       },
     );
+    final stopwatch = Stopwatch()..start();
     try {
       final response = await _client.get(uri, headers: _headers());
+      // Never record the search terms: free text typed by the user may
+      // contain personal data (AGENTS.md rule 6).
+      addBreadcrumb(
+        'http:GET /cgi/search.pl -> ${response.statusCode} '
+        'in ${stopwatch.elapsedMilliseconds}ms',
+      );
       if (response.statusCode == 429) {
         logWarning(
           'OFF search rate limited (429, Retry-After: '
           '${response.headers['retry-after']})',
+          tag: 'network',
         );
         return [];
       }
@@ -166,7 +195,13 @@ class OffApiClient {
           .whereType<Product>()
           .toList();
     } on Exception catch (error, stackTrace) {
-      logError("OFF search for '$query' failed", error, stackTrace);
+      // The query text is intentionally NOT logged (it is user input).
+      logError(
+        'OFF search failed',
+        tag: 'network',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return [];
     }
   }
