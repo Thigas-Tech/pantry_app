@@ -536,4 +536,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adsPreferences => 'Ad preferences';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get backupExported => 'Backup exported';
+
+  @override
+  String get backupImported =>
+      'Backup imported — restart the app to see the restored data';
+
+  @override
+  String get backupFailed => 'Backup import failed';
+
+  @override
+  String get proFeatureBackup => 'Local backup export/import';
 }
