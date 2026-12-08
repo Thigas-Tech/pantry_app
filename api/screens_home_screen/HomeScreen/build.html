@@ -110,7 +110,7 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context, WidgetRef ref) {
-  final l10n = AppLocalizations.of(context)!;
+  final l10n = AppLocalizations.of(context);
   final entriesAsync = ref.watch(inventoryListProvider);
   final pantriesAsync = ref.watch(pantriesProvider);
   final activeId = ref.watch(activeInventoryProvider);
