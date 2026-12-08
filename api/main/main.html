@@ -94,33 +94,15 @@ product cache and runs the app inside a <a href="https://pub.dev/documentation/f
       final container = ProviderContainer();
       &#47;&#47; Persist every structured log entry to the rotating log file.
       setLogEntrySink(container.read(logFileWriterProvider).write);
-      try {
-        await container.read(notificationServiceProvider).initialize();
-        final db = await container.read(databaseProvider.future);
-        final removed = await const ProductDao().pruneStaleCache(
-          db,
-          _twoMonthsMillis(),
-        );
-        if (removed &gt; 0) {
-          logInfo(
-            &#39;Startup: pruned $removed stale cached products&#39;,
-            tag: &#39;lifecycle&#39;,
-          );
-        }
-      } on Exception catch (error, stackTrace) {
-        logError(
-          &#39;Startup initialization failed&#39;,
-          tag: &#39;lifecycle&#39;,
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
       runApp(
         UncontrolledProviderScope(
           container: container,
           child: const PantryApp(),
         ),
       );
+      &#47;&#47; Cold-start: run the blocking startup work (notifications, stale
+      &#47;&#47; cache prune) AFTER the first frame instead of before runApp.
+      unawaited(_postFrameStartup(container));
     },
     (error, stack) {
       logFatal(&#39;Error in root zone&#39;, error: error, stackTrace: stack);
