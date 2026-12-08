@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 import 'package:pantry_app/models/inventory_entry.dart';
 import 'package:pantry_app/utils/date_helpers.dart';
+import 'package:pantry_app/widgets/cached_product_image.dart';
 import 'package:pantry_app/widgets/nutriscore_badge.dart';
 
 /// A card showing one inventory entry on the home screen.
@@ -32,8 +33,13 @@ class InventoryCard extends StatelessWidget {
         onTap: onTap,
         leading: entry.product.imageUrl == null
             ? const CircleAvatar(child: Icon(Icons.inventory_2_outlined))
-            : CircleAvatar(
-                backgroundImage: NetworkImage(entry.product.imageUrl!),
+            : ClipOval(
+                child: CachedProductImage(
+                  barcode: entry.item.barcode,
+                  url: entry.product.imageUrl!,
+                  width: 40,
+                  height: 40,
+                ),
               ),
         title: Row(
           children: [
