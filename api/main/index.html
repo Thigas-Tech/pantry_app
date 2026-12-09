@@ -59,6 +59,14 @@
     </div>
 
     
+<section class="desc markdown">
+  <p>Entry point of the app: installs global error capture (framework, async and
+root-zone), wires the structured logger to the rotating log file,
+initializes local notifications, prunes the stale product cache and runs
+<a href="../app/PantryApp-class.html">PantryApp</a> inside a <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ProviderScope-class.html">ProviderScope</a>.
+Startup work that is not needed for the first frame is scheduled after it
+(non-blocking cold start).</p>
+</section>
 
 
 

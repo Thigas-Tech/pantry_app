@@ -236,7 +236,10 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="app/">app</a></span> 
 
 </dt>
-<dd>
+<dd>Root widget of the app: MaterialApp with theme, locale resolution (en/pt
+with system-locale fallback) and the <a href="screens_pantry_shell/PantryShell-class.html">PantryShell</a> navigation.
+Also wires diagnostics — a NavigatorObserver recording route breadcrumbs and
+an AppLifecycleListener flushing the log file on pause.
 </dd>
 
           <dt id="config">
@@ -250,7 +253,8 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="database_alias_dao/">database/alias_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the product_aliases table (ask-once mapping of receipt items to
+products).
 </dd>
 
           <dt id="database_helper">
@@ -264,63 +268,69 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="database_feedback_queue_dao/">database/feedback_queue_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the feedback_queue table, the offline outbox for in-app feedback
+reports.
 </dd>
 
           <dt id="inventories_dao">
   <span class="name"><a href="database_inventories_dao/">database/inventories_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the inventories (pantries) table, including seeding the default
+'Home' pantry.
 </dd>
 
           <dt id="inventory_dao">
   <span class="name"><a href="database_inventory_dao/">database/inventory_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for inventory items, including the join with products used by the home
+list.
 </dd>
 
           <dt id="price_entry_dao">
   <span class="name"><a href="database_price_entry_dao/">database/price_entry_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD and SQL aggregations for price_entries (latest per store, cheapest
+store, monthly spending).
 </dd>
 
           <dt id="product_dao">
   <span class="name"><a href="database_product_dao/">database/product_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the products cache table, including the protobuf payload BLOB
+column and ETag.
 </dd>
 
           <dt id="receipt_dao">
   <span class="name"><a href="database_receipt_dao/">database/receipt_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the receipts and receipt_items tables, including the pending_fetch
+outbox queries.
 </dd>
 
           <dt id="scan_history_dao">
   <span class="name"><a href="database_scan_history_dao/">database/scan_history_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the scan_history table (last 50 barcodes, most recent first).
 </dd>
 
           <dt id="shopping_list_dao">
   <span class="name"><a href="database_shopping_list_dao/">database/shopping_list_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the shopping_list table with explicit sort order.
 </dd>
 
           <dt id="store_dao">
   <span class="name"><a href="database_store_dao/">database/store_dao</a></span> 
 
 </dt>
-<dd>
+<dd>CRUD for the stores table with case-insensitive name upsert.
 </dd>
 
           <dt id="product_cache.pb">
@@ -369,399 +379,478 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="main/">main</a></span> 
 
 </dt>
-<dd>
+<dd>Entry point of the app: installs global error capture (framework, async and
+root-zone), wires the structured logger to the rotating log file,
+initializes local notifications, prunes the stale product cache and runs
+<a href="app/PantryApp-class.html">PantryApp</a> inside a <a href="https://pub.dev/documentation/flutter_riverpod/3.1.0/flutter_riverpod/ProviderScope-class.html">ProviderScope</a>.
+Startup work that is not needed for the first frame is scheduled after it
+(non-blocking cold start).
 </dd>
 
           <dt id="changelog_entry">
   <span class="name"><a href="models_changelog_entry/">models/changelog_entry</a></span> 
 
 </dt>
-<dd>
+<dd>One version's what's-new entry, parsed from
+<code>assets/changelog/whats_new_&lt;lang&gt;.json</code>.
 </dd>
 
           <dt id="feedback_report">
   <span class="name"><a href="models_feedback_report/">models/feedback_report</a></span> 
 
 </dt>
-<dd>
+<dd>A feedback report in the offline outbox: type, message, optional redacted
+diagnostics bundle, status and retry counter.
 </dd>
 
           <dt id="inventory_entry">
   <span class="name"><a href="models_inventory_entry/">models/inventory_entry</a></span> 
 
 </dt>
-<dd>
+<dd>An <a href="models_inventory_item/InventoryItem-class.html">InventoryItem</a> joined with its <a href="models_product/Product-class.html">Product</a>, as rendered on the home
+screen.
 </dd>
 
           <dt id="inventory_item">
   <span class="name"><a href="models_inventory_item/">models/inventory_item</a></span> 
 
 </dt>
-<dd>
+<dd>An item stored in a pantry: product barcode plus quantity, unit, expiry date
+and storage location.
 </dd>
 
           <dt id="pantry">
   <span class="name"><a href="models_pantry/">models/pantry</a></span> 
 
 </dt>
-<dd>
+<dd>A named pantry (inventory), e.g.
+'Home' or 'Work'.
 </dd>
 
           <dt id="price_entry">
   <span class="name"><a href="models_price_entry/">models/price_entry</a></span> 
 
 </dt>
-<dd>
+<dd>A single recorded price of a product at a store; the barcode intentionally
+has no foreign key so history survives cache pruning.
 </dd>
 
           <dt id="pro_entitlement">
   <span class="name"><a href="models_pro_entitlement/">models/pro_entitlement</a></span> 
 
 </dt>
-<dd>
+<dd>Locally cached Pro entitlement; v1 validates client-side only (purchase
+token hash), a documented residual risk since there is no backend yet.
 </dd>
 
           <dt id="product">
   <span class="name"><a href="models_product/">models/product</a></span> 
 
 </dt>
-<dd>
+<dd>A product known to the app, from Open Food Facts or manual entry; serializes
+to/from the protobuf payload stored in the cache (lib/generated).
 </dd>
 
           <dt id="product_alias">
   <span class="name"><a href="models_product_alias/">models/product_alias</a></span> 
 
 </dt>
-<dd>
+<dd>Ask-once mapping of a store receipt item (CNPJ + cProd + normalized
+description) to an app product barcode.
 </dd>
 
           <dt id="receipt">
   <span class="name"><a href="models_receipt/">models/receipt</a></span> 
 
 </dt>
-<dd>
+<dd>A stored NFC-e receipt (model 65); only the 44-digit access key is kept,
+never the full QR URL (LGPD).
 </dd>
 
           <dt id="receipt_item">
   <span class="name"><a href="models_receipt_item/">models/receipt_item</a></span> 
 
 </dt>
-<dd>
+<dd>One line item of a fiscal receipt (det/prod in the NFC-e XML).
 </dd>
 
           <dt id="scan_history_entry">
   <span class="name"><a href="models_scan_history_entry/">models/scan_history_entry</a></span> 
 
 </dt>
-<dd>
+<dd>A recently scanned barcode kept on-device for quick re-access (last 50).
 </dd>
 
           <dt id="shopping_item">
   <span class="name"><a href="models_shopping_item/">models/shopping_item</a></span> 
 
 </dt>
-<dd>
+<dd>An item on a pantry's shopping list.
 </dd>
 
           <dt id="store">
   <span class="name"><a href="models_store/">models/store</a></span> 
 
 </dt>
-<dd>
+<dd>A store (name + optional CNPJ) where the user records prices.
 </dd>
 
           <dt id="ads_provider">
   <span class="name"><a href="providers_ads_provider/">providers/ads_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for ads: UMP consent state (requested once per launch),
+the ads gateway, and banner visibility (consent granted and user is not
+Pro).
 </dd>
 
           <dt id="backup_provider">
   <span class="name"><a href="providers_backup_provider/">providers/backup_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the Pro local backup feature: export/import of a zip
+containing the SQLite database and the cached WebP images, including the
+file-picker and share-sheet glue.
 </dd>
 
           <dt id="changelog_provider">
   <span class="name"><a href="providers_changelog_provider/">providers/changelog_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the what's-new changelog: current app version, unseen
+entries for the active locale, and the mark-as-seen action.
 </dd>
 
           <dt id="connectivity_provider">
   <span class="name"><a href="providers_connectivity_provider/">providers/connectivity_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for internet connectivity; every change is recorded as a
+breadcrumb and drives the offline outboxes (receipt fetch, feedback queue).
 </dd>
 
           <dt id="database_provider">
   <span class="name"><a href="providers_database_provider/">providers/database_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the shared <a href="database_database_helper/DatabaseHelper-class.html">DatabaseHelper</a> singleton and the open
+<a href="https://pub.dev/documentation/sqflite_common/2.5.8/sqflite/Database-class.html">Database</a>; invalidate to reload data.
 </dd>
 
           <dt id="diagnostics_provider">
   <span class="name"><a href="providers_diagnostics_provider/">providers/diagnostics_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for diagnostics: the rotating on-disk log writer, the in-
+memory log buffer and the breadcrumbs used by the feedback diagnostics
+bundle.
 </dd>
 
           <dt id="entitlement_provider">
   <span class="name"><a href="providers_entitlement_provider/">providers/entitlement_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the Pantry Pro entitlement: purchase gateway, cached
+entitlement, restore-on-launch and the pantry-limit gating state.
 </dd>
 
           <dt id="feedback_provider">
   <span class="name"><a href="providers_feedback_provider/">providers/feedback_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for in-app feedback: the delivery service, the offline
+queue count (Settings badge) and the send action.
 </dd>
 
           <dt id="inventory_provider">
   <span class="name"><a href="providers_inventory_provider/">providers/inventory_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the active pantry's inventory: joined item+product
+entries grouped by expiry status, plus add/update/remove mutations.
 </dd>
 
           <dt id="notification_provider">
   <span class="name"><a href="providers_notification_provider/">providers/notification_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for local notifications (expiry reminders) backed by
+flutter_local_notifications.
 </dd>
 
           <dt id="off_provider">
   <span class="name"><a href="providers_off_provider/">providers/off_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the Open Food Facts layer: the HTTP client and the
+offline-first product repository.
 </dd>
 
           <dt id="pantry_provider">
   <span class="name"><a href="providers_pantry_provider/">providers/pantry_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for pantries (inventories): list, active-pantry selection
+and create/rename/delete with the free-tier limit.
 </dd>
 
           <dt id="price_provider">
   <span class="name"><a href="providers_price_provider/">providers/price_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for price history: entries per barcode, per-store series
+for the charts, cheapest-store and monthly-spending aggregations.
 </dd>
 
           <dt id="pro_products_provider">
   <span class="name"><a href="providers_pro_products_provider/">providers/pro_products_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the Play Billing product catalog shown on the paywall
+(empty when monetization is disabled for the build).
 </dd>
 
           <dt id="receipt_provider">
   <span class="name"><a href="providers_receipt_provider/">providers/receipt_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the NFC-e receipt flow: consulta client, import
+service, pending-fetch outbox and alias-resolution state.
 </dd>
 
           <dt id="scan_history_provider">
   <span class="name"><a href="providers_scan_history_provider/">providers/scan_history_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod provider for the recent scan history (last 50 barcodes).
 </dd>
 
           <dt id="settings_provider">
   <span class="name"><a href="providers_settings_provider/">providers/settings_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for user settings persisted in SharedPreferences: theme
+mode, locale, notifications, Pro state and related flags.
 </dd>
 
           <dt id="shopping_list_provider">
   <span class="name"><a href="providers_shopping_list_provider/">providers/shopping_list_provider</a></span> 
 
 </dt>
-<dd>
+<dd>Riverpod providers for the shopping list of the active pantry and its
+mutations.
 </dd>
 
           <dt id="add_product_screen">
   <span class="name"><a href="screens_add_product_screen/">screens/add_product_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Manual product entry form (name, brand, image, etc.) for unknown barcodes or
+offline use; products created here always get source 'manual' (AGENTS.md
+rule 3).
 </dd>
 
           <dt id="add_to_inventory_screen">
   <span class="name"><a href="screens_add_to_inventory_screen/">screens/add_to_inventory_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Form to add a scanned product to the active pantry (quantity, unit, expiry
+date, location) or to edit an existing item; schedules the expiry
+notifications.
 </dd>
 
           <dt id="feedback_screen">
   <span class="name"><a href="screens_feedback_screen/">screens/feedback_screen</a></span> 
 
 </dt>
-<dd>
+<dd>In-app feedback form (bug / feature / other) with an optional redacted
+diagnostics attachment; delivered as a pre-filled GitHub issue in the user's
+browser (mailto fallback), queued offline when needed.
 </dd>
 
           <dt id="home_screen">
   <span class="name"><a href="screens_home_screen/">screens/home_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Home tab: the active pantry's items grouped by expiry status (expired,
+expiring soon, ok), with scan and manual-add actions.
 </dd>
 
           <dt id="manage_inventories_screen">
   <span class="name"><a href="screens_manage_inventories_screen/">screens/manage_inventories_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Screen to list, create, rename, delete and switch pantries; enforces the
+free-tier pantry limit with a Pro upsell.
 </dd>
 
           <dt id="metrics_screen">
   <span class="name"><a href="screens_metrics_screen/">screens/metrics_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Data tab: spending metrics with fl_chart (monthly bar chart, per-store pie
+chart, totals) so the user can make data-driven shopping decisions.
 </dd>
 
           <dt id="pantry_shell">
   <span class="name"><a href="screens_pantry_shell/">screens/pantry_shell</a></span> 
 
 </dt>
-<dd>
+<dd>Navigation shell with the bottom navigation bar (Home, Shopping, Scan, Data,
+Settings), the banner-ad slot, the what's-new sheet on update and the
+pending-receipt retry wiring.
 </dd>
 
           <dt id="price_history_screen">
   <span class="name"><a href="screens_price_history_screen/">screens/price_history_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Price history for one product: multi-series line chart (one line per store),
+the entry list and the cheapest-store card; entry point to the add-price
+sheet.
 </dd>
 
           <dt id="pro_screen">
   <span class="name"><a href="screens_pro_screen/">screens/pro_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Paywall screen listing the purchasable Pro products with localized prices;
+starts the Play Billing flow and shows the active state when the user is
+already Pro.
 </dd>
 
           <dt id="product_detail_screen">
   <span class="name"><a href="screens_product_detail_screen/">screens/product_detail_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Product detail: cached WebP image, Nutri-Score, origin and actions (add to
+pantry / shopping list), plus the entry point to the price history.
 </dd>
 
           <dt id="receipt_review_screen">
   <span class="name"><a href="screens_receipt_review_screen/">screens/receipt_review_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Review screen after scanning an NFC-e QR code: store, date, total and line
+items; unknown items are identified once (stored as an alias) and the
+receipt is imported into a pantry.
 </dd>
 
           <dt id="scanner_screen">
   <span class="name"><a href="screens_scanner_screen/">screens/scanner_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Barcode / NFC-e scanner: routes barcodes to the product lookup and NFC-e QR
+codes to the receipt review flow; records scan history.
 </dd>
 
           <dt id="settings_screen">
   <span class="name"><a href="screens_settings_screen/">screens/settings_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Settings: theme, locale, notifications, ads consent, Pro and backup,
+changelog, feedback and privacy (wipe fiscal data).
 </dd>
 
           <dt id="shopping_list_screen">
   <span class="name"><a href="screens_shopping_list_screen/">screens/shopping_list_screen</a></span> 
 
 </dt>
-<dd>
+<dd>Shopping list tab of the active pantry: add, toggle, delete and move
+purchased items into the pantry.
 </dd>
 
           <dt id="ad_service">
   <span class="name"><a href="services_ad_service/">services/ad_service</a></span> 
 
 </dt>
-<dd>
+<dd>Abstraction over Google Mobile Ads (AdMob) so tests can fake it: SDK init,
+consent-gated banner loading and ad-unit-id resolution (--dart-define, with
+Google's test id as fallback).
 </dd>
 
           <dt id="backup_service">
   <span class="name"><a href="services_backup_service/">services/backup_service</a></span> 
 
 </dt>
-<dd>
+<dd>Pro local backup: exports a zip with the SQLite database (WAL-checkpointed)
+and every cached WebP product image; import validates and replaces both,
+keeping the previous database as .preimport.
 </dd>
 
           <dt id="changelog_service">
   <span class="name"><a href="services_changelog_service/">services/changelog_service</a></span> 
 
 </dt>
-<dd>
+<dd>Loads the localized what's-new entries from assets and tracks the last seen
+app version in SharedPreferences, so the changelog sheet opens once per
+update.
 </dd>
 
           <dt id="consent_service">
   <span class="name"><a href="services_consent_service/">services/consent_service</a></span> 
 
 </dt>
-<dd>
+<dd>Abstraction over the UMP consent flow (native MethodChannel on Android) so
+tests can fake it; maps the SDK result to a simple consent state checked
+before any ad load.
 </dd>
 
           <dt id="diagnostics_service">
   <span class="name"><a href="services_diagnostics_service/">services/diagnostics_service</a></span> 
 
 </dt>
-<dd>
+<dd>Builds the redacted, allowlist-only diagnostics bundle (app version, OS,
+device model, aggregate db counts, recent logs, breadcrumbs) that can be
+attached to a feedback report only with explicit user opt-in.
+Never contains identifiers, credentials or user data.
 </dd>
 
           <dt id="feedback_service">
   <span class="name"><a href="services_feedback_service/">services/feedback_service</a></span> 
 
 </dt>
-<dd>
+<dd>Delivers in-app feedback as a pre-filled GitHub issue URL via url_launcher
+(mailto fallback), with an offline queue and exponential-backoff retries on
+connectivity restore.
 </dd>
 
           <dt id="log_file_writer">
   <span class="name"><a href="services_log_file_writer/">services/log_file_writer</a></span> 
 
 </dt>
-<dd>
+<dd>Rotating on-disk log file (JSON lines, size-capped with numbered backups)
+fed by the structured logger; writes are queued and flushed on app lifecycle
+pause.
+The file never leaves the device unless the user attaches it to a feedback
+report.
 </dd>
 
           <dt id="nfce_client">
   <span class="name"><a href="services_nfce_client/">services/nfce_client</a></span> 
 
 </dt>
-<dd>
+<dd>HTTP client for the per-UF SEFAZ NFC-e public consulta: fetches by the full
+QR URL (chave-only consulta often requires a CAPTCHA), with gzip, timeouts
+and captcha/404/503 classification; injectable http.Client for tests.
 </dd>
 
           <dt id="nfce_parser">
   <span class="name"><a href="services_nfce_parser/">services/nfce_parser</a></span> 
 
 </dt>
-<dd>
+<dd>Parses the NFC-e XML (package:xml) into receipt, items and store — ignoring
+dest/CPF — plus a best-effort parser for the DANFE HTML consulta page.
 </dd>
 
           <dt id="nfce_qr_parser">
   <span class="name"><a href="services_nfce_qr_parser/">services/nfce_qr_parser</a></span> 
 
 </dt>
-<dd>
+<dd>Parses NFC-e QR Code URLs (v1 chNFe=, v2/v3 p=chave|..., NT 2025.001) and
+validates the 44-digit access key (model 65, UF, mod-11 check digit).
+The full URL is transient: never logged or stored, since it can carry the
+consumer's CPF.
 </dd>
 
           <dt id="nfce_uf_registry">
@@ -775,63 +864,78 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="services_notification_service/">services/notification_service</a></span> 
 
 </dt>
-<dd>
+<dd>Schedules and cancels local expiry reminders (one day before and one on the
+expiry date, 9:00 local) via flutter_local_notifications.
 </dd>
 
           <dt id="off_api_client">
   <span class="name"><a href="services_off_api_client/">services/off_api_client</a></span> 
 
 </dt>
-<dd>
+<dd>Open Food Facts HTTP client with an injectable http.Client: product lookup
+with ETag/If-None-Match (304), Accept-Encoding gzip, and 429/Retry-After
+rate-limit classification.
 </dd>
 
           <dt id="off_submit_service">
   <span class="name"><a href="services_off_submit_service/">services/off_submit_service</a></span> 
 
 </dt>
-<dd>
+<dd>Submits user-created products and product photos to Open Food Facts via the
+official openfoodfacts-dart client; credentials come from --dart-define (CI
+secrets) and the service is a no-op when they are absent.
 </dd>
 
           <dt id="price_service">
   <span class="name"><a href="services_price_service/">services/price_service</a></span> 
 
 </dt>
-<dd>
+<dd>Records and queries per-store price history using the outbox model
+(local_only -&gt; pending -&gt; synced) for the future gRPC backend; entries
+survive product-cache pruning.
 </dd>
 
           <dt id="product_image_cache">
   <span class="name"><a href="services_product_image_cache/">services/product_image_cache</a></span> 
 
 </dt>
-<dd>
+<dd>Downloads product images once, re-encodes them as WebP (smaller than the
+JPEG/PNG served by OFF) and stores them in the cache dir keyed by barcode.
 </dd>
 
           <dt id="product_repository">
   <span class="name"><a href="services_product_repository/">services/product_repository</a></span> 
 
 </dt>
-<dd>
+<dd>Offline-first product cache: local SQLite (protobuf payload + ETag) first,
+OFF API fetch when missing or stale; manual products are never overwritten
+by API data.
 </dd>
 
           <dt id="purchase_gateway">
   <span class="name"><a href="services_purchase_gateway/">services/purchase_gateway</a></span> 
 
 </dt>
-<dd>
+<dd>Fakeable abstraction over Google Play Billing (in_app_purchase):
+availability, product query, purchase event stream, restorePurchases and
+server verification data.
 </dd>
 
           <dt id="receipt_import_service">
   <span class="name"><a href="services_receipt_import_service/">services/receipt_import_service</a></span> 
 
 </dt>
-<dd>
+<dd>Idempotent NFC-e import: fetch (with a pending_fetch offline outbox), parse,
+ask-once alias resolution (cEAN cache first, then the per-store alias), and
+add the items to a pantry with last price/store; undo supported.
 </dd>
 
           <dt id="date_helpers">
   <span class="name"><a href="utils_date_helpers/">utils/date_helpers</a></span> 
 
 </dt>
-<dd>
+<dd>Expiry-date helpers: ISO-8601 parsing and expired / expiring-soon
+classification used by the home screen chips.
 </dd>
 
           <dt id="log_redactor">
@@ -852,56 +956,63 @@ flake.nix                 # NixOS 26.05 dev shell (Flutter + Android SDK + proto
   <span class="name"><a href="utils_snackbar_helper/">utils/snackbar_helper</a></span> 
 
 </dt>
-<dd>
+<dd>Centralized snackbar feedback (AGENTS.md rule 5) so styling and duration
+stay consistent, with undo support for destructive actions.
 </dd>
 
           <dt id="add_price_sheet">
   <span class="name"><a href="widgets_add_price_sheet/">widgets/add_price_sheet</a></span> 
 
 </dt>
-<dd>
+<dd>Bottom sheet form to record a price for a product at a store (store name,
+price, date, optional receipt photo).
 </dd>
 
           <dt id="banner_ad_box">
   <span class="name"><a href="widgets_banner_ad_box/">widgets/banner_ad_box</a></span> 
 
 </dt>
-<dd>
+<dd>Bottom banner-ad slot rendered above the navigation bar when ads are enabled
+(consent granted and not Pro); renders nothing otherwise.
 </dd>
 
           <dt id="cached_product_image">
   <span class="name"><a href="widgets_cached_product_image/">widgets/cached_product_image</a></span> 
 
 </dt>
-<dd>
+<dd>Product image widget backed by the local WebP cache, with placeholder and
+error fallbacks.
 </dd>
 
           <dt id="empty_pantry">
   <span class="name"><a href="widgets_empty_pantry/">widgets/empty_pantry</a></span> 
 
 </dt>
-<dd>
+<dd>Empty-state widget shown when the active pantry has no items.
 </dd>
 
           <dt id="inventory_card">
   <span class="name"><a href="widgets_inventory_card/">widgets/inventory_card</a></span> 
 
 </dt>
-<dd>
+<dd>Card for one inventory entry on the home screen: cached image, name,
+quantity, expiry chip and Nutri-Score badge.
 </dd>
 
           <dt id="nutriscore_badge">
   <span class="name"><a href="widgets_nutriscore_badge/">widgets/nutriscore_badge</a></span> 
 
 </dt>
-<dd>
+<dd>Colored rounded badge for a Nutri-Score grade (a-e); shrinks to nothing when
+the grade is absent.
 </dd>
 
           <dt id="whats_new_sheet">
   <span class="name"><a href="widgets_whats_new_sheet/">widgets/whats_new_sheet</a></span> 
 
 </dt>
-<dd>
+<dd>Bottom sheet listing changelog entries; shown automatically on the first
+launch after an update, or manually from Settings.
 </dd>
 
         </dl>
