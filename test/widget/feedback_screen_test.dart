@@ -1,3 +1,7 @@
+/// Widget tests for the feedback screen: validation, diagnostics opt-in and
+/// queueing with fake services.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

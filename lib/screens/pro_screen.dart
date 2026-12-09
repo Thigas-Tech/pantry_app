@@ -1,3 +1,8 @@
+/// Paywall screen listing the purchasable Pro products with localized prices;
+/// starts the Play Billing flow and shows the active state when the user is
+/// already Pro.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

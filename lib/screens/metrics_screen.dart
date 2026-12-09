@@ -1,3 +1,7 @@
+/// Data tab: spending metrics with fl_chart (monthly bar chart, per-store pie
+/// chart, totals) so the user can make data-driven shopping decisions.
+library;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,3 +1,7 @@
+/// Downloads product images once, re-encodes them as WebP (smaller than the
+/// JPEG/PNG served by OFF) and stores them in the cache dir keyed by barcode.
+library;
+
 import 'dart:io';
 import 'dart:typed_data';
 

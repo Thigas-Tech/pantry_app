@@ -1,3 +1,7 @@
+/// A named pantry (inventory), e.g.
+/// 'Home' or 'Work'.
+library;
+
 /// A named pantry (inventory), for example 'Home' or 'Work'.
 class Pantry {
   /// Creates a pantry.

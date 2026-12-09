@@ -1,3 +1,7 @@
+/// Migration tests: a database created at each old version upgrades to the
+/// current schema without data loss (sqflite_common_ffi).
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/price_entry_dao.dart';

@@ -1,3 +1,7 @@
+/// CRUD for the receipts and receipt_items tables, including the pending_fetch
+/// outbox queries.
+library;
+
 import 'package:pantry_app/models/receipt.dart';
 import 'package:pantry_app/models/receipt_item.dart';
 import 'package:sqflite/sqflite.dart';

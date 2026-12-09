@@ -1,3 +1,7 @@
+/// Riverpod providers for the Pantry Pro entitlement: purchase gateway, cached
+/// entitlement, restore-on-launch and the pantry-limit gating state.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pantry_app/config.dart';

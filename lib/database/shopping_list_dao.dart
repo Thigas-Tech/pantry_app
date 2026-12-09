@@ -1,3 +1,6 @@
+/// CRUD for the shopping_list table with explicit sort order.
+library;
+
 import 'package:pantry_app/models/shopping_item.dart';
 import 'package:sqflite/sqflite.dart';
 

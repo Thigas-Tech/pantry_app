@@ -1,3 +1,7 @@
+/// CRUD for inventory items, including the join with products used by the home
+/// list.
+library;
+
 import 'package:pantry_app/models/inventory_entry.dart';
 import 'package:pantry_app/models/inventory_item.dart';
 import 'package:sqflite/sqflite.dart';

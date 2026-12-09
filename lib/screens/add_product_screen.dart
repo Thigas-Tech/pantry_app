@@ -1,3 +1,8 @@
+/// Manual product entry form (name, brand, image, etc.) for unknown barcodes or
+/// offline use; products created here always get source 'manual' (AGENTS.md
+/// rule 3).
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

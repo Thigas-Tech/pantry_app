@@ -1,3 +1,8 @@
+/// Review screen after scanning an NFC-e QR code: store, date, total and line
+/// items; unknown items are identified once (stored as an alias) and the
+/// receipt is imported into a pantry.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

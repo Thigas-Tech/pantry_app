@@ -1,3 +1,7 @@
+/// Product detail: cached WebP image, Nutri-Score, origin and actions (add to
+/// pantry / shopping list), plus the entry point to the price history.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';

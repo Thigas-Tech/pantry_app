@@ -1,3 +1,7 @@
+/// CRUD for the products cache table, including the protobuf payload BLOB
+/// column and ETag.
+library;
+
 import 'package:pantry_app/generated/product_cache.pb.dart' as pb;
 import 'package:pantry_app/models/product.dart';
 import 'package:sqflite/sqflite.dart';

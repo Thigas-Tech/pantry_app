@@ -1,3 +1,8 @@
+/// Records and queries per-store price history using the outbox model
+/// (local_only -> pending -> synced) for the future gRPC backend; entries
+/// survive product-cache pruning.
+library;
+
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/price_entry_dao.dart';
 import 'package:pantry_app/database/store_dao.dart';

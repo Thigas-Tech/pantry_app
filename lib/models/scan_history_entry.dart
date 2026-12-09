@@ -1,3 +1,6 @@
+/// A recently scanned barcode kept on-device for quick re-access (last 50).
+library;
+
 /// A recently scanned barcode kept on the device for quick re-access.
 class ScanHistoryEntry {
   /// Creates a scan history entry.

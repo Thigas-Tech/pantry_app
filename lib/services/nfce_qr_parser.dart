@@ -1,3 +1,9 @@
+/// Parses NFC-e QR Code URLs (v1 chNFe=, v2/v3 p=chave|..., NT 2025.001) and
+/// validates the 44-digit access key (model 65, UF, mod-11 check digit).
+/// The full URL is transient: never logged or stored, since it can carry the
+/// consumer's CPF.
+library;
+
 import 'package:pantry_app/services/nfce_uf_registry.dart';
 
 /// Data extracted from an NFC-e QR Code URL.

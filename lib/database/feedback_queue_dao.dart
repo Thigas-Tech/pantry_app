@@ -1,3 +1,7 @@
+/// CRUD for the feedback_queue table, the offline outbox for in-app feedback
+/// reports.
+library;
+
 import 'package:pantry_app/models/feedback_report.dart';
 import 'package:sqflite/sqflite.dart';
 

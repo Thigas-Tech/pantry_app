@@ -1,3 +1,7 @@
+/// Riverpod providers for in-app feedback: the delivery service, the offline
+/// queue count (Settings badge) and the send action.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/feedback_queue_dao.dart';
 import 'package:pantry_app/providers/database_provider.dart';

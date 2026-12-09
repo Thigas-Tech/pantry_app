@@ -1,3 +1,7 @@
+/// Unit tests for the product protobuf roundtrip (toProto -> bytes ->
+/// fromProto) used by the cache payload.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/generated/product_cache.pb.dart' as pb;
 import 'package:pantry_app/models/product.dart';

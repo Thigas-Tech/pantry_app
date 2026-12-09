@@ -1,3 +1,7 @@
+/// Barcode / NFC-e scanner: routes barcodes to the product lookup and NFC-e QR
+/// codes to the receipt review flow; records scan history.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';

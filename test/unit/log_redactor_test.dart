@@ -1,3 +1,7 @@
+/// Unit tests for the log redactor: CPF/CNPJ/email/phone/card/CEP and token
+/// patterns never reach the logs.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/utils/log_redactor.dart';
 

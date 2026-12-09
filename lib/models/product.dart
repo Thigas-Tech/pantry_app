@@ -1,3 +1,7 @@
+/// A product known to the app, from Open Food Facts or manual entry; serializes
+/// to/from the protobuf payload stored in the cache (lib/generated).
+library;
+
 import 'package:fixnum/fixnum.dart' show Int64;
 import 'package:pantry_app/generated/product_cache.pb.dart' as pb;
 

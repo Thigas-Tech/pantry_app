@@ -1,3 +1,7 @@
+/// CRUD for the inventories (pantries) table, including seeding the default
+/// 'Home' pantry.
+library;
+
 import 'package:pantry_app/models/pantry.dart';
 import 'package:sqflite/sqflite.dart';
 

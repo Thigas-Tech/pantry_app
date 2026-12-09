@@ -1,3 +1,7 @@
+/// An [InventoryItem] joined with its [Product], as rendered on the home
+/// screen.
+library;
+
 import 'package:pantry_app/models/inventory_item.dart';
 import 'package:pantry_app/models/product.dart';
 

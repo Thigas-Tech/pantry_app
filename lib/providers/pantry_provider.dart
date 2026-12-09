@@ -1,3 +1,7 @@
+/// Riverpod providers for pantries (inventories): list, active-pantry selection
+/// and create/rename/delete with the free-tier limit.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/inventories_dao.dart';
 import 'package:pantry_app/models/pantry.dart';

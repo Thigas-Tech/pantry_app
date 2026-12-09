@@ -1,3 +1,7 @@
+/// Unit tests for the NFC-e QR Code parser: v1/v2/v3 formats, UF derivation and
+/// mod-11 check-digit validation.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/services/nfce_qr_parser.dart';
 

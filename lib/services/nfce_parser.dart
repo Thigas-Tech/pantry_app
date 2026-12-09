@@ -1,3 +1,7 @@
+/// Parses the NFC-e XML (package:xml) into receipt, items and store — ignoring
+/// dest/CPF — plus a best-effort parser for the DANFE HTML consulta page.
+library;
+
 import 'package:xml/xml.dart';
 
 /// One parsed receipt line item (`det/prod`).

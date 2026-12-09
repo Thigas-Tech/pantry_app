@@ -1,3 +1,7 @@
+/// Riverpod providers for the shared [DatabaseHelper] singleton and the open
+/// [Database]; invalidate to reload data.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:sqflite/sqflite.dart';

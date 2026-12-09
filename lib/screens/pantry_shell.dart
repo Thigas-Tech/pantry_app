@@ -1,3 +1,8 @@
+/// Navigation shell with the bottom navigation bar (Home, Shopping, Scan, Data,
+/// Settings), the banner-ad slot, the what's-new sheet on update and the
+/// pending-receipt retry wiring.
+library;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';

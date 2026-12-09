@@ -1,3 +1,7 @@
+/// Riverpod providers for price history: entries per barcode, per-store series
+/// for the charts, cheapest-store and monthly-spending aggregations.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/price_entry_dao.dart';
 import 'package:pantry_app/database/store_dao.dart';

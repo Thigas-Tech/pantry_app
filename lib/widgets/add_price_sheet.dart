@@ -1,3 +1,7 @@
+/// Bottom sheet form to record a price for a product at a store (store name,
+/// price, date, optional receipt photo).
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

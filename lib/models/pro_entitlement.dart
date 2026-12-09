@@ -1,3 +1,7 @@
+/// Locally cached Pro entitlement; v1 validates client-side only (purchase
+/// token hash), a documented residual risk since there is no backend yet.
+library;
+
 import 'dart:convert';
 
 /// A locally cached Pro entitlement (purchase proof).

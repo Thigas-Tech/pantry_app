@@ -1,3 +1,7 @@
+/// A feedback report in the offline outbox: type, message, optional redacted
+/// diagnostics bundle, status and retry counter.
+library;
+
 /// Kind of feedback report. Each value maps to an issue form template on
 /// GitHub (see `.github/ISSUE_TEMPLATE/`).
 enum FeedbackType {

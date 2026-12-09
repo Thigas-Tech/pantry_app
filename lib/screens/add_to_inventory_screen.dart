@@ -1,3 +1,8 @@
+/// Form to add a scanned product to the active pantry (quantity, unit, expiry
+/// date, location) or to edit an existing item; schedules the expiry
+/// notifications.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

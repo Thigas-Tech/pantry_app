@@ -1,3 +1,7 @@
+/// Product image widget backed by the local WebP cache, with placeholder and
+/// error fallbacks.
+library;
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';

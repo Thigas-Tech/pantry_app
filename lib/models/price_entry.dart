@@ -1,3 +1,7 @@
+/// A single recorded price of a product at a store; the barcode intentionally
+/// has no foreign key so history survives cache pruning.
+library;
+
 /// A single recorded price of a product at a store.
 ///
 /// Price entries are never deleted when the product cache is pruned: the

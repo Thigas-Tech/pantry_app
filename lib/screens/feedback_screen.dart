@@ -1,3 +1,8 @@
+/// In-app feedback form (bug / feature / other) with an optional redacted
+/// diagnostics attachment; delivered as a pre-filled GitHub issue in the user's
+/// browser (mailto fallback), queued offline when needed.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

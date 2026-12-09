@@ -1,3 +1,7 @@
+/// Widget smoke test: the app boots into the shell with overridden providers
+/// (in-memory db, fake gateways).
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

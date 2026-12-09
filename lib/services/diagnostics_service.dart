@@ -1,3 +1,9 @@
+/// Builds the redacted, allowlist-only diagnostics bundle (app version, OS,
+/// device model, aggregate db counts, recent logs, breadcrumbs) that can be
+/// attached to a feedback report only with explicit user opt-in.
+/// Never contains identifiers, credentials or user data.
+library;
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pantry_app/utils/log_redactor.dart';

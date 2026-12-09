@@ -1,3 +1,8 @@
+/// Idempotent NFC-e import: fetch (with a pending_fetch offline outbox), parse,
+/// ask-once alias resolution (cEAN cache first, then the per-store alias), and
+/// add the items to a pantry with last price/store; undo supported.
+library;
+
 import 'package:pantry_app/database/alias_dao.dart';
 import 'package:pantry_app/database/inventory_dao.dart';
 import 'package:pantry_app/database/product_dao.dart';

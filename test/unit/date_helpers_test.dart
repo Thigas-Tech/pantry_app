@@ -1,3 +1,6 @@
+/// Unit tests for the expiry-date helpers.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/utils/date_helpers.dart';
 

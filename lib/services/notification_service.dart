@@ -1,3 +1,7 @@
+/// Schedules and cancels local expiry reminders (one day before and one on the
+/// expiry date, 9:00 local) via flutter_local_notifications.
+library;
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:pantry_app/utils/logger.dart';

@@ -1,3 +1,7 @@
+/// Unit tests for the structured in-memory logger (levels, buffer cap,
+/// breadcrumbs).
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/utils/logger.dart';
 

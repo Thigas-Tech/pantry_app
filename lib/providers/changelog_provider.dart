@@ -1,3 +1,7 @@
+/// Riverpod providers for the what's-new changelog: current app version, unseen
+/// entries for the active locale, and the mark-as-seen action.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/models/changelog_entry.dart';
 import 'package:pantry_app/providers/settings_provider.dart';
