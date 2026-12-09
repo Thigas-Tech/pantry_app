@@ -1,3 +1,7 @@
+/// CRUD and SQL aggregations for price_entries (latest per store, cheapest
+/// store, monthly spending).
+library;
+
 import 'package:pantry_app/models/price_entry.dart';
 import 'package:sqflite/sqflite.dart';
 

@@ -1,3 +1,8 @@
+/// Abstraction over the UMP consent flow (native MethodChannel on Android) so
+/// tests can fake it; maps the SDK result to a simple consent state checked
+/// before any ad load.
+library;
+
 import 'package:flutter/services.dart';
 
 /// Consent state for personalized ads, independent of the UMP SDK enums so

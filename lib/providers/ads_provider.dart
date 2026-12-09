@@ -1,3 +1,8 @@
+/// Riverpod providers for ads: UMP consent state (requested once per launch),
+/// the ads gateway, and banner visibility (consent granted and user is not
+/// Pro).
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/services/ad_service.dart';

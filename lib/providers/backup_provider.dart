@@ -1,3 +1,8 @@
+/// Riverpod providers for the Pro local backup feature: export/import of a zip
+/// containing the SQLite database and the cached WebP images, including the
+/// file-picker and share-sheet glue.
+library;
+
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';

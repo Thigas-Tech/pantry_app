@@ -1,3 +1,7 @@
+/// Screen to list, create, rename, delete and switch pantries; enforces the
+/// free-tier pantry limit with a Pro upsell.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

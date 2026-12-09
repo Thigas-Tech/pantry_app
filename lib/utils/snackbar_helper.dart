@@ -1,3 +1,7 @@
+/// Centralized snackbar feedback (AGENTS.md rule 5) so styling and duration
+/// stay consistent, with undo support for destructive actions.
+library;
+
 import 'package:flutter/material.dart';
 
 /// Centralized snackbar helper: every user-facing feedback goes through here

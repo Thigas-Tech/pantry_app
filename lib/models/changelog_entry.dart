@@ -1,3 +1,7 @@
+/// One version's what's-new entry, parsed from
+/// `assets/changelog/whats_new_<lang>.json`.
+library;
+
 /// One version's changelog entry, parsed from
 /// `assets/changelog/whats_new_<lang>.json`.
 class ChangelogEntry {

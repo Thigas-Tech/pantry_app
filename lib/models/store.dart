@@ -1,3 +1,6 @@
+/// A store (name + optional CNPJ) where the user records prices.
+library;
+
 /// A store where the user buys products (for price history).
 class Store {
   /// Creates a store.

@@ -1,3 +1,7 @@
+/// Riverpod providers for internet connectivity; every change is recorded as a
+/// breadcrumb and drives the offline outboxes (receipt fetch, feedback queue).
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:pantry_app/utils/logger.dart';

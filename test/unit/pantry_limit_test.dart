@@ -1,3 +1,6 @@
+/// Unit tests for the free-tier pantry limit and the Pro upsell gating.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/models/pantry.dart';

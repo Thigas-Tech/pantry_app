@@ -1,3 +1,7 @@
+/// Unit tests for the feedback delivery service: issue-URL building, mailto
+/// fallback and offline queueing (mocktail).
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pantry_app/database/database_helper.dart';

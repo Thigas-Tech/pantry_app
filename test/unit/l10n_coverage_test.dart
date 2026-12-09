@@ -1,3 +1,8 @@
+/// Guards the ARB files: every key in the English template must exist in all
+/// other locales with identical placeholders; fails when
+/// lib/l10n/untranslated.json is not empty.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

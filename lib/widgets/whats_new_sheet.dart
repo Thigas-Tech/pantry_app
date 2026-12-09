@@ -1,3 +1,7 @@
+/// Bottom sheet listing changelog entries; shown automatically on the first
+/// launch after an update, or manually from Settings.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

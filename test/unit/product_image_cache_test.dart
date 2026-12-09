@@ -1,3 +1,7 @@
+/// Unit tests for the WebP image cache: download, re-encode (RIFF/WEBP magic
+/// bytes), and cache hits (mocked http.Client + fake PathProvider).
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

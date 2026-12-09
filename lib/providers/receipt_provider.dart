@@ -1,3 +1,7 @@
+/// Riverpod providers for the NFC-e receipt flow: consulta client, import
+/// service, pending-fetch outbox and alias-resolution state.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/alias_dao.dart';
 import 'package:pantry_app/database/receipt_dao.dart';

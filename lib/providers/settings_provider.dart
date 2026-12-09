@@ -1,3 +1,7 @@
+/// Riverpod providers for user settings persisted in SharedPreferences: theme
+/// mode, locale, notifications, Pro state and related flags.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/models/pro_entitlement.dart';

@@ -1,3 +1,8 @@
+/// Pro local backup: exports a zip with the SQLite database (WAL-checkpointed)
+/// and every cached WebP product image; import validates and replaces both,
+/// keeping the previous database as .preimport.
+library;
+
 import 'dart:io';
 
 import 'package:archive/archive.dart';

@@ -1,3 +1,7 @@
+/// Expiry-date helpers: ISO-8601 parsing and expired / expiring-soon
+/// classification used by the home screen chips.
+library;
+
 /// Parses an ISO-8601 date string (yyyy-MM-dd) into a [DateTime] at midnight
 /// local time, or null when the string is empty or malformed.
 DateTime? parseExpiryDate(String? raw) {

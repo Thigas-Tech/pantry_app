@@ -1,3 +1,7 @@
+/// Unit tests for price-entry DAO aggregations (latest per store, cheapest,
+/// monthly spend) on in-memory SQLite.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/price_entry_dao.dart';

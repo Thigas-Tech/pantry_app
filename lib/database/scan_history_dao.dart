@@ -1,3 +1,6 @@
+/// CRUD for the scan_history table (last 50 barcodes, most recent first).
+library;
+
 import 'package:pantry_app/models/scan_history_entry.dart';
 import 'package:sqflite/sqflite.dart';
 

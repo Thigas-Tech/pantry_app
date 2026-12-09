@@ -1,3 +1,10 @@
+/// Rotating on-disk log file (JSON lines, size-capped with numbered backups)
+/// fed by the structured logger; writes are queued and flushed on app lifecycle
+/// pause.
+/// The file never leaves the device unless the user attaches it to a feedback
+/// report.
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

@@ -1,3 +1,8 @@
+/// End-to-end smoke test run on an Android emulator via `bash
+/// tool/e2e_emulator.sh` (Nix e2e shell): launches the real app and exercises
+/// the main navigation flow.
+library;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';

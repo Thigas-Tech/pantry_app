@@ -1,3 +1,8 @@
+/// Submits user-created products and product photos to Open Food Facts via the
+/// official openfoodfacts-dart client; credentials come from --dart-define (CI
+/// secrets) and the service is a no-op when they are absent.
+library;
+
 import 'dart:io';
 
 import 'package:openfoodfacts/openfoodfacts.dart';

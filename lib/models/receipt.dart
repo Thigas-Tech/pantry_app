@@ -1,3 +1,7 @@
+/// A stored NFC-e receipt (model 65); only the 44-digit access key is kept,
+/// never the full QR URL (LGPD).
+library;
+
 /// A fiscal receipt (NFC-e, model 65) fetched from the state SEFAZ portal.
 ///
 /// Only the 44-digit access key is stored — never the full QR URL, which can

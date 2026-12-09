@@ -1,3 +1,7 @@
+/// Ask-once mapping of a store receipt item (CNPJ + cProd + normalized
+/// description) to an app product barcode.
+library;
+
 /// Maps a store-internal receipt item (store CNPJ + `cProd` + normalized
 /// description) to an app product barcode, so the app asks the user only once
 /// per product per store ("ask once").

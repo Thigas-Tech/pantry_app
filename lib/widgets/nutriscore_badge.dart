@@ -1,3 +1,7 @@
+/// Colored rounded badge for a Nutri-Score grade (a-e); shrinks to nothing when
+/// the grade is absent.
+library;
+
 import 'package:flutter/material.dart';
 
 /// A small badge showing a Nutri-Score grade (a to e).

@@ -1,3 +1,7 @@
+/// Unit tests for the receipt import service with a mocked NfceClient:
+/// idempotency, ask-once aliases, offline path and undo.
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

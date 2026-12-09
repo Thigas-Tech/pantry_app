@@ -1,3 +1,8 @@
+/// Riverpod providers for diagnostics: the rotating on-disk log writer, the in-
+/// memory log buffer and the breadcrumbs used by the feedback diagnostics
+/// bundle.
+library;
+
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';

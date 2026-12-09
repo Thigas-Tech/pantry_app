@@ -1,3 +1,7 @@
+/// Unit tests for the ads providers: consent gating and banner visibility vs.
+/// Pro state.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/providers/ads_provider.dart';

@@ -1,3 +1,7 @@
+/// Fake PurchaseGateway for tests: controllable availability, products and
+/// purchase events, without touching the store.
+library;
+
 import 'dart:async';
 
 import 'package:in_app_purchase/in_app_purchase.dart';

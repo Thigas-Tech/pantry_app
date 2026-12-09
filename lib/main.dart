@@ -1,3 +1,11 @@
+/// Entry point of the app: installs global error capture (framework, async and
+/// root-zone), wires the structured logger to the rotating log file,
+/// initializes local notifications, prunes the stale product cache and runs
+/// [PantryApp] inside a [ProviderScope].
+/// Startup work that is not needed for the first frame is scheduled after it
+/// (non-blocking cold start).
+library;
+
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 

@@ -1,3 +1,7 @@
+/// Unit tests for the changelog service: asset parsing, locale fallback and
+/// last-seen-version tracking.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/models/changelog_entry.dart';
 import 'package:pantry_app/services/changelog_service.dart';

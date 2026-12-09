@@ -1,3 +1,6 @@
+/// Empty-state widget shown when the active pantry has no items.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';
 

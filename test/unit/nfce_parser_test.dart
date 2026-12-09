@@ -1,3 +1,6 @@
+/// Unit tests for the NFC-e XML parser using the fixture in test/fixtures.
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

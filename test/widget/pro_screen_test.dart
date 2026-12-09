@@ -1,3 +1,7 @@
+/// Widget tests for the paywall screen: product list, purchase/restore states
+/// with a fake PurchaseGateway.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

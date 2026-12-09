@@ -1,3 +1,7 @@
+/// Unit tests for the OFF HTTP client with a mocked http.Client: ETag/304,
+/// gzip, 429/Retry-After and error mapping.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

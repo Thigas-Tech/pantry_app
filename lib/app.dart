@@ -1,3 +1,9 @@
+/// Root widget of the app: MaterialApp with theme, locale resolution (en/pt
+/// with system-locale fallback) and the [PantryShell] navigation.
+/// Also wires diagnostics — a NavigatorObserver recording route breadcrumbs and
+/// an AppLifecycleListener flushing the log file on pause.
+library;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';

@@ -1,3 +1,6 @@
+/// An item on a pantry's shopping list.
+library;
+
 /// An item on the shopping list of a pantry.
 class ShoppingItem {
   /// Creates a shopping item.

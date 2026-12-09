@@ -1,3 +1,7 @@
+/// Riverpod providers for the active pantry's inventory: joined item+product
+/// entries grouped by expiry status, plus add/update/remove mutations.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/inventory_dao.dart';
 import 'package:pantry_app/database/product_dao.dart';

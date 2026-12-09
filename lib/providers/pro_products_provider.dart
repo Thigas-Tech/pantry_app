@@ -1,3 +1,7 @@
+/// Riverpod providers for the Play Billing product catalog shown on the paywall
+/// (empty when monetization is disabled for the build).
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/providers/entitlement_provider.dart';
 import 'package:pantry_app/services/purchase_gateway.dart';

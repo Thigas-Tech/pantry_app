@@ -1,3 +1,7 @@
+/// Home tab: the active pantry's items grouped by expiry status (expired,
+/// expiring soon, ok), with scan and manual-add actions.
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/l10n/app_localizations.dart';

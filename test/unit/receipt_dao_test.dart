@@ -1,3 +1,7 @@
+/// Unit tests for the receipt/alias DAOs and the pending_fetch outbox on in-
+/// memory SQLite.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/alias_dao.dart';
 import 'package:pantry_app/database/database_helper.dart';

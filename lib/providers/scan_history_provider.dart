@@ -1,3 +1,6 @@
+/// Riverpod provider for the recent scan history (last 50 barcodes).
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/scan_history_dao.dart';
 import 'package:pantry_app/models/scan_history_entry.dart';

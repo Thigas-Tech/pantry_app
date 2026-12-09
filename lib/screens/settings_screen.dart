@@ -1,3 +1,7 @@
+/// Settings: theme, locale, notifications, ads consent, Pro and backup,
+/// changelog, feedback and privacy (wipe fiscal data).
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/config.dart';

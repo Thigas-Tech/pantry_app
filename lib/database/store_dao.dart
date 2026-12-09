@@ -1,3 +1,6 @@
+/// CRUD for the stores table with case-insensitive name upsert.
+library;
+
 import 'package:pantry_app/models/store.dart';
 import 'package:sqflite/sqflite.dart';
 

@@ -1,3 +1,7 @@
+/// Bottom banner-ad slot rendered above the navigation bar when ads are enabled
+/// (consent granted and not Pro); renders nothing otherwise.
+library;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';

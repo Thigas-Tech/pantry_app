@@ -1,3 +1,8 @@
+/// Fakeable abstraction over Google Play Billing (in_app_purchase):
+/// availability, product query, purchase event stream, restorePurchases and
+/// server verification data.
+library;
+
 import 'dart:async';
 
 import 'package:in_app_purchase/in_app_purchase.dart';

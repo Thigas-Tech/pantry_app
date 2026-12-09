@@ -1,3 +1,7 @@
+/// An item stored in a pantry: product barcode plus quantity, unit, expiry date
+/// and storage location.
+library;
+
 /// An item stored in a pantry: a product plus quantity, unit, expiry date
 /// and storage location.
 class InventoryItem {

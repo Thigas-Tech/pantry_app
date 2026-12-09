@@ -1,3 +1,8 @@
+/// Open Food Facts HTTP client with an injectable http.Client: product lookup
+/// with ETag/If-None-Match (304), Accept-Encoding gzip, and 429/Retry-After
+/// rate-limit classification.
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

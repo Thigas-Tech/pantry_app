@@ -1,3 +1,8 @@
+/// Delivers in-app feedback as a pre-filled GitHub issue URL via url_launcher
+/// (mailto fallback), with an offline queue and exponential-backoff retries on
+/// connectivity restore.
+library;
+
 import 'package:pantry_app/config.dart';
 import 'package:pantry_app/database/feedback_queue_dao.dart';
 import 'package:pantry_app/models/feedback_report.dart';

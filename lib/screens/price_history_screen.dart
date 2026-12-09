@@ -1,3 +1,8 @@
+/// Price history for one product: multi-series line chart (one line per store),
+/// the entry list and the cheapest-store card; entry point to the add-price
+/// sheet.
+library;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

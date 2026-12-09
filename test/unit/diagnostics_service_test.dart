@@ -1,3 +1,7 @@
+/// Unit tests for the diagnostics bundle: allowlist-only content, size caps and
+/// redaction.
+library;
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

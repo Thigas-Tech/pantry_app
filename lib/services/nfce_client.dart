@@ -1,3 +1,8 @@
+/// HTTP client for the per-UF SEFAZ NFC-e public consulta: fetches by the full
+/// QR URL (chave-only consulta often requires a CAPTCHA), with gzip, timeouts
+/// and captcha/404/503 classification; injectable http.Client for tests.
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

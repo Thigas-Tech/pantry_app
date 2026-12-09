@@ -1,3 +1,7 @@
+/// Unit tests for the feedback offline outbox DAO (enqueue, due retries, status
+/// transitions).
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/feedback_queue_dao.dart';

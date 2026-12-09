@@ -1,3 +1,7 @@
+/// Unit tests for the Pro backup service: zip export/import roundtrip of the
+/// database and WebP images (sqflite_common_ffi + fake PathProvider).
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

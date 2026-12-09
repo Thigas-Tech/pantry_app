@@ -1,3 +1,7 @@
+/// Riverpod providers for the shopping list of the active pantry and its
+/// mutations.
+library;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pantry_app/database/shopping_list_dao.dart';
 import 'package:pantry_app/models/shopping_item.dart';

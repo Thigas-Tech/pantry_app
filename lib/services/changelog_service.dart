@@ -1,3 +1,8 @@
+/// Loads the localized what's-new entries from assets and tracks the last seen
+/// app version in SharedPreferences, so the changelog sheet opens once per
+/// update.
+library;
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;

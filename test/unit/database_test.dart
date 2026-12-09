@@ -1,3 +1,7 @@
+/// Unit tests for the core DAOs (inventory, products, pantries, shopping list,
+/// scan history) against in-memory SQLite.
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/inventories_dao.dart';

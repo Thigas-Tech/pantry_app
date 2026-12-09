@@ -1,3 +1,8 @@
+/// Offline-first product cache: local SQLite (protobuf payload + ETag) first,
+/// OFF API fetch when missing or stale; manual products are never overwritten
+/// by API data.
+library;
+
 import 'package:pantry_app/database/database_helper.dart';
 import 'package:pantry_app/database/product_dao.dart';
 import 'package:pantry_app/models/product.dart';

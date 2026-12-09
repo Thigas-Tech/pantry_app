@@ -1,3 +1,8 @@
+/// Abstraction over Google Mobile Ads (AdMob) so tests can fake it: SDK init,
+/// consent-gated banner loading and ad-unit-id resolution (--dart-define, with
+/// Google's test id as fallback).
+library;
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// A loaded banner ad handle (fakeable: the fake returns null).

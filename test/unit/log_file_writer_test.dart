@@ -1,3 +1,7 @@
+/// Unit tests for the rotating log file writer: JSON-lines format, rotation
+/// caps and flush.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

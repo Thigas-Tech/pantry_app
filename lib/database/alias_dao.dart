@@ -1,3 +1,7 @@
+/// CRUD for the product_aliases table (ask-once mapping of receipt items to
+/// products).
+library;
+
 import 'package:pantry_app/models/product_alias.dart';
 import 'package:sqflite/sqflite.dart';
 

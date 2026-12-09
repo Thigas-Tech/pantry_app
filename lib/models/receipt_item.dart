@@ -1,3 +1,6 @@
+/// One line item of a fiscal receipt (det/prod in the NFC-e XML).
+library;
+
 /// One line item of a fiscal receipt (`det/prod` in the NFC-e XML).
 class ReceiptItem {
   /// Creates a receipt item row.
